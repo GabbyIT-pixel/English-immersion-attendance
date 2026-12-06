@@ -52,7 +52,7 @@ body.covered{overflow:hidden}
 <h1>English Immersion Program</h1>
 <p class="cv-sub">Attendance Register</p>
 <p class="cv-tag">Empowering refugee youth through learning and growth.</p>
-<div class="cv-hello" id="cvHello">Today is <b id="cvDate"></b></div>
+<div class="cv-hello" id="cvHello" hidden></div>
 <button class="cv-go" id="cvGo">Enter</button>
 <p class="cv-foot">Raise Them Foundation · raisethemfoundation.org</p>
 </div></div>
@@ -244,8 +244,8 @@ function sHist(cid,sid,f,t){const R=S.records[cid]||{};return Object.keys(R).fil
 function sumFor(cid,sid,f,t){const h=sHist(cid,sid,f,t),o={P:0,L:0,E:0,A:0,N:0};h.forEach(x=>o[x.k||'N']++);return{h,o}}
 const PILL=k=>k?`<span class="pill p${k}">${ST[k]}</span>`:'<span class="pill pN">Not marked</span>';
 if(!ls)$('warn').hidden=false;
-function updCover(){const tdy=nice(today()),c0=S.classes[0];
- $('cvHello').innerHTML=S.facilitator||c0?`Welcome back${S.facilitator?', <b>'+esc(S.facilitator)+'</b>':''}!<br>Today is <b>${esc(tdy)}</b>`:`Today is <b>${esc(tdy)}</b>`;
+function updCover(){const c0=S.classes[0],h=$('cvHello');
+ h.hidden=!S.facilitator;h.innerHTML=S.facilitator?`Welcome back, <b>${esc(S.facilitator)}</b>!`:'';
  $('cvGo').textContent=c0?'Enter':'Get started'}
 {updCover();
  $('cvGo').onclick=()=>{const cv=$('cover');cv.classList.add('out');document.body.classList.remove('covered');setTimeout(()=>cv.hidden=true,360)};
