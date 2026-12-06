@@ -124,21 +124,8 @@ textarea{resize:vertical}
 <main class="wrap" id="app"></main>
 
 <style>
-.ch{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ch h3{flex:1;text-align:center;font-size:22px;color:var(--P)}
 .ib{min-width:52px;height:52px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:26px;line-height:1;cursor:pointer;flex:none}
 .ib:disabled{opacity:.3;cursor:default}
-.msum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;text-align:center;color:var(--mute);font-size:16px;margin:0 0 10px}.msum b{color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.dow{font-size:13px;color:var(--mute);text-align:center;font-weight:700}
-.day{height:clamp(52px,9vw,64px);border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;line-height:1.15}
-.day b{font-size:18px}.day small{font-size:11px;color:var(--mute);white-space:nowrap;font-weight:600}
-.day.full{background:var(--P);border-color:var(--P);color:var(--on)}.day.full small{color:var(--on)}
-.day.part{background:var(--soft);border:2px solid var(--gold)}.day.part small{color:var(--gold2)}
-.day.tdy{box-shadow:inset 0 0 0 2px var(--gold)}
-.day.sel{box-shadow:0 0 0 4px var(--gold);position:relative;z-index:1}
-.day:disabled{opacity:.3;cursor:default}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:15px;color:var(--mute);margin-top:12px}
-.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line);background:var(--card)}
 #day{scroll-margin-top:130px}
 .chg{margin:4px 0 12px;padding-left:22px;max-height:40vh;overflow:auto}.chg li{padding:3px 0}.tot{border-top:1px solid var(--line);padding-top:10px}
 .savebar{position:sticky;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:16px;box-shadow:0 6px 20px #0d172038}
@@ -169,7 +156,7 @@ textarea{resize:vertical}
 <style>
 .slist{list-style:none;margin:0;padding:0}
 .slist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
-.slist .nm{flex:1 1 180px;margin:0}.slist .rt{font-size:16px;color:var(--mute);white-space:nowrap}
+.slist .nm{flex:1 1 180px;margin:0}.slist .rt{font-size:16px;color:var(--mute);white-space:nowrap}.slist .acts2{flex:1 1 100%;display:flex;gap:6px}.slist .acts2 .btn{padding:0 12px;font-size:15px;min-height:44px}.slist .acts2 .btn:last-child{margin-left:auto}
 details.bulk{margin-top:14px;border:2px dashed var(--line);border-radius:8px;padding:4px 12px}
 details.bulk summary{cursor:pointer;font-weight:700;color:var(--gold2);min-height:48px;display:flex;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
@@ -207,8 +194,6 @@ tr.low .rb u{background:var(--A)}tr.low td:last-child{color:var(--A);font-weight
 .pcounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;flex:1 1 220px;font-size:17px}.pcounts span{display:flex;align-items:center;gap:8px}.pcounts b{margin-left:auto;font-size:19px}
 .missed{border-left:6px solid var(--A);background:var(--soft);border-radius:8px;padding:14px 16px;margin:14px 0}.missed h3{font-size:20px;color:var(--A)}.missed ul{margin:8px 0 0;padding-left:22px}.missed li{font-weight:600;padding:3px 0}.missed p{margin:6px 0 0;font-weight:600;color:var(--P)}
 .sub{font-size:19px;margin:20px 0 10px;color:var(--ink)}
-.day.pk{color:var(--on);border:0}.day.pk small{color:var(--on)}.day.kN{background:var(--card);border:2px dashed var(--mute);color:var(--ink)}.day.kN small{color:var(--mute)}
-.day.nocls{opacity:.35;cursor:default}
 .hist{list-style:none;margin:10px 0 0;padding:0}.hist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}
 .hd{flex:1 1 200px;font-weight:600}
 .pill{border-radius:6px;padding:3px 12px;font-weight:700;font-size:16px;color:var(--on);white-space:nowrap}.pP{background:var(--P)}.pL{background:var(--L)}.pE{background:var(--E)}.pA{background:var(--A)}.pN{border:2px dashed var(--mute);color:var(--mute)}
@@ -218,7 +203,7 @@ tr.low .rb u{background:var(--A)}tr.low td:last-child{color:var(--A);font-weight
 .box{background:var(--card);border-radius:14px;padding:22px;width:min(500px,100%);border-top:6px solid var(--gold);max-height:92vh;overflow:auto}
 .box h3{font-size:23px;margin-bottom:10px}.box p{margin:0 0 10px;color:var(--mute)}
 .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 .foot{text-align:center;color:var(--mute);font-size:15px;padding:10px 16px 30px}
 </style>
@@ -251,7 +236,7 @@ const normc=t=>[...t].map(ch=>(ch.normalize('NFD').replace(/[\u0300-\u036f]/g,''
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 const toks=q=>normc(q).split(/\s+/).filter(Boolean);
 function matchScore(name,q){const n=normc(name),ts=toks(q);if(!ts.length)return 1;const ws=n.split(/\s+/);let sc=0;
-  for(const t of ts){if(n.startsWith(t))sc+=4;else if(ws.some(w=>w.startsWith(t)))sc+=3;else if(n.includes(t))sc+=2;else if(t.length>=3&&ws.some(w=>lev(w.slice(0,t.length),t)<=(t.length>=6?2:1)))sc+=.5;else return 0}return sc}
+  for(const t of ts){if(n.startsWith(t))sc+=4;else if(ws.some(w=>w.startsWith(t)))sc+=3;else if(n.includes(t))sc+=2;else if(t.length>=3&&ws.some(w=>{const lim=t.length>=6?2:1;return [w,w.slice(0,t.length),w.slice(0,t.length+1),w.slice(0,Math.max(1,t.length-1))].some(x=>lev(x,t)<=lim)}))sc+=.5;else return 0}return sc}
 function hl(name,q){const ch=[...name],n=normc(name),on=new Array(ch.length).fill(false);
   toks(q).forEach(t=>{let i=n.indexOf(t);while(i>-1){for(let j=i;j<i+t.length;j++)on[j]=true;i=n.indexOf(t,i+1)}});
   let out='',open=false;ch.forEach((c,i)=>{if(on[i]&&!open){out+='<mark>';open=true}if(!on[i]&&open){out+='</mark>';open=false}out+=esc(c)});return out+(open?'</mark>':'')}
@@ -295,7 +280,7 @@ async function copy(text,label){try{await navigator.clipboard.writeText(text);to
 const scoresHTML=`<div class="scores"><span style="background:var(--P)"><b>100%</b>Present</span><span style="background:var(--L)"><b>85%</b>Late</span><span style="background:var(--E)"><b>100%</b>Excused</span><span style="background:var(--A)"><b>0%</b>Absent</span></div>`;
 const guideHTML=`<ol><li><b>Today is already chosen for you.</b> To mark another day, tap the ‹ › arrows or pick the date.</li><li><b>Tap one word next to each student:</b> Present, Absent, Late or Excused.</li><li><b>Press "Save attendance"</b> at the bottom when you finish. Tapped the wrong word? Just tap the right one and save again.</li></ol>
 <p style="margin-top:12px">How each mark counts towards a student's attendance:</p>${scoresHTML}
-<p>Add or change student names in the <b>Students</b> tab. See totals in the <b>Reports</b> tab.</p>`;
+<p>Add or change student names in the <b>Students</b> tab. Find one student's attendance and missed days in the <b>Search</b> tab. See totals and save the Excel report in the <b>Reports</b> tab.</p>`;
 
 const pct=o=>{const n=o.P+o.L+o.A+o.E;return n?Math.round((o.P*SCORE.P+o.L*SCORE.L+o.E*SCORE.E+o.A*SCORE.A)/n):null};
 function count(r,list){const o={P:0,A:0,L:0,E:0,N:0};list.forEach(s=>{const k=r[s.id];k?o[k]++:o.N++});return o}
@@ -317,21 +302,6 @@ function welcome(){return `<section class="card hero"><h1>Welcome! Let's set up 
 <label class="f" for="cname">2. Name of your class or group</label><input id="cname" required placeholder="Example: Morning Group A">
 <button class="btn primary wide" style="margin-top:20px">Start</button></form>
 <p class="hint" style="margin-top:16px">Already used this on another phone? <label class="btn sm">Bring back a safety copy<input type="file" accept=".json,application/json" data-restore hidden></label></p></section>`}
-
-function calInner(){const c=cls(),R=recs(),ids=new Set(c.students.map(s=>s.id)),n=ids.size,t0=today();
-  const[y,m]=calM.split('-').map(Number),dim=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
-  let cells='';const tot={P:0,A:0,L:0,E:0};let days=0;for(let i=0;i<lead;i++)cells+='<span></span>';
-  for(let d=1;d<=dim;d++){const k=calM+'-'+pad(d),r=R[k]||{},o={P:0,A:0,L:0,E:0};let mk=0;
-    for(const[sid,v] of Object.entries(r))if(ids.has(sid)&&v in o){o[v]++;tot[v]++;mk++}
-    const st=!mk?'':mk>=n?'full':'part',p=pct(o);if(mk)days++;
-    const lab=nice(k)+': '+(!mk?'attendance not taken':mk>=n?'attendance done':'attendance not finished');
-    cells+=`<button class="day ${st}${k===date?' sel':''}${k===t0?' tdy':''}" data-act="pick" data-d="${k}"${k>t0?' disabled':''} aria-pressed="${k===date}" aria-label="${esc(lab)}" title="${esc(lab)}"><b>${d}</b><small>${k===t0?'Today':mk>=n?'✓':'&nbsp;'}</small></button>`}
-  const title=new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}),atEnd=calM>=t0.slice(0,7);
-  return `<div class="step"><i>1</i><h2>Choose the day</h2></div>
-<div class="ch"><button class="ib" data-act="mprev" aria-label="Previous month">‹</button><h3>${title}</h3><button class="ib" data-act="mnext" aria-label="Next month"${atEnd?' disabled':''}>›</button></div>
-<p class="msum"><span>${days?`<b>${days}</b> class day${days===1?'':'s'} this month`:'No attendance taken this month yet'}</span>${calM!==t0.slice(0,7)||date!==t0?'<button class="btn sm gold" data-act="mtoday">Go back to today</button>':''}</p>
-<div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')}${cells}</div>
-<div class="legend"><span><i style="background:var(--P);border-color:var(--P)"></i>Done</span><span><i style="background:var(--soft);border:2px solid var(--gold)"></i>Not finished</span><span><i></i>Not taken</span></div>`}
 
 const row=(s,v,i)=>`<li data-sid="${esc(s.id)}" data-n="${esc(normc(s.name))}"><span class="nm"><span class="num">${i+1}.</span>${esc(s.name)}</span><div class="seg" role="group" aria-label="${esc(s.name)}">${['P','A','L','E'].map(k=>`<button class="st st${k}${v===k?' on':''}" data-act="mark" data-k="${k}" aria-pressed="${v===k}">${ST[k]}</button>`).join('')}</div></li>`;
 function take(){const c=cls(),r=recs()[date]||{},list=sorted(c),key=cur+'|'+date;if(key!==snapKey){snapKey=key;snap=Object.assign({},r)}
@@ -355,14 +325,6 @@ function results(){const list=[];(fs==='all'?S.classes:S.classes.filter(c=>c.id=
   const head=fq.trim()?`<b>${list.length}</b> student${list.length===1?'':'s'} found. Tap a name to see every day.`:`All ${list.length} students. Start typing to find one, or tap a name.`;
   return `<p class="rcount">${head}</p><ul class="rlist">${list.slice(0,300).map(({c,s})=>{const{h,o}=sumFor(c.id,s.id,'',''),p=pct(o),last=h.slice(0,7).reverse();
     return `<li><button class="ritem" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}"><span class="rn">${hl(s.name,fq)}</span><span class="go">See all days ›</span><span class="rc">${S.classes.length>1?esc(c.name)+' · ':''}${p===null?'No attendance yet':p+'% attendance · '+h.length+' day'+(h.length===1?'':'s')}</span>${last.length?`<span class="dots" aria-hidden="true">${last.map(x=>`<i class="dt d${x.k||'N'}"></i>`).join('')}</span>`:''}</button></li>`}).join('')}</ul>`}
-function pcal(c,s){const R=S.records[c.id]||{},t0=today();const[y,m]=pM.split('-').map(Number),dim=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
-  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
-  for(let d=1;d<=dim;d++){const k=pM+'-'+pad(d),met=R[k]&&Object.keys(R[k]).length,v=met?(R[k][s.id]||'N'):'';
-    cells+=met?`<button class="day pk k${v}" data-act="openday" data-d="${k}" title="${esc(nice(k))}: ${v==='N'?'Not marked':ST[v]}" aria-label="${esc(nice(k))}: ${v==='N'?'Not marked':ST[v]}"><b>${d}</b><small>${v==='N'?'–':v}</small></button>`:`<span class="day nocls"><b>${d}</b><small>&nbsp;</small></span>`}
-  const title=new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  return `<div class="ch"><button class="ib" data-act="pmprev" aria-label="Previous month">‹</button><h3>${title}</h3><button class="ib" data-act="pmnext" aria-label="Next month"${pM>=t0.slice(0,7)?' disabled':''}>›</button></div>
-<div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')}${cells}</div>
-<div class="legend"><span><i style="background:var(--P);border-color:var(--P)"></i>P = Present</span><span><i style="background:var(--L);border-color:var(--L)"></i>L = Late</span><span><i style="background:var(--E);border-color:var(--E)"></i>E = Excused</span><span><i style="background:var(--A);border-color:var(--A)"></i>A = Absent</span><span><i style="border:2px dashed var(--mute)"></i>Not marked</span><span><i style="opacity:.4"></i>No class</span></div>`}
 function profile(){const c=S.classes.find(x=>x.id===prof.c),s=c&&c.students.find(x=>x.id===prof.s);if(!s){prof=null;return''}
   const t0=today();let f='',t='';if(pp==='month'){f=t0.slice(0,8)+'01';t=t0}else if(pp==='week'){f=shift(t0,-6);t=t0}
   if(!pM){const h0=sHist(c.id,s.id,'','');pM=(h0[0]?h0[0].d:t0).slice(0,7)}
@@ -389,7 +351,7 @@ function students(){const c=cls(),list=sorted(c),{per}=stats(c,'','');
 <form id="addOne" class="inline"><label for="newName" class="sr">Student name</label><input id="newName" placeholder="Write the student's full name" autocomplete="off"><button class="btn primary">Add student</button></form>
 <details class="bulk"><summary>Have a list? Add many names at once</summary><p class="hint">Write or paste one name on each line.</p><textarea id="bulk" rows="7" aria-label="Names, one on each line"></textarea><div style="margin:8px 0"><button class="btn primary" data-act="bulk">Add all these names</button></div></details></section>
 <section class="card"><h2>${esc(c.name)}: ${list.length} student${list.length===1?'':'s'}</h2>${list.length>6?'<input type="search" id="q" placeholder="Find a student" aria-label="Find a student" style="margin-bottom:8px">':''}
-${list.length?`<ul class="slist">${list.map(s=>{const p=pct(per[s.id]);return `<li data-sid="${esc(s.id)}" data-n="${esc(s.name.toLowerCase())}"><span class="nm">${esc(s.name)}</span><span class="rt">${p===null?'No attendance yet':p+'% attendance'}</span><button class="btn sm gold" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">See all days</button><button class="btn sm" data-act="ren">Change name</button><button class="btn sm ghost dangerT" data-act="del">Remove</button></li>`}).join('')}</ul>`:'<p class="empty">No students yet. Add the first one above.</p>'}</section>
+${list.length?`<ul class="slist">${list.map(s=>{const p=pct(per[s.id]);return `<li data-sid="${esc(s.id)}" data-n="${esc(s.name.toLowerCase())}"><span class="nm">${esc(s.name)}</span><span class="rt">${p===null?'No attendance yet':p+'% attendance'}</span><span class="acts2"><button class="btn gold" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">See all days</button><button class="btn" data-act="ren">Change name</button><button class="btn ghost dangerT" data-act="del">Remove</button></span></li>`}).join('')}</ul>`:'<p class="empty">No students yet. Add the first one above.</p>'}</section>
 <section class="card"><h2>More options</h2><div class="row2"><button class="btn" data-act="newClass">+ Add another class</button><button class="btn" data-act="renClass">Change class name</button><button class="btn" data-act="fac">My name: ${esc(S.facilitator||'not set')}</button><button class="btn ghost dangerT" data-act="delClass">Delete this class</button></div></section>`}
 
 function reports(){const c=cls(),{days,per}=stats(c,from,to),list=sorted(c);
@@ -418,10 +380,6 @@ function render(){
 }
 
 function addClass(name){const c={id:uid(),name,students:[]};S.classes.push(c);cur=c.id;save();return c}
-function csvText(){const c=cls(),{days,per}=stats(c,from,to),R=recs(),q=v=>`"${String(v).replace(/"/g,'""')}"`;
-  const head=['Student',...days,'Present','Late','Excused','Absent','Attendance %'];
-  const rows=sorted(c).map(s=>{const o=per[s.id],p=pct(o);return [q(s.name),...days.map(d=>R[d][s.id]||''),o.P,o.L,o.E,o.A,p===null?'':p].join(',')});
-  return [q('Raise Them Foundation - English Immersion, Mahama Camp'),`${q('Class: '+c.name)},${q('Facilitator: '+(S.facilitator||''))}`,q('P = Present 100%, L = Late 85%, E = Excused 100%, A = Absent 0%'),head.map(q).join(','),...rows].join('\n')}
 let xlP=null;
 function loadXL(){if(window.ExcelJS)return Promise.resolve();if(!xlP)xlP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=()=>window.ExcelJS?res():rej();sc.onerror=()=>{xlP=null;rej()};document.head.appendChild(sc)});return xlP}
 function buildXlsx(){const c=cls(),{days,per}=stats(c,from,to),R=recs(),list=sorted(c);
@@ -487,7 +445,6 @@ document.addEventListener('click',async e=>{
   if(a==='fs'){fs=b.dataset.k;prof=null;render();return}
   if(a==='pf'){pf=b.dataset.k;render();return}
   if(a==='pp'){pp=b.dataset.k;render();return}
-  if(a==='pmprev'||a==='pmnext'){const[y,m]=pM.split('-').map(Number);pM=ymd(new Date(y,m-1+(a==='pmnext'?1:-1),1)).slice(0,7);render();return}
   if(a==='openday'){if(prof)cur=prof.c;date=b.dataset.d;calM=date.slice(0,7);view='take';render();setTimeout(()=>{const d=$('day');d&&d.scrollIntoView({block:'start'})},30);return}
   if(a==='wipe'){const nC=S.classes.length,nS=S.classes.reduce((t,c)=>t+c.students.length,0);
     if(!await ask('Delete everything?',{html:`<p>This deletes <b>${nC} class${nC===1?'':'es'}</b>, <b>${nS} students</b> and all their attendance from this phone.</p><p>It cannot be undone. Save a safety copy first if you may need these records.</p>`,ok:'Continue',cancel:'No, keep everything',danger:true}))return;
@@ -496,8 +453,6 @@ document.addEventListener('click',async e=>{
     S=blank();cur=null;view='take';guideDone=false;prof=null;fq='';snapKey='';date=today();render();window.scrollTo(0,0);toast('✓ Everything deleted. The app is ready to start fresh.');return}
   if(a==='help'){await ask('How to use this app',{html:guideHTML,ok:'OK',cancel:null});return}
   if(a==='gotit'){guideDone=true;try{ls&&ls.setItem(GKEY,'1')}catch(err){}render();toast('You can open the guide any time with "? How to use"');return}
-  if(a==='pick'){date=b.dataset.d;render();const d=$('day');if(d&&d.getBoundingClientRect().top>innerHeight*.5)d.scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(a==='mprev'||a==='mnext'){const[y,m]=calM.split('-').map(Number);calM=ymd(new Date(y,m-1+(a==='mnext'?1:-1),1)).slice(0,7);$('cal').innerHTML=calInner();return}
   if(a==='prev'||a==='next'){const nd=shift(date,a==='prev'?-1:1);if(nd>today())return;date=nd;calM=date.slice(0,7);render();return}
   if(a==='mtoday'){date=today();calM=date.slice(0,7);render();return}
   if(a==='go'){view=b.dataset.v;render();return}
