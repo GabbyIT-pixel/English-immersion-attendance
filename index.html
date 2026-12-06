@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahama Attendance Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kind, plain, step-by-step — written for facilitators who are new to apps.
+   IDEA: the paper class register made tappable: pick the day, tap a word next to each name.
+   PICTURE: the calendar and the register themselves, numbered as steps 1 and 2.
+   COLOUR and TYPE: Raise Them Foundation navy #1C3548 + gold #B08D57 on white; Source Sans 3 as on their site.
+   LAYOUT: one column, max 820px, large text and 52px buttons with full words. */
+:root{color-scheme:light dark;--navy:#1C3548;--gold:#B08D57;--gold2:#8A6C3E;
+--bg:light-dark(#F3F5F7,#0D1720);--card:light-dark(#fff,#152330);--ink:light-dark(#1B2A32,#E7EDF1);--mute:light-dark(#5C6A73,#9DAAB3);--line:light-dark(#DCE3E8,#253744);
+--P:light-dark(#1C3548,#86AECF);--A:light-dark(#B4443A,#E58479);--L:light-dark(#8A6C3E,#D6B27A);--E:light-dark(#5C6A73,#A5B2BB);--on:light-dark(#fff,#0D1720);--soft:light-dark(#F7F3EC,#1D2C38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#28496180 0%,transparent 60%),#1C3548;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));overflow:auto;transition:opacity .35s,transform .35s}
+#cover.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.cv-rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.cv-in{position:relative;max-width:520px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cv-logo{background:#fff;border-radius:20px;padding:18px 26px;box-shadow:0 14px 40px #0006;border-bottom:5px solid #B08D57}
+.cv-logo img{width:min(240px,60vw);height:auto;display:block}
+.cv-place{color:#D6B27A;font-weight:700;font-size:16px;margin-top:10px}
+#cover h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0;color:#fff}
+.cv-sub{font-size:clamp(20px,5vw,24px);font-weight:600;color:#ffffffd8;margin:0}
+.cv-tag{color:#ffffffa8;font-size:17px;margin:4px 0 0;max-width:34ch}
+.cv-hello{background:#ffffff12;border:1px solid #ffffff26;border-radius:12px;padding:12px 18px;margin-top:8px;font-size:17px;line-height:1.4;width:100%}
+.cv-hello b{color:#fff;font-size:19px}
+.cv-go{margin-top:10px;width:100%;min-height:62px;border:0;border-radius:12px;background:#B08D57;color:#fff;font:700 22px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px #0005}
+.cv-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cv-foot{color:#ffffff80;font-size:14px;margin-top:8px}
+body.covered{overflow:hidden}
+</style>
+<div id="cover" role="dialog" aria-label="Welcome">
+<svg class="cv-rays" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="none" stroke="#B08D57" stroke-width="1.2" opacity=".35"><circle cx="200" cy="230" r="170"/><circle cx="200" cy="230" r="230"/><circle cx="200" cy="230" r="300"/><circle cx="200" cy="230" r="380"/></g><g stroke="#B08D57" stroke-width="1" opacity=".18"><path d="M200 230 L0 0M200 230 L100 0M200 230 L200 0M200 230 L300 0M200 230 L400 0M200 230 L0 120M200 230 L400 120"/></g></svg>
+<div class="cv-in">
+<div class="cv-logo"><img src="data:image/webp;base64,UklGRjAhAABXRUJQVlA4WAoAAAAwAAAAKwEAYwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIPBQAAAHwh23bKqfZ/51rzUwmM5OEEKdIQkiCu7tDSwIVWtqnOH2g7oUKdXfXByJUscpbd0MKCVCKVmhpCgmWoJGRte7zj/teayRp+7weEROA//f/f83Pma3928Rx7sojd+X+uwTjjnNNxr9D2rQC4PhyzWM6EJfzb44eX3zcFdAykKkjeeGuc+L+zeCMs9encm93WMa/4Z+l23LG//3LGG4vbfiwNABxTgAYNaILbLcZ+vev8xX21NqtryYB0BDmlEv+/vUvdUSg6Jh5rwthO9696+/foD2esLSRfvLEOVpYGXseaCY0j/OvW7/GgWF130WSNdO0cM44eVvz4L7h3ZLuTc89Y8aMmVl/Qt1CH2r2tF5HqDwyTgvjLl4SlWtWrVq1auWrS24/r7U3OtqTJI28mJu+evXqVZYrX49HqiA58U8op66hg70JP9Jy/wynLff3nBiV5bQUNe9N0KKRKUiyJOYeoO1AIlJNkhP+hFJqeLNmQ7vQT5v+q22NpdklKq9bkTxVGI18yqu0WLvPnv9PLGE3v2hhlXbPSdpufD7HylfBhtSY4e7EKLi2SVcg1h8IK+XPyv0eG4db9NkSojIUEhLFlv4W4xt5UI/e/urjhiSejQJyt7DxgbiYu/PEyZN1UuDEyZM1iUiVJv4JOYvJz90AtLY3HCbJum+v75OW2vvaL+tIsuGObMlRSm5B1II+T2KHO+pJHtBsaB6f0x48/bM1qDWPzxGW2+fRI+FOTEwcZJJ8ODExMVFDqrBw+OLDc/m8ekS0eK9u5fLFNxHtHkFjGuCb/70gyUOzU6FMvrCWJIM7rkwEuhwjl0Qv4ACgP0eyPtHCfd5rn3+96uI0uCcVFRV1AJAzecqUIk0x4KlPv3rz0nQ78eOe/Ojrz1+7JFsLS+4m3QtlijQB3lkrv/rk8e629CGPvPf15yuvLbDSzyicNKkb9FHPfvLlyvPjpDaL/uPrjx/s0iQw3SC/banNOUb58HjoWaPmzR/X2oHelZT/GIv4z0hjRPSCEmaQbGyrcE78hcpDF7YTJG8CcC1J4QLge1hQPjjDo4obtZHqU/dnaZEQdlKlyWftoxy6PcnCMeBjg8rAS/kqt0GyrNN7gvKXHbSEK05RNm5KaApd/WT9LDjGbyV56kLNfeXmgCkCO+9I1mcJUqwd7NBmkjyWHyNaKck6r6QtrKGlf7VB8hYA10lxAJYEqW68R5O8d5+ktdg8LALd7ZkkvzlBdeAhTXVZFa3FzgmaFBciWbFNUP1l1pMNVDcsbgqJ1ST3JQPttpv8MDH+CarFS464HTTfSgZS1pPcnhUDKckpHR8TJPcDgDaHSiFoaW8CSQqTJPc4pMsMkiLU6DdIck9KhO6zRVKYEo08SbvUJMlQoz9EkuZwGySFKSRRQdI0JQbym4C2hCTLfEDS4w3XaGefsKBxszbk8BMtAP0ug2SpK3o8dOionyTFQqngF+nka3fe/mKl6mYA11ssIXnk3mtLG7i9JwCMrydZ/8L0EWMu/cgk+bUvPDM8sfHeG1+uJ8kSDUDPSpInlswdNXre8nqS61IAuBTi54eufXQflcZHt1z3RpAkFzYB9DZJ1p0JwDX9NPcO2qzK9Y2fCmBMiCSvRwxYb3JIlwuSP3dwaZrjtM8VNwG4weINki/Hac6x5akA4K4gWdfLCQDuxSbJ+dExpOVeXXPeL+1xAygVpH+6EwDibhCkuMDGD7k69HMV5j1uDa6l0kq9Cbh+IsmdOZA7h+z4z4P7fiB7E0n6O8WOsbY3ADgqSZ4aBWXmr+E9R/LgP7M0zQV5zAkyeDnUiR+QXOmO2sEeAOA6QPJQApBUS/IZJ5R6iSD3eCzEBRoAvULa3AoAUo6T3OBuAnhUkOS3yVIh7Rrz4XsTjhJDWoMov2aj+op0yEmC5ApdhWHCYqFFb5IMbrvYAeVck6x/5dHHHlduJPlLq6iYJD9zSfiGZG0icJ4gzZLHH3v8iSeeePzxN0xSdAVcQZJHWkC+T3pCk7TdJLd5msKUesl4UAcw0d5F0JLdN5kkGRgfC+ZLIZIfeaEcQVL0gGXaCZI32sKDjZQrznBJdzL8uo4RudfCIHk/lMstihnBc4E4aaOm+Ie0AMrvJG9TSN8t8eSlAHIDdhrPAnDBccq7EmIh6P6c5PFRqgUkjXir5CqLG6zi7xISjz2XCKA0AkaPaKRI81VLLFZH4kqLd6CcKEhOVX0l+ZoCFguJxj90OL62sycLWr9ayuIuLSYcs4IkP9AUs0iaSVYtD5G8yR4wbkeQJM27ABSTNGprlLW1NXK3qE1TPWexgmSwJkyrZarR0iTV55K3SaRWKlg5GRh5yKpxtoYx+6is64+Y0FtsJRk8R9GRJOdaZfkjgcyL1pskj3mBm0juHdy3T9++/ZR9+/bzRq1Q9azFYyQr+/ft07dvv3591ZkWJRYkebrqC5I/NA0sEgoGCzX9CkMVuAVot5/qtxEbDvQWJHf6JI+f5F6Xxb2MgAbA/TRJTgb+YZA1AxBVxX22JqqesehrkmZ3hO2KyrYm0ulXFauma44z3jkQMg99Nt3jOLOK6oNtY0ZbTtI/W9JWkzRud0iOomAEWizMAqDvJVkG9D5IilfcqoyizJiYEI57D8kN7VQpF7ZrvvSHLFh3gxOezMHD2/mAaTVUm/cj+q+rMPY4yR8kjG8g2VjWFvAuOsrwtE+NytEa0k+RXAg43iFpfJ0PQBuxvaHyEkfs4UqDFN8WaAC6fRX4/eYWERBh+ZoG0nZbsPGRDChT7jRo+Ue3GHjDwv0eSfOfUsLrlOvWraml2oYLCUtJhr5+5zDJUCaArN0kefKj0pfLQyTF287Ya7OWJI1vl728JkiSHycAiAvvjGYAk+ssGFrfU8r+wE9L82o9htAlSLKmNQBkfSephXSznba7aHOFBgBD/6DtXzsjMveqWkoT7RxJAoBOe2g7MFm3Ko3El5K3qSSssCL/mJoYP2UvrcWnDsQSHhekuFMDgIwPAipzz9wAycUAFqow+idDZW7tAeXQzX6rwJZBCL+HdF8kniVZo0D7zxqtQtuGQVYsi8Q3TQpdD9pg8K3Xj9HmvoGIxfsrKsq/06WOH1eUb1zplZA285sGk6F9j3dOWV9eXjEPwIxNmzZtdAJof9uvfsHQb3e3h2XG3M+PGhSh2k/nZiKC+RUV5eWXqZI2VFRsGqxaWL6p4kufAunT3q0xSePE2ityoHStrygvv13Vb+PG8vIhqhcrKsqXe2LPleqQUNhgI0zzJk3h82lRiWKLMWd2cyDCWrtJhbkO2I/vUTS5qwdNOq5z0eQ+XjTPep/nfp3vklyPisiYJW7IBR98NCexSTSLjpbJLVL02PCMm9FVR7PtfbyR9F+rAUDizsh8lw6512HS2Nw5CnG9uvfq2bNnr149e/To6Gpueh08fKCmYzRSHy1+acnpALxlhumfozVTCTPKDZI0Hm4JAK0qIvH7YADQx+2gfOyR3Ihlh0KmYSqNyrbNzRBBMi8aOdUkb9aAsQ0kd6Q3T4mr6qkOvBEPAP0PhnewDwDoM49TbeydGKl2tLuv2RloksyPShXJWzRgoSB5qnPzFH/lVkNF8WEuAG3U7+EcP18D4L7oKNXi0GudIpVtr01zM0RErdriDD/JytbNE/R21+5X0ViXBwDj9ts7coYDgO+BeqqN1UPjEOkchRCiWRoWtfbSYg1IeY8U97ian+QrxqRpALJLDwuJrBwEACP/EDYOngkAyY+HqPRXTAGA+M639XdEIJukeGLcmLHjx0wY4W5uhsTGzRqAFnMfnexCs9vhg6B/3aJsDXAOXVqn4E+TAKBfhdX2kTqAtqsMyqJiTgYAV9HL+8XeqZGaj3C11lPmXzqto8OG2+v1elUOr9fj0ySf1+vVgIyi+bOHeexlFS6YX5QRnmvAzEtm9XEBXq/HFw84fF0PkrzT59M1jy/BE2cjdfycBef3cNtwejwerwa90wUXn5+nx07WGsq197Z0ABj2fUhi4AIdQOYaUxJbcgGg5ZeURc3iBEDzTNhgkqT/Aj0yc8LQTys5QZLmN0NcKq24uqp6m64YV1W1/0AbAOlVVfurhyUsPkJSfJevW2U8UUuSh+5KHCQVqJwTtpgkje+GOtYeqD70hQPT9h8SJE8d+LFbxhfVB/c/5FBoiY/WkKSxYYrbYub+qqr92dnLG0jWvZSixUjeF6aC3Pf8GB+QNG+tSZKHr44DkPwsyWBZWwAYuJkkReXjPTQg75o1fqprZkbmYnuOq/fRsvHVAtX7JI87FGeRZHvJJHnXlwaVx2fqCm3CZkH1uhvsJD91gupjd/9G8gcdc02qa/uctoPkUoVz9i+CauPtXqpLSJp3/0b1mi6xkfktbYrGNWN1aN5LDpJk6FE3APdq8r0WAFDwO0mab3ZwAK2fOGrQ5qlJEXl21JgxY0aPGeQG4HopRJtid4KNY6qzpRyrEK0PdFCMPUWbQVp53hK0NgTJrbaO9FYsUVzSQJvi6GDFZSRp0FKsign9zqNBGyTNL+fnOrS8R34j6X8qDUDi1tqeAJzTjpKsf79QQ8K4f1XTttmwq0sESEGSYn9bAJc2kOSxXVv/MElyc5b0gZ1zrDIksmHL1z8ZJHm1lLieJI29GzdWCio7Sgv8JHnyh/XbTlK5VcdZu381SNb+VN659U6SSx2Afr6fJE/+uLUyRJKbs6XLJfLg+rWHSDLYPxa01l3PuuvdXXXCggz++mAunJ1erCeNj04DcPUtALS5tSQ3TUyCe9r647QZPPD1iwsGd/BFRL2vDdDyMEnj9c6ts3KvOk7SXKSFM9UqU1E9OTM5Z4W0Uwdwm0my9urstLSc607aiNtLUnzaKys1a/A3wsLbevBhkg+2Oc2lKHYArbeSFJ8NbZ2VM/13kubj0hWS+LxLasrwQyR5YyyoHS1HX/70e1t+q/ULkjz+5IAkDP/oOMUnORpyEoGERQaNHdcnOXLmbDJJCuNk1c41Zbed28mDSIalF5M0X/BCHneI5M/xEckGkKVYoAFoFyBZFwd4a0k2ztIgz6izukqQ/DYTcubnFkD7apK3aEDrXRb/NEi+4oM89ADJQEcAV0o/FQDANIPki7Eja+70gsFFly/dUF3f0FD11sT4pKJvGhs29AEA98O19ftuaa/lPvz9ycaGY7vfuvf80T3bJmmItMIIhkKGEfq9DVrUkPzeB6XjAZJmH4ujkTkQD3kvyUY3UChIPu2A0v2ehb6JZF0B1L38VjlVJBfbW0OyPg9K7ewQyfs0i0cckvcwyVe1aDldrjhX+HEtcvPz8zt2bOFyeToV5LdU5HYsyHC5XG0KOnbML0iPj3PJceHqNnJIitu7d+3WvVuPzi4MqifFPFhmkeRz0XkAyvdJ+uOBxSQD3WE50lQl/E5yOay3RSHhOMmXNRUcP5L8NN7iDCh/JflatDKfLStbVlpaWlpSUlxcXFJcvLRELi0pKf5XcWlJSUlJafHSWVKXpUuKi4tLSstKS8vKlpWVlZaWlpaUlJaVlpaWlS1btmxZWVlp2XQtjIthPS1IBsdbuYIktwHaeySPqc6V2lnNVS2R3MCDJKvbWXkaVOnVJG+28WwYt1otdSAnQHIyLPX3SJYnAZdJ3VW7YkB/gzH5nDSOMflzbhgX2ZgujbVyNpD8CcBbJI+rpkttAWRK56oetXiI5B+trbQ6kgVAxgGS19m4m+T3kSh2IC9IcqiNlSQ3tQAulfJV26KnnRmKjeelsbFhPhrGAhun+0nzTKuEEMn3AJSRrFddRFK0kQTJQtU9FreTPFFg1TGoSqok+YyNT0luCaPNblVGA8mbrBzlJL/xAZdJuaofopf0GWPzBWl8bLCxj735NrJOkFxmNZskiwA8QNJQ3Uwy2MpqnOoOi+kkxXyrZ0gyH9C3kTzos0g+SfL7SCx1QP+ZZKXXIruBZJkOXE5StFdtjd6ZdcFgyH7QMmRpBEMk35bmkDSCwWDIblAZsh0MfehRZYfj3EAyMFFTtN1KsjYRwFSSnCa5lpOsTgvrdovMUyRru6l6VFngIUHyfo/C8zQjVewAHhQk5zkUGV+RNEYCuFLKiZmeUyYVFhUVFaonTSqcpCwsLCxSTymcFSSPDwey1pHGk4WFhYVFykJ5UgSLRnkjhL4hktXn64DW4SuD5As6gJaC5Mn+AMbXkvzYCyDD1h0kA24AL5Dklp5Sx03CKvUoyYY7nADi7j4lbY1Ur4MkDy1wATjtLUHykzgAV8VWTLbyk2x4/uYKQYbmIIZzpAV2tGKTZHD9o3e8c5IkjwwAAO1jkjxScvubQZJcDKvxqrusUvaSZP3q669b6aeyAADuDJHkjvsvu2+HoPyDojq8uKcESW57+rbltSR5ZDAAXNnspJ+izdCsWMoWpJhvBzmbaLtuqiZh4GHa3d9KSjNJjlPdQ9Iv6TOCDDdfarVGsr1FUUXyFg1ovYvkUgeAzHcF7ZrXxUmXkzSbFccXdmqHxRRJcYkttFgfshKHL4BaW9xoJapaQ86QxtoJSMAlx63q3xdWSC8PWZjbakhuVVSTvNWqxAkAvjdDNo5frsNKtLfzRpNDz3WmoBBCmNVXOWMpJxAIBubYQ9qiHYbi4NL+ugWc528wFPWrBkCZ1hgMBk9X3ekP+k+oMPH9gGRsuGCkP+D3d1Yg4879gqSofSZneyDor1D8EQwEF0nb/AH/Cw4JKVdsDCpqVo5zQLkgEAj4s1XlgUDw5aaH+JFnT516ztRzC9M1xLKzIC8vPzEMaPETHn/rvX/NS9Vg2znm/tXvvrooT4dlXl5evkeV3CEvN09TQe9xz6q3nxrnhDs/r0OeUwUtYU7Zf7x2TZaGnLwOue0AwJWb16FDCgBnToe83ExYuobdveKd4gVtdFi2KMjLy3Oq2hbkFbTC//v/fwEHVlA4IP4KAACQLwCdASosAWQAPlEij0SjoiGUOk4IOAUEsbdgJAgSsZmIVsJ+z3JshT5f7pb59zvKG6Q87v+h9RP9g9RH/AdB/zKeb1/zPXT/cfNu9aj1WvQf6YL+8/+D0iM1i/y/cN/qrUxcoWqt6PzrwhoziTWygfqnoJ/4D9bPZ4zfKgn8h/tv64dlr90PYJ/W8+kK4SzjElcuEs4xJISHXMLNtOGSWX8x+gtnA+Xjyysr3h1PzWYiX2Em5DBO1VxUzFH0ToOsp4QMJQm+gZnlS7EumxNdwfeMRvhnK8ZsZWAHMcrQ5X6rb5CNB3EcvmMgBrkTjvVyJsyFf+fdvpxME43WtZimMcJE1NyoAjMRj2g8FeB/coJafmU7Pb3ozj4pcqAi2bFJaAjLoH/I5GDnG2r9YAgnJLS9oMzOG0sTY/DiUqrTURmWPy1oUviBiww/HpCj6nHe2Y3jNXsRr0ZmrDpN+eRsK2tAZv/xgtu4occLSUCQ+CY8BU3BvlHMbGE73AnaxhO9wJ2pQAD+6C+AAAoIMR//XVz38mGV3bu7jPDieWVdQivE3QJUZa7zZ2pKCeByAS+RVMnRGOpmYyu2Ueq3n6KzJqQ/p9L7kbZl8e9oEXo9ykNvSw4pAker9qlhh7NG+NS7qfVcLq//epQ0ymiRK6TuImKMEEMsU+HwQtw+0UOngUIKlPVdyb3GWBRifgmaOoXJl8QEAyYz+Jo+NsdYRGreEiemshlnnAGztTDENoy6USCoYtQ2wiLTMOafIOMgjB8Mp8+UPEANrt2YiIrvO54e0U5MYTzoE9//6QrBiKKiexdzRLJny8S/0C5ESrs8dqjRRIIt0TxsCRbk1NSfITwzIl4X711SuqUk50t4fyZrQz2yGvq/Easnq0hx0ge/kgcl/1lwqaFSboGbwFN05d6DwcV2lj6etmfWBf+MqFdiXldVbZKphbCm2MKmAfJ03wKy3OXA5lEeXr0Nxw4CEEJrJaF3ppd4oqY/Z76hOmXGuoVfX8KX6N4j1kzHqCNkroSSEz7vxyadYhCcC4bLgibGpDvy80MnASpJtF/wGSho5Q7mewgCkGurJfoeAcdJB48UUEAE3iLuMf9fR4FqJwVfGNu4IGtnDCEa6Wr9tEH895259ROkmxIl9WwnsWoE2B6GWEzXgIi5g4CzbXo/9zrsaI3XC+A4oJ4HfA0AGmiyJe2yzF2bUyCso2CL3krH0tFSTuzZ+8ZxWdZDHAlUzZqG+JjM4TViLpLpP5I0cSDUwNrTgH2FWl0UioA/cLT17NHMoz4+V1auAVvK3/lCDAgPx8gpZdl19aQal71dHisNSbPpFsfdqCmN9KIpiYchmmdbjJCzhDu+EYBRkMiGZnrGKxm7PQRXK8WFIzAtI6vJA6XQ4UectLabmtN1KemNfiRK2PV33Iyd53UfhxamR7y7bXrCwBOzeSU8X60NtezvGHxAernGakzVOmEZrTO5vczz75wk24CvsgB7GUpxwJVpdWjQjFvFyzQBYJuG30GFCJ7pWmGNC1KO54kxL+fANptMhSRDqwT2mRXN4FSYhwdNCU3XL3wsLIW22FQTo3gYe0TxOq+S921Q3b2n/0vlwB9cpGi9MyC/MeSx32hequIjq7nacsnxQm/SFAUwGZQPanrlwCc9Y2Y2bviS/equ7DwoThL6tgzHseVD6ndkS8Dv+sqYBxv3cZzrQFGq4WhHJ+XlVSdIcQXHezfnKlija2OZXtx2waviXQCDoTvyh3g1BIUJypUYPwlBMtB96FslYWNlv5yeekpSDFGwuGT44YDfar8dKR7woZ7aaFG2QnGKvZb6kxzjmJuXmw2DtfHCf87DZNjlFL/AaHslyppZ3JrtKfXWuorQe1g6eb0D5LjfUC0hVsUtQAKekcqbtJcodCxRtAKN2hdb1yrU8XRZZF4/oLt3Hw57E4s+8mTlGiMlEvYBOjxADjlXaQOTI/28zdwwzHBwJUIfjS2S7dtoqvtRO3Nj6zTJi6lFTNmaWTZCy+USCRd55JwldBsrefgxjx4ODpoSbfmWhYI0tibepBSg3Uez/aTH2OV05PTE9xxSPW85l+rX6pcGG0jOzkBOdGOJC8L5O/oq+tX0VxkpAETyUy3q1LCRX8bVHyQQI4kUlicTW3WqNkPJAdXzmwwQfRdoAT19BMY8eujkjEEsrP0CdvDaJ3UxsV4wsQmnvuBa+5LC5Ax6kqBuiyVkiaYTkKhbRwThidmPfWQYBcN3+b2ujswAwOZMvP2+RHSZedEedDqsJZRyMhhHDd4bYCdxwOAQo1DMLAv9PjGJTrtlp83imt5/ZWRJ5sAC53fZfH7mv7R43BBMpVo/rtDPL3wAd/kv+eBUJuNmSchBC9DhVNphDbvd5apu4Pem9NWEBM+BjEPHKK2zvWbNcEPHuTZ9EKze7KT3UoDOzaO7LIkHcyyEMKw7ZuQ4t95ljeIgORWFzSrWbBuQaE8HIwA5++c1C2vqpAaYqvQqIYmh+67DKb7Hf7ie2vRqRu0WCFooeVQRTHTweLhDFhUfQOwCMlH2VqRzWg/7k4B2HYiXUgijq9VC1aa12+NtadV3WuqmWfcdkE6nCOOMYXMpjogEMM4L8p7vhTGtpuc30kXrh0XAK/ViWXVNyZ/s3Lib6nz3ec28jLzRHg9V+3IKYS+tFFfAcP+cPbAeV/jSj4PnwTh+CWVlP6pmBCE36uo40ypNKuJfz8Wm6P6qLL6CKeeExiQUlLMeG2TKXQePi9M3IaacwbPdBXA0J6QmLe0JnYzgTiomm5Zq6jcxJWyZ1RorUsr19fy0W+SVT64djzy5yPIaRt2KI8BExC1STW8AMPB0K20/UnMy+KksKOx4iAG9QiJs+UirhrFpHWndFOx1kZimgEeM41al8yQpCp90PnFTw1Ue0zMW8AtNM5wqym4JrAytGG+iAiH5R4EQiy0W0ol4YnoKWbtCl1hq3dDRxVvdx0hdVUYzwv6Cp52q+D/JVsNJaO13hCh7EvJb7gqQyiZ9Mp1fI63uAiDyei6S5wXH2IS4DItCL34/66tnSMiBX0VNmuw6R93wkkJHX0T9I2qdnTK+bEtY6+OAYl0WHjwox2q9odXeYPm8pcE/rx9+lgy+j6jaG54RXK02CfOqIbrbnGdKHLHuqpXV1Hx6ydC0WcHZja7cksShfw4A/zlFjiyr2xudCFl9Onlm2IFGQj5b4SfjzjGCPwWYVB2e/wwoT5IOBMEPRqjJKsHFLtHEQPPwL5hbcrdOHxoz9uCBakYsq1xcCPDc+aumE+yZ5snqOaTRERRGZvHlQ4Ihcm647JFT1uQ2F3320+3GDcXma52FrMSpFycTUhH6kl2cjtORR2frPfCY64y8YouLFMoUcH3oAmngzZqXX4xXKARY1Tg1Jehz74I0RbdTvvosuYOhbMFxSm4i2uD3Piez2K8Bq7OE2Yly7J3WLbSy337MUsjjX4nB2ECOzqLtbR43yUGFdZg+NH7YQVwCw6YZJXwbhzBSon3NysylbvkUZm8woWB5R60w7LcL2RSXMGKsbh4guK+0xjPLGIp8GlJZ3QFmXLT4L0OqWgE425sVKOQeCunXPQSAgs3YocTUNn5ovOPQXZYO+9JREMnKfVhUUh6uzVaKmYNUiCGReY5ki40MzdsLdl+HtReE+K4xq5CSsrBsegVNr6DoNzngzIntBf5xggv2Yn7kWvMcwDURqdziBqWJx3Z053G2b858ydwyQGUAAAAAAAAAAAAAAAAAAAAAAAA=" alt="Raise Them Foundation"></div>
+<div class="cv-place">Mahama Camp</div>
+<h1>English Immersion Program</h1>
+<p class="cv-sub">Attendance Register</p>
+<p class="cv-tag">Empowering refugee youth through learning and growth.</p>
+<div class="cv-hello" id="cvHello">Today is <b id="cvDate"></b></div>
+<button class="cv-go" id="cvGo">Enter</button>
+<p class="cv-foot">Raise Them Foundation · raisethemfoundation.org</p>
+</div></div>
+<script>document.body.classList.add('covered')</script>
+
+<style>
+.top{background:#fff;border-bottom:4px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo{height:52px;width:auto;display:block}
+.prog{color:#1C3548;line-height:1.25;flex:1}
+.prog b{display:block;font-size:18px}.prog span{font-size:15px;color:#5C6A73}
+.help{min-height:48px;border-radius:24px;border:2px solid #1C3548;background:#fff;color:#1C3548;font-weight:700;padding:0 18px;cursor:pointer;white-space:nowrap}
+.bar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:8px}
+.cls{display:flex;gap:8px;align-items:center;flex:1 1 260px}
+.cls span{font-size:15px;color:#ffffffb0;white-space:nowrap}
+.cls select{flex:1;height:48px;border-radius:8px;border:1px solid #ffffff50;background:#ffffff14;color:#fff;padding:0 10px;font-weight:700;font-size:18px}
+.cls select option{color:#1B2A32}
+.tabs{display:flex;gap:4px;background:#ffffff14;border-radius:10px;padding:4px;flex:1 1 320px}
+.tab{flex:1;min-height:48px;border:0;border-radius:8px;background:none;color:#ffffffc8;font-weight:700;font-size:17px;cursor:pointer;line-height:1.1}
+.tab[aria-selected=true]{background:var(--gold);color:#fff}
+@media(max-width:460px){.tab{font-size:15px;padding:0 2px}}
+@media(max-width:600px){.logo{height:44px}.help{margin-left:auto;padding:0 14px}.prog{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.prog b,.prog span{display:inline;font-size:16px}.prog span{font-size:15px}.bar{position:static}#day{scroll-margin-top:10px}}
+</style>
+<header class="top"><div class="wrap">
+<img class="logo" src="data:image/webp;base64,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" alt="Raise Them Foundation" id="hdLogo" style="cursor:pointer" title="Back to the welcome page">
+<div class="prog"><b>English Immersion Program</b><span>Mahama Camp · Attendance</span></div>
+<button class="help" data-act="help">? How to use</button>
+</div></header>
+<nav class="bar" id="bar" hidden><div class="wrap">
+<div class="cls"><span>My class:</span><select id="cls" aria-label="My class"></select></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-v="take">Attendance</button><button class="tab" role="tab" data-v="find">Search</button><button class="tab" role="tab" data-v="students">Students</button><button class="tab" role="tab" data-v="reports">Reports</button></div>
+</div></nav>
+
+<style>
+main{padding-block:16px 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.warn{background:#B4443A;color:#fff;padding:10px 16px;text-align:center;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,24px);margin-bottom:16px}
+.card h2{font-size:23px;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal;font-weight:700;font-size:19px;display:grid;place-items:center}
+.step h2{margin:0}
+.hero h1{font-size:clamp(28px,5vw,38px);color:var(--P);margin-bottom:10px}
+.hero p{color:var(--mute);max-width:60ch}
+.hint{color:var(--mute);font-size:16px;margin:6px 0 10px}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+input:not([type=checkbox]),textarea{width:100%;min-height:52px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:18px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 20px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;font-size:17px}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.danger{background:#B4443A;border-color:#B4443A;color:#fff}
+.btn.ghost{background:none}.btn.dangerT{color:var(--A)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:16px}
+.btn.wide{width:100%}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.inline{display:flex;gap:8px;flex-wrap:wrap}.inline input{flex:1 1 220px}
+.empty{text-align:center;padding:20px 8px;color:var(--mute)}
+
+.guide ol{margin:0;padding-left:24px}.guide li{margin:6px 0}
+.guide{background:var(--soft);border-color:var(--gold)}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.scores span{border-radius:8px;padding:8px 4px;text-align:center;font-size:15px;color:var(--on);font-weight:600}
+.scores b{display:block;font-size:20px}
+</style>
+<div id="warn" class="warn" hidden>This browser is not saving your work. Go to Reports and press "Save a safety copy" before closing.</div>
+<main class="wrap" id="app"></main>
+
+<style>
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ch h3{flex:1;text-align:center;font-size:22px;color:var(--P)}
+.ib{min-width:52px;height:52px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.ib:disabled{opacity:.3;cursor:default}
+.msum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;text-align:center;color:var(--mute);font-size:16px;margin:0 0 10px}.msum b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:13px;color:var(--mute);text-align:center;font-weight:700}
+.day{height:clamp(52px,9vw,64px);border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;line-height:1.15}
+.day b{font-size:18px}.day small{font-size:11px;color:var(--mute);white-space:nowrap;font-weight:600}
+.day.full{background:var(--P);border-color:var(--P);color:var(--on)}.day.full small{color:var(--on)}
+.day.part{background:var(--soft);border:2px solid var(--gold)}.day.part small{color:var(--gold2)}
+.day.tdy{box-shadow:inset 0 0 0 2px var(--gold)}
+.day.sel{box-shadow:0 0 0 4px var(--gold);position:relative;z-index:1}
+.day:disabled{opacity:.3;cursor:default}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:15px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line);background:var(--card)}
+#day{scroll-margin-top:130px}
+.chg{margin:4px 0 12px;padding-left:22px;max-height:40vh;overflow:auto}.chg li{padding:3px 0}.tot{border-top:1px solid var(--line);padding-top:10px}
+.savebar{position:sticky;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:16px;box-shadow:0 6px 20px #0d172038}
+.savebar span{flex:1 1 160px;font-size:16px;font-weight:600;color:var(--mute)}.savebar .btn{flex:1 1 200px;min-height:56px;font-size:19px}
+.dnav{display:flex;align-items:center;gap:8px}.dt2{flex:1;text-align:center;line-height:1.25}.dt2 span{display:block;font-size:15px;color:var(--mute)}.dt2 b{display:block;font-size:clamp(19px,4vw,23px);color:var(--P)}
+.tg{display:inline-block;background:var(--gold);color:#fff;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:700;font-style:normal;margin-top:4px}
+.dsub{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin:12px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dlab{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}.dlab input{width:auto;min-height:44px;font-size:16px;padding:4px 8px}
+.status{border-radius:8px;padding:10px 14px;font-weight:700;margin-bottom:10px;font-size:17px}
+.status.todo{background:var(--soft);color:var(--gold2)}.status.done{background:var(--P);color:var(--on)}
+.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.meter i{display:block;height:100%}.bP{background:var(--P)}.bA{background:var(--A)}.bL{background:var(--L)}.bE{background:var(--E)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:16px;color:var(--mute)}.chips b{color:var(--ink);font-size:18px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.roll{list-style:none;margin:0;padding:0}
+.roll li{padding:12px 0;border-top:1px solid var(--line)}
+.nm{font-weight:700;font-size:19px;overflow-wrap:anywhere;display:block;margin-bottom:8px}
+.nm .num{color:var(--mute);font-weight:400;font-size:15px;margin-right:6px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.st{white-space:nowrap;min-height:54px;border-radius:8px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:16px;padding:2px;line-height:1.1;transition:transform .12s}
+.stP{color:var(--P)}.stA{color:var(--A)}.stL{color:var(--L)}.stE{color:var(--E)}
+.st.on{color:var(--on);transform:scale(1.03)}
+.st.on::before{content:"✓ "}
+.stP.on{background:var(--P);border-color:var(--P)}.stA.on{background:var(--A);border-color:var(--A)}.stL.on{background:var(--L);border-color:var(--L)}.stE.on{background:var(--E);border-color:var(--E)}
+@media(max-width:440px){.st.on::before{content:none}.st.on{text-decoration:underline;text-underline-offset:4px}}@media(max-width:360px){.st{font-size:14px}}
+</style>
+
+<style>
+.slist{list-style:none;margin:0;padding:0}
+.slist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.slist .nm{flex:1 1 180px;margin:0}.slist .rt{font-size:16px;color:var(--mute);white-space:nowrap}
+details.bulk{margin-top:14px;border:2px dashed var(--line);border-radius:8px;padding:4px 12px}
+details.bulk summary{cursor:pointer;font-weight:700;color:var(--gold2);min-height:48px;display:flex;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--soft);border-radius:10px;padding:12px}.kpi b{display:block;font-size:clamp(28px,5vw,36px);line-height:1.05;color:var(--P)}.kpi span{font-size:15px;color:var(--mute)}
+.kpi.low b{color:var(--A)}
+.range{display:flex;flex-wrap:wrap;gap:6px}
+.range .btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+details.custom{margin-top:8px}details.custom summary{cursor:pointer;color:var(--gold2);font-weight:700;min-height:44px;display:flex;align-items:center}
+.dates{display:flex;flex-wrap:wrap;gap:10px}.dates label{flex:1 1 150px;font-size:15px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:15px;color:var(--mute);font-weight:700}
+.rb{display:inline-flex;align-items:center;gap:8px}.rb i{display:inline-block;width:70px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rb i u{display:block;height:100%;background:var(--P)}
+tr.low .rb u{background:var(--A)}tr.low td:last-child{color:var(--A);font-weight:700}
+.flag{font-size:13px;background:var(--A);color:var(--on);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:first-child{padding-inline-start:0;font-weight:700}.stack td:first-child::before{display:none}.kpis{grid-template-columns:1fr 1fr}}
+.sbox{position:relative}.sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;color:var(--gold2);pointer-events:none}
+.sbox input::-webkit-search-cancel-button{display:none}.sbox input{min-height:60px;padding-left:48px;padding-right:56px;font-size:20px;border-color:var(--gold);background:var(--card)}
+.sbox .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:none;font-size:24px;color:var(--mute);cursor:pointer;border-radius:8px}
+.scope{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.scope .btn[aria-pressed=true],.chip[aria-pressed=true],.prof .range .btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.rcount{color:var(--mute);font-size:16px;margin:14px 0 6px}
+.rlist{list-style:none;margin:0;padding:0}
+.ritem{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.ritem:hover{border-color:var(--gold)}
+.rn{font-weight:700;font-size:19px;overflow-wrap:anywhere}.rn mark{background:light-dark(#F1E4CC,#5a4626);color:inherit;border-radius:3px;padding:0 1px}
+.rc{grid-column:1;font-size:16px;color:var(--mute)}.go{grid-row:1/3;grid-column:2;align-self:center;color:var(--gold2);font-weight:700;font-size:16px;white-space:nowrap}
+.dots{grid-column:1;display:flex;gap:4px;margin-top:4px}.dt{width:14px;height:14px;border-radius:3px;display:block}
+.dP,.kP{background:var(--P)}.dL,.kL{background:var(--L)}.dE,.kE{background:var(--E)}.dA,.kA{background:var(--A)}.dN{border:2px dashed var(--mute)}
+.prof{border:2px solid var(--gold);scroll-margin-top:130px}
+.phead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}.phead h2{font-size:clamp(24px,5vw,30px);color:var(--P);margin:0}
+.pbig{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:16px 0}
+.ring{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--rc,var(--P)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.ring b{font-size:30px;line-height:1;color:var(--ink)}.ring span{font-size:13px;color:var(--mute)}
+.pcounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;flex:1 1 220px;font-size:17px}.pcounts span{display:flex;align-items:center;gap:8px}.pcounts b{margin-left:auto;font-size:19px}
+.missed{border-left:6px solid var(--A);background:var(--soft);border-radius:8px;padding:14px 16px;margin:14px 0}.missed h3{font-size:20px;color:var(--A)}.missed ul{margin:8px 0 0;padding-left:22px}.missed li{font-weight:600;padding:3px 0}.missed p{margin:6px 0 0;font-weight:600;color:var(--P)}
+.sub{font-size:19px;margin:20px 0 10px;color:var(--ink)}
+.day.pk{color:var(--on);border:0}.day.pk small{color:var(--on)}.day.kN{background:var(--card);border:2px dashed var(--mute);color:var(--ink)}.day.kN small{color:var(--mute)}
+.day.nocls{opacity:.35;cursor:default}
+.hist{list-style:none;margin:10px 0 0;padding:0}.hist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.hd{flex:1 1 200px;font-weight:600}
+.pill{border-radius:6px;padding:3px 12px;font-weight:700;font-size:16px;color:var(--on);white-space:nowrap}.pP{background:var(--P)}.pL{background:var(--L)}.pE{background:var(--E)}.pA{background:var(--A)}.pN{border:2px dashed var(--mute);color:var(--mute)}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--P);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+@media(max-width:600px){.prof{scroll-margin-top:10px}}
+#modal{position:fixed;inset:0;background:#0d1720b0;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.box{background:var(--card);border-radius:14px;padding:22px;width:min(500px,100%);border-top:6px solid var(--gold);max-height:92vh;overflow:auto}
+.box h3{font-size:23px;margin-bottom:10px}.box p{margin:0 0 10px;color:var(--mute)}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+.foot{text-align:center;color:var(--mute);font-size:15px;padding:10px 16px 30px}
+</style>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><h3 id="mt"></h3><div id="mb"></div><div class="acts"><button class="btn ghost" id="mc">Cancel</button><button class="btn primary" id="mo">OK</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<p class="foot">Raise Them Foundation · Empowering refugee youth through learning and growth.<br>Your records are saved on this phone or computer.</p>
+
+<script>
+{
+const KEY='rtf-attendance-v1',GKEY='rtf-guide-done';
+let ls=null;try{ls=window.localStorage;ls.setItem('_t','1');ls.removeItem('_t')}catch(e){ls=null}
+const blank=()=>({facilitator:'',classes:[],records:{}});
+let S=blank();
+try{const r=ls&&ls.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.classes))S=Object.assign(blank(),o)}}catch(e){}
+let guideDone=false;try{guideDone=!!(ls&&ls.getItem(GKEY))}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const nice=s=>parse(s).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const ST={P:'Present',A:'Absent',L:'Late',E:'Excused'};
+const SCORE={P:100,L:85,E:100,A:0};
+const today=()=>ymd(new Date());
+let view='take',cur=(S.classes[0]||{}).id||null,date=today(),from='',to='',preset='all',calM=date.slice(0,7);
+let fq='',fs='all',prof=null,pf='all',pp='all',pM=null;
+const normc=t=>[...t].map(ch=>(ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()[0])||ch).join('');
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const toks=q=>normc(q).split(/\s+/).filter(Boolean);
+function matchScore(name,q){const n=normc(name),ts=toks(q);if(!ts.length)return 1;const ws=n.split(/\s+/);let sc=0;
+  for(const t of ts){if(n.startsWith(t))sc+=4;else if(ws.some(w=>w.startsWith(t)))sc+=3;else if(n.includes(t))sc+=2;else if(t.length>=3&&ws.some(w=>lev(w.slice(0,t.length),t)<=(t.length>=6?2:1)))sc+=.5;else return 0}return sc}
+function hl(name,q){const ch=[...name],n=normc(name),on=new Array(ch.length).fill(false);
+  toks(q).forEach(t=>{let i=n.indexOf(t);while(i>-1){for(let j=i;j<i+t.length;j++)on[j]=true;i=n.indexOf(t,i+1)}});
+  let out='',open=false;ch.forEach((c,i)=>{if(on[i]&&!open){out+='<mark>';open=true}if(!on[i]&&open){out+='</mark>';open=false}out+=esc(c)});return out+(open?'</mark>':'')}
+function sHist(cid,sid,f,t){const R=S.records[cid]||{};return Object.keys(R).filter(d=>(!f||d>=f)&&(!t||d<=t)&&Object.keys(R[d]).length).sort().reverse().map(d=>({d,k:R[d][sid]||''}))}
+function sumFor(cid,sid,f,t){const h=sHist(cid,sid,f,t),o={P:0,L:0,E:0,A:0,N:0};h.forEach(x=>o[x.k||'N']++);return{h,o}}
+const PILL=k=>k?`<span class="pill p${k}">${ST[k]}</span>`:'<span class="pill pN">Not marked</span>';
+if(!ls)$('warn').hidden=false;
+function updCover(){const tdy=nice(today()),c0=S.classes[0];
+ $('cvHello').innerHTML=S.facilitator||c0?`Welcome back${S.facilitator?', <b>'+esc(S.facilitator)+'</b>':''}!<br>Today is <b>${esc(tdy)}</b>`:`Today is <b>${esc(tdy)}</b>`;
+ $('cvGo').textContent=c0?'Enter':'Get started'}
+{updCover();
+ $('cvGo').onclick=()=>{const cv=$('cover');cv.classList.add('out');document.body.classList.remove('covered');setTimeout(()=>cv.hidden=true,360)};
+ setTimeout(()=>$('cvGo').focus(),50)}
+
+function save(){try{ls&&ls.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save. Please save a safety copy.')}}
+const cls=()=>S.classes.find(c=>c.id===cur);
+const recs=()=>{S.records[cur]=S.records[cur]||{};return S.records[cur]};
+const sorted=c=>[...c.students].sort((a,b)=>a.name.localeCompare(b.name));
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+
+function ask(title,{html='',ok='Save',cancel='Cancel',danger=false,input=null,ph=''}={}){return new Promise(res=>{
+  $('mt').textContent=title;
+  $('mb').innerHTML=html+(input!==null?`<input id="mi" value="${esc(input)}" placeholder="${esc(ph)}" autocomplete="off">`:'');
+  const o=$('mo'),c=$('mc'),m=$('modal'),mi=$('mi');o.textContent=ok;o.className='btn '+(danger?'danger':'primary');c.hidden=!cancel;c.textContent=cancel||'';
+  m.hidden=false;(mi||o).focus();if(mi)mi.select();
+  const kd=e=>{if(e.key==='Escape')done(null);else if(e.key==='Enter'&&mi&&document.activeElement===mi){e.preventDefault();o.click()}};
+  const done=v=>{m.hidden=true;o.onclick=c.onclick=null;document.removeEventListener('keydown',kd);res(v)};
+  document.addEventListener('keydown',kd);
+  o.onclick=()=>done(mi?mi.value.trim():true);c.onclick=()=>done(null);
+})}
+
+let dlReady=Promise.resolve(null);
+try{if(window.claude&&typeof window.claude.use==='function'){dlReady=window.claude.use('downloads').catch(()=>null)}
+else{dlReady=Promise.resolve({save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;a.click();return{status:'saved'}}})}}catch(e){}
+async function download(filename,data){const dl=await dlReady;
+  if(!dl){await ask('Cannot save files here',{html:'<p>This view of the app cannot save files. Please open the app link in a web browser such as Chrome, then try again.</p>',ok:'OK',cancel:null});return}
+  try{const r=await dl.save({filename,data});if(r&&r.status==='saved')toast('✓ File saved. Look in your Downloads folder.')}
+  catch(e){if(e&&e.code==='declined')toast('The file was not saved');else if(e&&e.code==='host_unavailable')toast('Saving files does not work in this app. Open the link in a web browser.');else toast('The file could not be saved. Please try again.')}}
+async function copy(text,label){try{await navigator.clipboard.writeText(text);toast(label+' copied')}catch(e){await ask('Copy this text',{html:`<p>Select all of it and copy.</p><textarea rows="8" readonly>${esc(text)}</textarea>`,ok:'Done',cancel:null})}}
+
+const scoresHTML=`<div class="scores"><span style="background:var(--P)"><b>100%</b>Present</span><span style="background:var(--L)"><b>85%</b>Late</span><span style="background:var(--E)"><b>100%</b>Excused</span><span style="background:var(--A)"><b>0%</b>Absent</span></div>`;
+const guideHTML=`<ol><li><b>Today is already chosen for you.</b> To mark another day, tap the ‹ › arrows or pick the date.</li><li><b>Tap one word next to each student:</b> Present, Absent, Late or Excused.</li><li><b>Press "Save attendance"</b> at the bottom when you finish. Tapped the wrong word? Just tap the right one and save again.</li></ol>
+<p style="margin-top:12px">How each mark counts towards a student's attendance:</p>${scoresHTML}
+<p>Add or change student names in the <b>Students</b> tab. See totals in the <b>Reports</b> tab.</p>`;
+
+const pct=o=>{const n=o.P+o.L+o.A+o.E;return n?Math.round((o.P*SCORE.P+o.L*SCORE.L+o.E*SCORE.E+o.A*SCORE.A)/n):null};
+function count(r,list){const o={P:0,A:0,L:0,E:0,N:0};list.forEach(s=>{const k=r[s.id];k?o[k]++:o.N++});return o}
+let snapKey='',snap={};
+function diffDay(){const now=recs()[date]||{},ch=[];new Set([...Object.keys(snap),...Object.keys(now)]).forEach(id=>{const a=snap[id]||'',b=now[id]||'';if(a!==b){const st=cls().students.find(x=>x.id===id);if(st)ch.push({name:st.name,a,b})}});return ch.sort((x,y)=>x.name.localeCompare(y.name))}
+function barTxt(){const c=cls(),o=count(recs()[date]||{},c.students),n=c.students.length,k=diffDay().length;
+  return k?`${k} change${k===1?'':'s'} to save · ${n-o.N} of ${n} marked`:(Object.keys(snap).length?`✓ Saved · ${n-o.N} of ${n} marked`:`${n-o.N} of ${n} marked. Press Save when you finish.`)}
+function updBar(){const t=$('sbt'),b=document.querySelector('[data-act=saveday]');if(!t)return;t.textContent=barTxt();const k=diffDay().length;b.classList.toggle('gold',k>0);b.classList.toggle('primary',!k)}
+function sumHTML(o,n){if(!n)return'';const seg=k=>o[k]?`<i class="b${k}" style="width:${o[k]/n*100}%"></i>`:'';const done=n-o.N;
+  return `<div class="status ${o.N?'todo':'done'}">${o.N?`${done} of ${n} students marked. ${o.N} still to mark.`:'✓ All students marked. Saved.'}</div>
+<div class="meter">${seg('P')}${seg('L')}${seg('E')}${seg('A')}</div><div class="chips"><span><b>${o.P}</b> present</span><span><b>${o.L}</b> late</span><span><b>${o.E}</b> excused</span><span><b>${o.A}</b> absent</span></div>`}
+function stats(c,f,t){const R=recs();const days=Object.keys(R).filter(d=>(!f||d>=f)&&(!t||d<=t)&&Object.keys(R[d]).length).sort();
+  const per={};c.students.forEach(s=>per[s.id]={P:0,A:0,L:0,E:0});
+  days.forEach(d=>{for(const[sid,k] of Object.entries(R[d]))if(per[sid]&&k in per[sid])per[sid][k]++});return{days,per}}
+
+function welcome(){return `<section class="card hero"><h1>Welcome! Let's set up your class</h1>
+<p>This takes one minute. After that, you take attendance each day with one tap per student.</p>
+<form id="setup"><label class="f" for="fname">1. Your name</label><input id="fname" autocomplete="name" placeholder="Example: Teacher Grace" value="${esc(S.facilitator)}">
+<label class="f" for="cname">2. Name of your class or group</label><input id="cname" required placeholder="Example: Morning Group A">
+<button class="btn primary wide" style="margin-top:20px">Start</button></form>
+<p class="hint" style="margin-top:16px">Already used this on another phone? <label class="btn sm">Bring back a safety copy<input type="file" accept=".json,application/json" data-restore hidden></label></p></section>`}
+
+function calInner(){const c=cls(),R=recs(),ids=new Set(c.students.map(s=>s.id)),n=ids.size,t0=today();
+  const[y,m]=calM.split('-').map(Number),dim=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
+  let cells='';const tot={P:0,A:0,L:0,E:0};let days=0;for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const k=calM+'-'+pad(d),r=R[k]||{},o={P:0,A:0,L:0,E:0};let mk=0;
+    for(const[sid,v] of Object.entries(r))if(ids.has(sid)&&v in o){o[v]++;tot[v]++;mk++}
+    const st=!mk?'':mk>=n?'full':'part',p=pct(o);if(mk)days++;
+    const lab=nice(k)+': '+(!mk?'attendance not taken':mk>=n?'attendance done':'attendance not finished');
+    cells+=`<button class="day ${st}${k===date?' sel':''}${k===t0?' tdy':''}" data-act="pick" data-d="${k}"${k>t0?' disabled':''} aria-pressed="${k===date}" aria-label="${esc(lab)}" title="${esc(lab)}"><b>${d}</b><small>${k===t0?'Today':mk>=n?'✓':'&nbsp;'}</small></button>`}
+  const title=new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}),atEnd=calM>=t0.slice(0,7);
+  return `<div class="step"><i>1</i><h2>Choose the day</h2></div>
+<div class="ch"><button class="ib" data-act="mprev" aria-label="Previous month">‹</button><h3>${title}</h3><button class="ib" data-act="mnext" aria-label="Next month"${atEnd?' disabled':''}>›</button></div>
+<p class="msum"><span>${days?`<b>${days}</b> class day${days===1?'':'s'} this month`:'No attendance taken this month yet'}</span>${calM!==t0.slice(0,7)||date!==t0?'<button class="btn sm gold" data-act="mtoday">Go back to today</button>':''}</p>
+<div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')}${cells}</div>
+<div class="legend"><span><i style="background:var(--P);border-color:var(--P)"></i>Done</span><span><i style="background:var(--soft);border:2px solid var(--gold)"></i>Not finished</span><span><i></i>Not taken</span></div>`}
+
+const row=(s,v,i)=>`<li data-sid="${esc(s.id)}" data-n="${esc(normc(s.name))}"><span class="nm"><span class="num">${i+1}.</span>${esc(s.name)}</span><div class="seg" role="group" aria-label="${esc(s.name)}">${['P','A','L','E'].map(k=>`<button class="st st${k}${v===k?' on':''}" data-act="mark" data-k="${k}" aria-pressed="${v===k}">${ST[k]}</button>`).join('')}</div></li>`;
+function take(){const c=cls(),r=recs()[date]||{},list=sorted(c),key=cur+'|'+date;if(key!==snapKey){snapKey=key;snap=Object.assign({},r)}
+  return `${guideDone?'':`<section class="card guide"><h2>How to take attendance</h2>${guideHTML}<button class="btn primary" data-act="gotit">OK, I understand</button></section>`}
+<section class="card" id="day"><div class="dnav"><button class="ib" data-act="prev" aria-label="Previous day">‹</button>
+<div class="dt2"><span>Attendance for</span><b>${esc(nice(date))}</b>${date===today()?'<i class="tg">Today</i>':''}</div>
+<button class="ib" data-act="next" aria-label="Next day"${date>=today()?' disabled':''}>›</button></div>
+<div class="dsub">${date!==today()?'<button class="btn sm gold" data-act="mtoday">Back to today</button>':''}<label class="dlab">Other date:<input type="date" id="date" value="${date}" max="${today()}"></label></div>
+${list.length?`<div id="sum">${sumHTML(count(r,list),list.length)}</div>
+<div class="quick"><button class="btn gold" data-act="allP">Mark everyone else Present</button></div>
+${list.length>8?`<div class="sbox" style="margin:10px 0 4px">${ICON}<input type="search" id="rq" placeholder="Find a name in this list" aria-label="Find a name in this list"></div>`:''}
+<ul class="roll">${list.map((s,i)=>row(s,r[s.id],i)).join('')}</ul>
+<div class="quick"><button class="btn ghost sm dangerT" data-act="clearDay">Remove all marks for this day</button></div>
+<div class="savebar"><span id="sbt">${esc(barTxt())}</span><button class="btn ${diffDay().length?'gold':'primary'}" data-act="saveday">✓ Save attendance</button></div>`
+:`<div class="empty"><p>There are no students in ${esc(c.name)} yet.<br>First, add your students' names.</p><button class="btn primary" data-act="go" data-v="students">Add students</button></div>`}</section>`}
+
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+function results(){const list=[];(fs==='all'?S.classes:S.classes.filter(c=>c.id===cur)).forEach(c=>c.students.forEach(s=>{const sc=matchScore(s.name,fq);if(sc)list.push({c,s,sc})}));
+  list.sort((a,b)=>b.sc-a.sc||a.s.name.localeCompare(b.s.name));
+  if(!list.length)return fq.trim()?`<p class="empty">No student found for "${esc(fq)}".<br>Check the spelling, or type fewer letters.</p>`:'<p class="empty">No students yet. Add them in the Students tab.</p>';
+  const head=fq.trim()?`<b>${list.length}</b> student${list.length===1?'':'s'} found. Tap a name to see every day.`:`All ${list.length} students. Start typing to find one, or tap a name.`;
+  return `<p class="rcount">${head}</p><ul class="rlist">${list.slice(0,300).map(({c,s})=>{const{h,o}=sumFor(c.id,s.id,'',''),p=pct(o),last=h.slice(0,7).reverse();
+    return `<li><button class="ritem" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}"><span class="rn">${hl(s.name,fq)}</span><span class="go">See all days ›</span><span class="rc">${S.classes.length>1?esc(c.name)+' · ':''}${p===null?'No attendance yet':p+'% attendance · '+h.length+' day'+(h.length===1?'':'s')}</span>${last.length?`<span class="dots" aria-hidden="true">${last.map(x=>`<i class="dt d${x.k||'N'}"></i>`).join('')}</span>`:''}</button></li>`}).join('')}</ul>`}
+function pcal(c,s){const R=S.records[c.id]||{},t0=today();const[y,m]=pM.split('-').map(Number),dim=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
+  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const k=pM+'-'+pad(d),met=R[k]&&Object.keys(R[k]).length,v=met?(R[k][s.id]||'N'):'';
+    cells+=met?`<button class="day pk k${v}" data-act="openday" data-d="${k}" title="${esc(nice(k))}: ${v==='N'?'Not marked':ST[v]}" aria-label="${esc(nice(k))}: ${v==='N'?'Not marked':ST[v]}"><b>${d}</b><small>${v==='N'?'–':v}</small></button>`:`<span class="day nocls"><b>${d}</b><small>&nbsp;</small></span>`}
+  const title=new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  return `<div class="ch"><button class="ib" data-act="pmprev" aria-label="Previous month">‹</button><h3>${title}</h3><button class="ib" data-act="pmnext" aria-label="Next month"${pM>=t0.slice(0,7)?' disabled':''}>›</button></div>
+<div class="grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')}${cells}</div>
+<div class="legend"><span><i style="background:var(--P);border-color:var(--P)"></i>P = Present</span><span><i style="background:var(--L);border-color:var(--L)"></i>L = Late</span><span><i style="background:var(--E);border-color:var(--E)"></i>E = Excused</span><span><i style="background:var(--A);border-color:var(--A)"></i>A = Absent</span><span><i style="border:2px dashed var(--mute)"></i>Not marked</span><span><i style="opacity:.4"></i>No class</span></div>`}
+function profile(){const c=S.classes.find(x=>x.id===prof.c),s=c&&c.students.find(x=>x.id===prof.s);if(!s){prof=null;return''}
+  const t0=today();let f='',t='';if(pp==='month'){f=t0.slice(0,8)+'01';t=t0}else if(pp==='week'){f=shift(t0,-6);t=t0}
+  if(!pM){const h0=sHist(c.id,s.id,'','');pM=(h0[0]?h0[0].d:t0).slice(0,7)}
+  const{h,o}=sumFor(c.id,s.id,f,t),p=pct(o),rows=h.filter(x=>pf==='all'||(x.k||'N')===pf);
+  const chip=(k,l,n)=>`<button class="btn sm chip" data-act="pf" data-k="${k}" aria-pressed="${pf===k}">${l}: ${n}</button>`;
+  const per=(k,l)=>`<button class="btn sm" data-act="pp" data-k="${k}" aria-pressed="${pp===k}">${l}</button>`;
+  const cnt=(k,l)=>`<span><i class="dt d${k}"></i>${l}<b>${o[k]}</b></span>`;
+  return `<section class="card prof" id="prof"><div class="phead"><div><h2>${esc(s.name)}</h2><p class="hint" style="margin:4px 0 0">${esc(c.name)}</p></div><button class="btn sm" data-act="closeprof">✕ Close</button></div>
+<div class="range">${per('all','All days')}${per('month','This month')}${per('week','Last 7 days')}</div>
+<div class="pbig"><div class="ring" style="--p:${p||0};--rc:${p!==null&&p<75?'var(--A)':'var(--P)'}"><div><b>${p===null?'–':p+'%'}</b><span>attendance</span></div></div>
+<div class="pcounts">${cnt('P','Present')}${cnt('L','Late')}${cnt('E','Excused')}${cnt('A','Absent')}${o.N?cnt('N','Not marked'):''}<span>Class days<b>${h.length}</b></span></div></div>
+${p!==null&&p<75?'<div class="status todo" style="color:var(--A)">Attendance is below 75%. Talk to this student.</div>':''}
+<div class="missed"><h3>Days missed (absent): ${o.A}</h3>${o.A?`<ul>${h.filter(x=>x.k==='A').map(x=>`<li>${esc(nice(x.d))}</li>`).join('')}</ul>`:'<p>No missed days. Well done!</p>'}</div>
+<h3 class="sub">Every day, newest first</h3><div class="row2">${chip('all','All',h.length)}${chip('P','Present',o.P)}${chip('L','Late',o.L)}${chip('E','Excused',o.E)}${chip('A','Absent',o.A)}${o.N?chip('N','Not marked',o.N):''}</div>
+${rows.length?`<ul class="hist">${rows.map(x=>`<li><span class="hd">${esc(nice(x.d))}</span>${PILL(x.k)}<button class="btn sm ghost" data-act="openday" data-d="${x.d}">Change ›</button></li>`).join('')}</ul>`:'<p class="empty">No days match this choice.</p>'}</section>`}
+function find(){return `<section class="card"><h2>Search for a student</h2>
+<div class="sbox">${ICON}<input type="search" id="fq" value="${esc(fq)}" placeholder="Type a student's name" autocomplete="off" aria-label="Type a student's name"><button class="clr" data-act="fclear" aria-label="Clear search">✕</button></div>
+<p class="hint">Type any part of the first or last name. Small spelling mistakes are OK.</p>
+${S.classes.length>1?`<div class="scope"><button class="btn sm" data-act="fs" data-k="all" aria-pressed="${fs==='all'}">All my classes</button><button class="btn sm" data-act="fs" data-k="one" aria-pressed="${fs==='one'}">Only ${esc(cls().name)}</button></div>`:''}
+${prof?'':`<div id="fres">${results()}</div>`}</section>${prof?profile():''}`}
+function openProf(cid,sid){prof={c:cid,s:sid};pf='all';pp='all';pM=null;const c=S.classes.find(x=>x.id===cid),s=c&&c.students.find(x=>x.id===sid);fq=s?s.name:'';view='find';render();setTimeout(()=>{const p=$('prof');p&&p.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+function students(){const c=cls(),list=sorted(c),{per}=stats(c,'','');
+  return `<section class="card"><h2>Add a student</h2>
+<form id="addOne" class="inline"><label for="newName" class="sr">Student name</label><input id="newName" placeholder="Write the student's full name" autocomplete="off"><button class="btn primary">Add student</button></form>
+<details class="bulk"><summary>Have a list? Add many names at once</summary><p class="hint">Write or paste one name on each line.</p><textarea id="bulk" rows="7" aria-label="Names, one on each line"></textarea><div style="margin:8px 0"><button class="btn primary" data-act="bulk">Add all these names</button></div></details></section>
+<section class="card"><h2>${esc(c.name)}: ${list.length} student${list.length===1?'':'s'}</h2>${list.length>6?'<input type="search" id="q" placeholder="Find a student" aria-label="Find a student" style="margin-bottom:8px">':''}
+${list.length?`<ul class="slist">${list.map(s=>{const p=pct(per[s.id]);return `<li data-sid="${esc(s.id)}" data-n="${esc(s.name.toLowerCase())}"><span class="nm">${esc(s.name)}</span><span class="rt">${p===null?'No attendance yet':p+'% attendance'}</span><button class="btn sm gold" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">See all days</button><button class="btn sm" data-act="ren">Change name</button><button class="btn sm ghost dangerT" data-act="del">Remove</button></li>`}).join('')}</ul>`:'<p class="empty">No students yet. Add the first one above.</p>'}</section>
+<section class="card"><h2>More options</h2><div class="row2"><button class="btn" data-act="newClass">+ Add another class</button><button class="btn" data-act="renClass">Change class name</button><button class="btn" data-act="fac">My name: ${esc(S.facilitator||'not set')}</button><button class="btn ghost dangerT" data-act="delClass">Delete this class</button></div></section>`}
+
+function reports(){const c=cls(),{days,per}=stats(c,from,to),list=sorted(c);
+  const tot={P:0,A:0,L:0,E:0};list.forEach(s=>{for(const k in tot)tot[k]+=per[s.id][k]});const avg=pct(tot);
+  const low=list.filter(s=>{const p=pct(per[s.id]);return p!==null&&p<75});
+  const pb=(k,l)=>`<button class="btn sm" data-act="preset" data-p="${k}" aria-pressed="${preset===k}">${l}</button>`;
+  return `<section class="card"><h2>Report for ${esc(c.name)}</h2>
+<div class="range">${pb('all','All time')}${pb('month','This month')}${pb('week','Last 7 days')}</div>
+<details class="custom"${preset==='custom'?' open':''}><summary>Choose your own dates</summary><div class="dates"><label>From<input type="date" id="from" value="${from}"></label><label>To<input type="date" id="to" value="${to}"></label></div></details>
+<div class="kpis"><div class="kpi"><b>${days.length}</b><span>class days</span></div><div class="kpi"><b>${avg===null?'–':avg+'%'}</b><span>class attendance</span></div><div class="kpi${low.length?' low':''}"><b>${low.length}</b><span>students below 75%</span></div></div>
+${list.length&&days.length?`<table class="stack"><thead><tr><th>Student</th><th>Present</th><th>Late</th><th>Excused</th><th>Absent</th><th>Attendance</th></tr></thead><tbody>
+${list.map(s=>{const o=per[s.id],p=pct(o),lw=p!==null&&p<75;return `<tr class="${lw?'low':''}"><td><button class="lnk" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">${esc(s.name)}</button>${lw?'<span class="flag">Talk to this student</span>':''}</td><td data-l="Present">${o.P}</td><td data-l="Late">${o.L}</td><td data-l="Excused">${o.E}</td><td data-l="Absent">${o.A}</td><td data-l="Attendance">${p===null?'–':`<span class="rb"><i><u style="width:${p}%"></u></i>${p}%</span>`}</td></tr>`}).join('')}</tbody></table>`
+:'<p class="empty">No attendance taken in these dates yet.</p>'}
+${list.length&&days.length?'<p class="hint">Tap a name to see that student\'s attendance for every day.</p>':''}<p class="hint" style="margin-top:14px">How marks are counted:</p>${scoresHTML}
+<div class="row2" style="margin-top:12px"><button class="btn primary dlb" data-act="xlsx">Save report as Excel file</button></div><p class="hint">The Excel file has two pages: a summary for each student (with the days they missed) and the daily register for every day. Needs internet to make the file.</p></section>
+<section class="card"><h2>Safety copy</h2><p class="hint">Your records are kept only on this phone. Save a safety copy every week. If you get a new phone, open this page there and bring the safety copy back.</p>
+<div class="row2"><button class="btn primary dlb" data-act="backup">Save a safety copy</button><label class="btn">Bring back a safety copy<input type="file" accept=".json,application/json" data-restore hidden></label><button class="btn ghost" data-act="copybk">Copy safety copy as text</button></div></section>
+<section class="card"><h2>Start fresh on this phone</h2><p class="hint">Deletes every class, student and attendance record on this phone, so the app is empty like new. Use it when the phone is given to a new facilitator, or to remove test records.</p>
+<button class="btn dangerT" data-act="wipe">Delete everything on this phone</button></section>`}
+
+function render(){
+  $('bar').hidden=!S.classes.length;
+  $('cls').innerHTML=S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.name)} (${c.students.length})</option>`).join('');
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===view)));
+  $('app').innerHTML=!S.classes.length?welcome():view==='take'?take():view==='students'?students():view==='find'?find():reports();
+}
+
+function addClass(name){const c={id:uid(),name,students:[]};S.classes.push(c);cur=c.id;save();return c}
+function csvText(){const c=cls(),{days,per}=stats(c,from,to),R=recs(),q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const head=['Student',...days,'Present','Late','Excused','Absent','Attendance %'];
+  const rows=sorted(c).map(s=>{const o=per[s.id],p=pct(o);return [q(s.name),...days.map(d=>R[d][s.id]||''),o.P,o.L,o.E,o.A,p===null?'':p].join(',')});
+  return [q('Raise Them Foundation - English Immersion, Mahama Camp'),`${q('Class: '+c.name)},${q('Facilitator: '+(S.facilitator||''))}`,q('P = Present 100%, L = Late 85%, E = Excused 100%, A = Absent 0%'),head.map(q).join(','),...rows].join('\n')}
+let xlP=null;
+function loadXL(){if(window.ExcelJS)return Promise.resolve();if(!xlP)xlP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=()=>window.ExcelJS?res():rej();sc.onerror=()=>{xlP=null;rej()};document.head.appendChild(sc)});return xlP}
+function buildXlsx(){const c=cls(),{days,per}=stats(c,from,to),R=recs(),list=sorted(c);
+  const wb=new ExcelJS.Workbook();wb.creator='Raise Them Foundation';
+  const F=a=>({type:'pattern',pattern:'solid',fgColor:{argb:a}}),th={style:'thin',color:{argb:'FFD0D7DD'}},BOR={top:th,left:th,bottom:th,right:th};
+  const NAVY='FF1C3548',GOLD='FFB08D57';
+  const SC={P:{f:'FFDCE6EF',c:'FF1C3548'},L:{f:'FFF1E4CC',c:'FF8A6C3E'},E:{f:'FFE5E8EB',c:'FF4F5B63'},A:{f:'FFF6D6D2',c:'FFB4443A'}};
+  const sd=d=>parse(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const period=days.length?`${nice(from||days[0])} to ${nice(to||days[days.length-1])}`:(from||to?`${from?nice(from):'start'} to ${to?nice(to):'today'}`:'All time');
+  const head=(ws,lastCol,title)=>{
+    ws.mergeCells(1,1,1,lastCol);const t=ws.getCell(1,1);t.value='Raise Them Foundation · English Immersion Program, Mahama Camp';t.font={bold:true,size:15,color:{argb:'FFFFFFFF'}};t.fill=F(NAVY);t.alignment={vertical:'middle',indent:1};ws.getRow(1).height=30;
+    ws.mergeCells(2,1,2,lastCol);const t2=ws.getCell(2,1);t2.value=title;t2.font={bold:true,size:14,color:{argb:'FF8A6C3E'}};ws.getRow(2).height=22;
+    [['Class',c.name],['Facilitator',S.facilitator||'–'],['Period',period],['Saved on',nice(today())]].forEach(([k,v],i)=>{ws.mergeCells(3+i,1,3+i,lastCol);const x=ws.getCell(3+i,1);x.value={richText:[{text:k+':  ',font:{bold:true}},{text:v}]}})};
+  // Sheet 1: Summary
+  const ws=wb.addWorksheet('Summary',{views:[{state:'frozen',ySplit:9}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  ws.columns=[{width:6},{width:30},{width:11},{width:11},{width:9},{width:11},{width:10},{width:12},{width:14},{width:48},{width:30}];
+  head(ws,11,'Attendance summary for each student');
+  ws.mergeCells('A7:K7');const k=ws.getCell('A7');k.value='How marks count:   Present = 100%    Late = 85%    Excused = 100%    Absent = 0%';k.font={italic:true,color:{argb:'FF5C6A73'}};
+  const H=['No.','Student name','Class days','Present','Late','Excused','Absent','Not marked','Attendance','Days missed (absent)','Note'];
+  const hr=ws.getRow(9);H.forEach((h,i)=>{const x=hr.getCell(i+1);x.value=h;x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill=F(NAVY);x.alignment={vertical:'middle',horizontal:i>1&&i<9?'center':'left',wrapText:true};x.border=BOR});hr.height=30;
+  const tot={P:0,L:0,E:0,A:0};let r=10;
+  list.forEach((s,i)=>{const o=per[s.id];for(const q in tot)tot[q]+=o[q];const marked=o.P+o.L+o.E+o.A,p=pct(o),low=p!==null&&p<75;
+    const miss=days.filter(d=>R[d][s.id]==='A').map(sd).join(',  ');
+    const row=ws.getRow(r++);[i+1,s.name,days.length,o.P,o.L,o.E,o.A,days.length-marked,p===null?'–':p/100,miss||(marked?'None':'–'),low?'Below 75% – talk to this student':''].forEach((v,j)=>{const x=row.getCell(j+1);x.value=v;x.border=BOR;
+      x.alignment={vertical:'top',horizontal:j>1&&j<9?'center':'left',wrapText:j===9||j===10};if(i%2)x.fill=F('FFF7F9FA')});
+    row.getCell(2).font={bold:true};row.getCell(9).numFmt='0%';row.getCell(9).font={bold:true,color:{argb:low?'FFB4443A':NAVY}};
+    if(low){row.getCell(9).fill=F('FFF6D6D2');row.getCell(11).font={bold:true,color:{argb:'FFB4443A'}}}
+    if(o.A)row.getCell(10).font={color:{argb:'FFB4443A'}}});
+  const avg=pct(tot),fr=ws.getRow(r);['','Class average','','','','','','',avg===null?'–':avg/100,'',''].forEach((v,j)=>{const x=fr.getCell(j+1);x.value=v;x.font={bold:true,color:{argb:NAVY}};x.fill=F('FFF7F3EC');x.border={top:{style:'medium',color:{argb:GOLD}},bottom:th};x.alignment={horizontal:j>1&&j<9?'center':'left'}});fr.getCell(9).numFmt='0%';
+  if(!list.length||!days.length){ws.getCell(r+2,2).value='No attendance recorded in this period.'}
+  // Sheet 2: Daily register
+  const n=Math.max(days.length+2,8),wd=wb.addWorksheet('Daily register',{views:[{state:'frozen',xSplit:2,ySplit:9}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  wd.getColumn(1).width=6;wd.getColumn(2).width=30;for(let j=3;j<=n;j++)wd.getColumn(j).width=11;
+  head(wd,n,'Daily register: every class day');
+  const lg=wd.getRow(7);lg.getCell(2).value='What the colours mean:';lg.getCell(2).font={italic:true,color:{argb:'FF5C6A73'}};
+  [['P','Present'],['L','Late'],['E','Excused'],['A','Absent']].forEach(([q,l],i)=>{const x=lg.getCell(3+i);x.value=l;x.fill=F(SC[q].f);x.font={bold:true,color:{argb:SC[q].c}};x.alignment={horizontal:'center'};x.border=BOR});
+  if(n>=7){const x=lg.getCell(7);x.value='– = not marked';x.font={color:{argb:'FF8A959C'}}}
+  const dh=wd.getRow(9);['No.','Student name',...days.map(d=>parse(d).toLocaleDateString('en-GB',{weekday:'short'})+'\n'+parse(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))].forEach((v,j)=>{const x=dh.getCell(j+1);x.value=v;x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill=F(NAVY);x.alignment={horizontal:j>1?'center':'left',vertical:'middle',wrapText:true};x.border=BOR});dh.height=34;
+  list.forEach((s,i)=>{const row=wd.getRow(10+i);row.getCell(1).value=i+1;row.getCell(2).value=s.name;row.getCell(2).font={bold:true};[1,2].forEach(j=>row.getCell(j).border=BOR);
+    days.forEach((d,j)=>{const v=R[d][s.id],x=row.getCell(3+j);x.border=BOR;x.alignment={horizontal:'center'};if(v){x.value=ST[v];x.fill=F(SC[v].f);x.font={bold:v==='A',color:{argb:SC[v].c}}}else{x.value='–';x.font={color:{argb:'FF8A959C'}}}})});
+  if(!days.length)wd.getCell(10,2).value='No attendance recorded in this period.';
+  return wb}
+const backupText=()=>JSON.stringify(Object.assign({app:'rtf-attendance',exportedAt:new Date().toISOString()},S),null,1);
+
+document.addEventListener('click',async e=>{
+  if(e.target.id==='hdLogo'){updCover();const cv=$('cover');cv.hidden=false;document.body.classList.add('covered');requestAnimationFrame(()=>cv.classList.remove('out'));return}
+  const t=e.target.closest('.tab');if(t){view=t.dataset.v;render();window.scrollTo(0,0);return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,li=b.closest('li'),sid=li&&li.dataset.sid;
+  if(a==='mark'){const k=b.dataset.k,R=recs();R[date]=R[date]||{};if(R[date][sid]===k)delete R[date][sid];else R[date][sid]=k;
+    const r=R[date];if(!Object.keys(r).length)delete R[date];save();
+    li.querySelectorAll('.st').forEach(x=>{const on=r[sid]===x.dataset.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
+    const co=count(r,cls().students),nn=cls().students.length;$('sum').innerHTML=sumHTML(co,nn);updBar();return}
+  if(a==='saveday'){save();const ch=diffDay(),first=!Object.keys(snap).length,now=recs()[date]||{},co=count(now,cls().students);
+    const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: marked ${ST[x.b]}</li>`:!x.b?`<li><b>${esc(x.name)}</b>: mark removed (${ST[x.a]})</li>`:`<li><b>${esc(x.name)}</b>: ${ST[x.a]} → <b>${ST[x.b]}</b></li>`;
+    const title=!ch.length?'Nothing new to save':first?'✓ Attendance saved':'✓ Changes saved';
+    const intro=!ch.length?'<p>You have not changed anything since the last save. This day is already saved.</p>':first?`<p>${ch.length} student${ch.length===1?'':'s'} marked for the first time:</p>`:`<p>You changed ${ch.length} mark${ch.length===1?'':'s'}:</p>`;
+    const list=ch.length?`<ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`:'';
+    snap=Object.assign({},now);updBar();
+    await ask(title,{html:`<p style="font-weight:700;color:var(--P)">${esc(nice(date))}</p>${intro}${list}<p class="tot">Now: ${co.P} present · ${co.L} late · ${co.E} excused · ${co.A} absent</p>${co.N?`<p style="color:var(--A);font-weight:700">${co.N} student${co.N===1?' is':'s are'} not marked yet.</p>`:''}`,ok:'OK',cancel:null});return}
+  if(a==='open'){openProf(b.dataset.c,b.dataset.s);return}
+  if(a==='closeprof'){prof=null;render();return}
+  if(a==='fclear'){fq='';prof=null;render();$('fq').focus();return}
+  if(a==='fs'){fs=b.dataset.k;prof=null;render();return}
+  if(a==='pf'){pf=b.dataset.k;render();return}
+  if(a==='pp'){pp=b.dataset.k;render();return}
+  if(a==='pmprev'||a==='pmnext'){const[y,m]=pM.split('-').map(Number);pM=ymd(new Date(y,m-1+(a==='pmnext'?1:-1),1)).slice(0,7);render();return}
+  if(a==='openday'){if(prof)cur=prof.c;date=b.dataset.d;calM=date.slice(0,7);view='take';render();setTimeout(()=>{const d=$('day');d&&d.scrollIntoView({block:'start'})},30);return}
+  if(a==='wipe'){const nC=S.classes.length,nS=S.classes.reduce((t,c)=>t+c.students.length,0);
+    if(!await ask('Delete everything?',{html:`<p>This deletes <b>${nC} class${nC===1?'':'es'}</b>, <b>${nS} students</b> and all their attendance from this phone.</p><p>It cannot be undone. Save a safety copy first if you may need these records.</p>`,ok:'Continue',cancel:'No, keep everything',danger:true}))return;
+    if(!await ask('Are you completely sure?',{html:'<p>After this, the app will be empty and ready for a new facilitator.</p>',ok:'Yes, delete everything',cancel:'No, stop',danger:true}))return;
+    try{ls&&ls.removeItem(KEY);ls&&ls.removeItem(GKEY)}catch(err){}
+    S=blank();cur=null;view='take';guideDone=false;prof=null;fq='';snapKey='';date=today();render();window.scrollTo(0,0);toast('✓ Everything deleted. The app is ready to start fresh.');return}
+  if(a==='help'){await ask('How to use this app',{html:guideHTML,ok:'OK',cancel:null});return}
+  if(a==='gotit'){guideDone=true;try{ls&&ls.setItem(GKEY,'1')}catch(err){}render();toast('You can open the guide any time with "? How to use"');return}
+  if(a==='pick'){date=b.dataset.d;render();const d=$('day');if(d&&d.getBoundingClientRect().top>innerHeight*.5)d.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(a==='mprev'||a==='mnext'){const[y,m]=calM.split('-').map(Number);calM=ymd(new Date(y,m-1+(a==='mnext'?1:-1),1)).slice(0,7);$('cal').innerHTML=calInner();return}
+  if(a==='prev'||a==='next'){const nd=shift(date,a==='prev'?-1:1);if(nd>today())return;date=nd;calM=date.slice(0,7);render();return}
+  if(a==='mtoday'){date=today();calM=date.slice(0,7);render();return}
+  if(a==='go'){view=b.dataset.v;render();return}
+  if(a==='allP'){const R=recs();R[date]=R[date]||{};let n=0;cls().students.forEach(s=>{if(!R[date][s.id]){R[date][s.id]='P';n++}});save();render();toast(n?n+(n===1?' student':' students')+' marked Present':'Everyone is already marked');return}
+  if(a==='clearDay'){if(await ask('Remove all marks?',{html:`<p>All marks for ${esc(nice(date))} will be removed. You can mark them again after.</p>`,ok:'Yes, remove',cancel:'No, keep them',danger:true})){delete recs()[date];save();render()}return}
+  if(a==='bulk'){const c=cls(),have=new Set(c.students.map(s=>s.name.toLowerCase()));let add=0,skip=0;
+    $('bulk').value.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(n=>{if(have.has(n.toLowerCase()))skip++;else{have.add(n.toLowerCase());c.students.push({id:uid(),name:n});add++}});
+    save();render();toast(`${add} name${add===1?'':'s'} added`+(skip?` · ${skip} were already on the list`:''));return}
+  if(a==='ren'){const s=cls().students.find(x=>x.id===sid);const n=await ask('Change name',{input:s.name,ok:'Save'});if(n){s.name=n;save();render();toast('Name saved')}return}
+  if(a==='del'){const c=cls(),s=c.students.find(x=>x.id===sid);
+    if(await ask('Remove '+s.name+'?',{html:'<p>This student and all their attendance will be removed from this class.</p>',ok:'Yes, remove',cancel:'No, keep',danger:true})){c.students=c.students.filter(x=>x.id!==sid);Object.values(recs()).forEach(r=>delete r[sid]);save();render();toast(s.name+' removed')}return}
+  if(a==='newClass'){const n=await ask('Name of the new class',{input:'',ph:'Example: Afternoon Group B',ok:'Create class'});if(n){addClass(n);view='students';render();toast('Class created. Now add students.')}return}
+  if(a==='renClass'){const c=cls(),n=await ask('Change class name',{input:c.name});if(n){c.name=n;save();render()}return}
+  if(a==='fac'){const n=await ask('Your name',{input:S.facilitator,ph:'Example: Teacher Grace'});if(n!==null){S.facilitator=n;save();render()}return}
+  if(a==='delClass'){const c=cls();if(await ask('Delete '+c.name+'?',{html:`<p>This deletes the class, its ${c.students.length} students and all their attendance. It cannot be undone. Save a safety copy first if you are not sure.</p>`,ok:'Yes, delete',cancel:'No, keep it',danger:true})){
+    S.classes=S.classes.filter(x=>x.id!==c.id);delete S.records[c.id];cur=(S.classes[0]||{}).id||null;view='take';save();render()}return}
+  if(a==='preset'){preset=b.dataset.p;const t0=today();if(preset==='all'){from=to=''}else if(preset==='week'){from=shift(t0,-6);to=t0}else{from=t0.slice(0,8)+'01';to=t0}render();return}
+  const fn=(cls()||{name:''}).name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'class';
+  if(a==='xlsx'){if(b.disabled)return;b.disabled=true;const lab=b.textContent;b.textContent='Preparing the Excel file…';
+    try{await loadXL();const wb=buildXlsx();const buf=await wb.xlsx.writeBuffer();await download(`Attendance ${fn} ${today()}.xlsx`,new Blob([buf]))}
+    catch(err){toast('Could not make the Excel file. Please check the internet and try again.')}
+    b.disabled=false;b.textContent=lab;return}
+  if(a==='backup'){download(`rtf-attendance-safety-copy-${today()}.json`,backupText());return}
+  if(a==='copybk'){copy(backupText(),'Safety copy');return}
+});
+
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='setup'){const n=$('cname').value.trim();if(!n)return;S.facilitator=$('fname').value.trim();addClass(n);view='students';render();toast('Class created. Now add your students.');setTimeout(()=>{const x=$('newName');x&&x.focus()},50)}
+  if(e.target.id==='addOne'){const i=$('newName'),n=i.value.replace(/\s+/g,' ').trim();if(!n){toast('Please write a name first');return}const c=cls();
+    if(c.students.some(s=>s.name.toLowerCase()===n.toLowerCase())){toast(n+' is already on the list');return}
+    c.students.push({id:uid(),name:n});save();render();toast('✓ '+n+' added');const x=$('newName');x&&x.focus()}
+});
+
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='cls'){cur=t.value;render();return}
+  if(t.id==='date'&&t.value){date=t.value>today()?today():t.value;calM=date.slice(0,7);render();return}
+  if(t.id==='from'||t.id==='to'){from=$('from').value;to=$('to').value;preset='custom';render();return}
+  if(t.hasAttribute('data-restore')&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());
+      if(!o||!Array.isArray(o.classes)||typeof o.records!=='object')throw 0;
+      const n=o.classes.reduce((a,c)=>a+(c.students||[]).length,0);
+      if(await ask('Bring back this safety copy?',{html:`<p>It has ${o.classes.length} class${o.classes.length===1?'':'es'} and ${n} students${o.exportedAt?', saved on '+esc(new Date(o.exportedAt).toLocaleString('en-GB')):''}. It will replace what is on this phone now.</p>`,ok:'Yes, bring it back',cancel:'No'})){
+        S={facilitator:o.facilitator||'',classes:o.classes,records:o.records||{}};cur=(S.classes[0]||{}).id||null;view='take';save();render();toast('✓ Safety copy brought back')}
+    }catch(err){toast('That file is not a safety copy from this app')}t.value=''}
+});
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='fq'){fq=e.target.value;if(prof){prof=null;render();const i=$('fq');i.focus();i.setSelectionRange(fq.length,fq.length);return}
+    const r=$('fres');if(r)r.innerHTML=results();return}
+  if(e.target.id==='rq'){const ts=toks(e.target.value);document.querySelectorAll('.roll li').forEach(li=>li.hidden=!ts.every(t=>li.dataset.n.includes(t)));return}
+  if(e.target.id==='q'){const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.slist li').forEach(li=>li.hidden=!!v&&!li.dataset.n.includes(v))}});
+
+render();
+}
+</script>
+</body>
+</html>
