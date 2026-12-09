@@ -434,7 +434,7 @@ document.addEventListener('click',async e=>{
     const co=count(r,cls().students),nn=cls().students.length;$('sum').innerHTML=sumHTML(co,nn);updBar();return}
   if(a==='cancelday'){const ch=diffDay();if(!ch.length)return;
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: back to not marked</li>`:`<li><b>${esc(x.name)}</b>: back to ${ST[x.a]}</li>`;
-    if(!await ask('Cancel your changes?',{html:`<p>${ch.length===1?'This change':'These '+ch.length+' changes'} will be undone, and the day goes back to how it was at the last save:</p><ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`,ok:'Yes, cancel changes',cancel:'No, keep my changes',danger:true}))return;
+    if(!await ask('Cancel your changes?',{html:`<p>${ch.length===1?'This change':'These '+ch.length+' changes'} will be undone, and the day goes back to how it was at the last save:</p><ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`,ok:'Yes, cancel changes',cancel:'No, keep my changes',danger:true})){toast('Your changes are kept. Press Save when you finish.');return}
     const R=recs();if(Object.keys(snap).length)R[date]=Object.assign({},snap);else delete R[date];save();render();toast('✓ Changes cancelled. The day is back to your last save.');return}
   if(a==='saveday'){save();const ch=diffDay(),first=!Object.keys(snap).length,now=recs()[date]||{},co=count(now,cls().students);
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: marked ${ST[x.b]}</li>`:!x.b?`<li><b>${esc(x.name)}</b>: mark removed (${ST[x.a]})</li>`:`<li><b>${esc(x.name)}</b>: ${ST[x.a]} → <b>${ST[x.b]}</b></li>`;
@@ -451,8 +451,8 @@ document.addEventListener('click',async e=>{
   if(a==='pp'){pp=b.dataset.k;render();return}
   if(a==='openday'){if(prof)cur=prof.c;date=b.dataset.d;calM=date.slice(0,7);view='take';render();setTimeout(()=>{const d=$('day');d&&d.scrollIntoView({block:'start'})},30);return}
   if(a==='wipe'){const nC=S.classes.length,nS=S.classes.reduce((t,c)=>t+c.students.length,0);
-    if(!await ask('Delete everything?',{html:`<p>This deletes <b>${nC} class${nC===1?'':'es'}</b>, <b>${nS} students</b> and all their attendance from this phone.</p><p>It cannot be undone. Save a safety copy first if you may need these records.</p>`,ok:'Continue',cancel:'No, keep everything',danger:true}))return;
-    if(!await ask('Are you completely sure?',{html:'<p>After this, the app will be empty and ready for a new facilitator.</p>',ok:'Yes, delete everything',cancel:'No, stop',danger:true}))return;
+    if(!await ask('Delete everything?',{html:`<p>This deletes <b>${nC} class${nC===1?'':'es'}</b>, <b>${nS} students</b> and all their attendance from this phone.</p><p>It cannot be undone. Save a safety copy first if you may need these records.</p>`,ok:'Continue',cancel:'No, keep everything',danger:true})){toast('Nothing was deleted.');return}
+    if(!await ask('Are you completely sure?',{html:'<p>After this, the app will be empty and ready for a new facilitator.</p>',ok:'Yes, delete everything',cancel:'No, stop',danger:true})){toast('Nothing was deleted.');return}
     try{ls&&ls.removeItem(KEY);ls&&ls.removeItem(GKEY)}catch(err){}
     S=blank();cur=null;view='take';guideDone=false;prof=null;fq='';snapKey='';date=today();render();window.scrollTo(0,0);toast('✓ Everything deleted. The app is ready to start fresh.');return}
   if(a==='help'){await ask('How to use this app',{html:guideHTML,ok:'OK',cancel:null});return}
@@ -461,18 +461,18 @@ document.addEventListener('click',async e=>{
   if(a==='mtoday'){date=today();calM=date.slice(0,7);render();return}
   if(a==='go'){view=b.dataset.v;render();return}
   if(a==='allP'){const R=recs();R[date]=R[date]||{};let n=0;cls().students.forEach(s=>{if(!R[date][s.id]){R[date][s.id]='P';n++}});save();render();toast(n?n+(n===1?' student':' students')+' marked Present':'Everyone is already marked');return}
-  if(a==='clearDay'){if(await ask('Remove all marks?',{html:`<p>All marks for ${esc(nice(date))} will be removed. You can mark them again after.</p>`,ok:'Yes, remove',cancel:'No, keep them',danger:true})){delete recs()[date];save();render()}return}
+  if(a==='clearDay'){if(await ask('Remove all marks?',{html:`<p>All marks for ${esc(nice(date))} will be removed. You can mark them again after.</p>`,ok:'Yes, remove',cancel:'No, keep them',danger:true})){delete recs()[date];save();render();toast('All marks for this day were removed.')}else toast('Nothing was removed.');return}
   if(a==='bulk'){const c=cls(),have=new Set(c.students.map(s=>s.name.toLowerCase()));let add=0,skip=0;
     $('bulk').value.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(n=>{if(have.has(n.toLowerCase()))skip++;else{have.add(n.toLowerCase());c.students.push({id:uid(),name:n});add++}});
     save();render();toast(`${add} name${add===1?'':'s'} added`+(skip?` · ${skip} were already on the list`:''));return}
-  if(a==='ren'){const s=cls().students.find(x=>x.id===sid);const n=await ask('Change name',{input:s.name,ok:'Save'});if(n){s.name=n;save();render();toast('Name saved')}return}
+  if(a==='ren'){const s=cls().students.find(x=>x.id===sid);const n=await ask('Change name',{input:s.name,ok:'Save'});if(n===null)toast('Name not changed.');else if(!n)toast('The name cannot be empty. Nothing was changed.');else if(n===s.name)toast('Name not changed.');else{s.name=n;save();render();toast('✓ Name saved')}return}
   if(a==='del'){const c=cls(),s=c.students.find(x=>x.id===sid);
-    if(await ask('Remove '+s.name+'?',{html:'<p>This student and all their attendance will be removed from this class.</p>',ok:'Yes, remove',cancel:'No, keep',danger:true})){c.students=c.students.filter(x=>x.id!==sid);Object.values(recs()).forEach(r=>delete r[sid]);save();render();toast(s.name+' removed')}return}
-  if(a==='newClass'){const n=await ask('Name of the new class',{input:'',ph:'Example: Afternoon Group B',ok:'Create class'});if(n){addClass(n);view='students';render();toast('Class created. Now add students.')}return}
-  if(a==='renClass'){const c=cls(),n=await ask('Change class name',{input:c.name});if(n){c.name=n;save();render()}return}
-  if(a==='fac'){const n=await ask('Your name',{input:S.facilitator,ph:'Example: Teacher Grace'});if(n!==null){S.facilitator=n;save();render()}return}
+    if(await ask('Remove '+s.name+'?',{html:'<p>This student and all their attendance will be removed from this class.</p>',ok:'Yes, remove',cancel:'No, keep',danger:true})){c.students=c.students.filter(x=>x.id!==sid);Object.values(recs()).forEach(r=>delete r[sid]);save();render();toast(s.name+' removed')}else toast(s.name+' was not removed.');return}
+  if(a==='newClass'){const n=await ask('Name of the new class',{input:'',ph:'Example: Afternoon Group B',ok:'Create class'});if(n){addClass(n);view='students';render();toast('Class created. Now add students.')}else toast('No class was created.');return}
+  if(a==='renClass'){const c=cls(),n=await ask('Change class name',{input:c.name});if(n&&n!==c.name){c.name=n;save();render();toast('✓ Class name saved')}else toast(n===''?'The class name cannot be empty. Nothing was changed.':'Class name not changed.');return}
+  if(a==='fac'){const n=await ask('Your name',{input:S.facilitator,ph:'Example: Teacher Grace'});if(n!==null&&n!==S.facilitator){S.facilitator=n;save();render();toast(n?'✓ Your name is saved':'Your name was removed')}else toast('Your name was not changed.');return}
   if(a==='delClass'){const c=cls();if(await ask('Delete '+c.name+'?',{html:`<p>This deletes the class, its ${c.students.length} students and all their attendance. It cannot be undone. Save a safety copy first if you are not sure.</p>`,ok:'Yes, delete',cancel:'No, keep it',danger:true})){
-    S.classes=S.classes.filter(x=>x.id!==c.id);delete S.records[c.id];cur=(S.classes[0]||{}).id||null;view='take';save();render()}return}
+    S.classes=S.classes.filter(x=>x.id!==c.id);delete S.records[c.id];cur=(S.classes[0]||{}).id||null;view='take';save();render();toast(c.name+' was deleted.')}else toast('Nothing was deleted.');return}
   if(a==='preset'){preset=b.dataset.p;const t0=today();if(preset==='all'){from=to=''}else if(preset==='week'){from=shift(t0,-6);to=t0}else{from=t0.slice(0,8)+'01';to=t0}render();return}
   const fn=(cls()||{name:''}).name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'class';
   if(a==='xlsx'){if(b.disabled)return;b.disabled=true;const lab=b.textContent;b.textContent='Preparing the Excel file…';
@@ -498,7 +498,7 @@ document.addEventListener('change',async e=>{const t=e.target;
       if(!o||!Array.isArray(o.classes)||typeof o.records!=='object')throw 0;
       const n=o.classes.reduce((a,c)=>a+(c.students||[]).length,0);
       if(await ask('Bring back this safety copy?',{html:`<p>It has ${o.classes.length} class${o.classes.length===1?'':'es'} and ${n} students${o.exportedAt?', saved on '+esc(new Date(o.exportedAt).toLocaleString('en-GB')):''}. It will replace what is on this phone now.</p>`,ok:'Yes, bring it back',cancel:'No'})){
-        S={facilitator:o.facilitator||'',classes:o.classes,records:o.records||{}};cur=(S.classes[0]||{}).id||null;view='take';save();render();toast('✓ Safety copy brought back')}
+        S={facilitator:o.facilitator||'',classes:o.classes,records:o.records||{}};cur=(S.classes[0]||{}).id||null;view='take';save();render();toast('✓ Safety copy brought back')}else toast('Nothing was changed. Your records are kept.')
     }catch(err){toast('That file is not a safety copy from this app')}t.value=''}
 });
 
