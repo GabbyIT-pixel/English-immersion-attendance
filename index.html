@@ -568,7 +568,7 @@ function authView(){const back='<button type="button" class="linkb" data-act="au
 <form id="fNew"><label class="f" for="an">Your full name</label><input id="an" autocomplete="name" placeholder="Example: Grace Uwase">${pinIn('ap1','Choose a 4-digit PIN','new-password')}${pinIn('ap2','Write the same PIN again','new-password')}
 <p class="hint">Remember your PIN. It is like the PIN of a phone.</p><p class="err" id="aerr" hidden></p><button class="btn primary wide" style="margin-top:12px">Create my account</button></form>${back}</section>`;
   if(authMode==='signin')return `<section class="card authc"><h1>Sign in</h1>
-<form id="fIn"><label class="f" for="an">Your full name</label><input id="an" autocomplete="username" placeholder="The name you used before">${pinIn('ap1','Your 4-digit PIN','current-password')}
+<form id="fIn"><label class="f" for="an">Your full name</label><input id="an" autocomplete="off" placeholder="The name you used before">${pinIn('ap1','Your 4-digit PIN','current-password')}
 <p class="err" id="aerr" hidden></p><button class="btn primary wide" style="margin-top:16px">Sign in</button></form>
 <button type="button" class="linkb" data-act="auth" data-m="forgot">Forgot my PIN?</button><br>${back}</section>`;
   if(authMode==='forgot')return `<section class="card authc"><h1>Choose a new PIN</h1><p class="hint">Write your name and the code of a class you are in. Don't know a class code? Ask your programme manager to reset your PIN.</p>
@@ -720,7 +720,8 @@ async function authSubmit(id){const err=m=>{const x=$('aerr');x.hidden=false;x.t
   const btn=document.querySelector('#app form button');btn.disabled=true;const lab=btn.textContent;btn.textContent='Please wait…';
   try{const r=id==='fNew'?await api('signup',{name:nm,pin:p1}):id==='fIn'?await api('login',{name:nm,pin:p1}):await api('resetPin',{name:nm,code:$('acode').value,newPin:p1});
     await afterAuth(r);toast(id==='fNew'?(r.role==='manager'?'✓ Account created. You are the programme manager.':'✓ Account created. Welcome!'):'✓ Welcome, '+r.name+'!')}
-  catch(e){err(e.message);btn.disabled=false;btn.textContent=lab}}
+  catch(e){err(e.message);btn.disabled=false;btn.textContent=lab;
+    if(id==='fIn'&&e.status===404){const x=$('aerr');const nb=document.createElement('button');nb.type='button';nb.className='btn primary';nb.style.marginTop='10px';nb.textContent='Create my account';nb.onclick=()=>{authMode='new';render();setTimeout(()=>{$('an').value=nm;$('ap1').focus()},30)};x.appendChild(document.createElement('br'));x.appendChild(nb)}}}
 document.addEventListener('focusin',e=>{const l=e.target.closest&&e.target.closest('#modal .xo>label');if(l){const r=l.querySelector('input[type=radio]');if(r&&!r.checked){r.checked=true;updX()}}});
 document.addEventListener('submit',async e=>{e.preventDefault();const id=e.target.id;
   if(id==='fNew'||id==='fIn'||id==='fForgot'){authSubmit(id);return}

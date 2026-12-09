@@ -163,7 +163,8 @@ const actions = {
     const key = normName(name);
     await limit('login:' + key, 6, 900, 'Too many wrong tries. Please wait 15 minutes and try again.');
     const u = await getJSON('u:' + key);
-    if (!u || hashPin(pin, u.salt) !== u.hash) fail(401, 'Name or PIN is not correct. Please check and try again.');
+    if (!u) { await redis('DECR', 'rl:login:' + key); fail(404, 'There is no account with this name yet. If you are new, tap "Create my account" below. If you already made an account, check how you wrote your name.'); }
+    if (hashPin(pin, u.salt) !== u.hash) fail(401, 'The PIN is not correct. Please try again, or tap "Forgot my PIN?".');
     await redis('DEL', 'rl:login:' + key);
     return { token: await makeToken(u.name), name: u.name, role: u.role || 'facilitator', classes: await classList({ key, ...u }) };
   },
