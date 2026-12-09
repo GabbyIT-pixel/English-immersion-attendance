@@ -33,10 +33,12 @@ const normCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const gender = g => (g === 'F' || g === 'M') ? g : '';
 const now = () => new Date().toISOString();
 
+let SECRET = process.env.APP_SECRET || null;
 async function secret() {
-  if (process.env.APP_SECRET) return process.env.APP_SECRET;
+  if (SECRET) return SECRET;
   await redis('SET', 'cfg:secret', crypto.randomBytes(32).toString('hex'), 'NX');
-  return redis('GET', 'cfg:secret');
+  SECRET = await redis('GET', 'cfg:secret');
+  return SECRET;
 }
 async function makeToken(name) {
   const body = Buffer.from(JSON.stringify({ u: normName(name), exp: Date.now() + 1000 * 60 * 60 * 24 * 180 })).toString('base64url');
@@ -252,6 +254,11 @@ const actions = {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {   // daily visit from Vercel Cron keeps the free database active
+    try { if (DB_URL && DB_TOKEN) await redis('SET', 'cfg:alive', now()); res.status(200).json({ ok: true }); }
+    catch (e) { res.status(500).json({ ok: false }); }
+    return;
+  }
   if (req.method !== 'POST') { res.status(405).json({ error: 'Use POST.' }); return; }
   try {
     if (!DB_URL || !DB_TOKEN) fail(503, 'The online database is not connected yet. Ask the app manager to add Upstash Redis in Vercel.');

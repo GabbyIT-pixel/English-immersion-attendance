@@ -358,7 +358,7 @@ function setSync(busy){const el=$('sync');if(!S.user){el.hidden=true;return}el.h
   el.className='sync '+cls2;el.innerHTML=`<span>${esc(txt)}</span>${btn}`}
 addEventListener('online',()=>pull());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
-setInterval(()=>{if(!document.hidden)pull()},90000);
+setInterval(()=>{if(!document.hidden)pull()},300000);
 
 // ---------- cover, toast, dialogs ----------
 function updCover(){const h=$('cvHello');h.hidden=!S.user;h.innerHTML=S.user?`Welcome back, <b>${esc(S.user.name)}</b>!`:'';$('cvGo').textContent=S.user?'Enter':'Get started'}

@@ -55,4 +55,6 @@ Days marked "No class" are not counted.
 
 Every push to `main` updates the live app automatically.
 
+A daily Vercel Cron visit (`vercel.json`) keeps the free Upstash database active during long holidays, because free databases are archived after 30 days without use.
+
 PINs are stored only as secure hashes, sign-in is limited after repeated wrong PINs, and a facilitator can only open classes they belong to. The manager can see every class.
