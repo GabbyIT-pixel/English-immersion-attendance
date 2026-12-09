@@ -129,7 +129,7 @@ textarea{resize:vertical}
 #day{scroll-margin-top:130px}
 .chg{margin:4px 0 12px;padding-left:22px;max-height:40vh;overflow:auto}.chg li{padding:3px 0}.tot{border-top:1px solid var(--line);padding-top:10px}
 .savebar{position:sticky;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:16px;box-shadow:0 6px 20px #0d172038}
-.savebar span{flex:1 1 160px;font-size:16px;font-weight:600;color:var(--mute)}.savebar .btn{flex:1 1 200px;min-height:56px;font-size:19px}
+.savebar span{flex:1 1 160px;font-size:16px;font-weight:600;color:var(--mute)}.sbtns{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}.savebar .btn{flex:2 1 200px;min-height:56px;font-size:19px}.savebar .cancelb{flex:1 1 140px;color:var(--A);border-color:var(--A);font-size:17px}
 .dnav{display:flex;align-items:center;gap:8px}.dt2{flex:1;text-align:center;line-height:1.25}.dt2 span{display:block;font-size:15px;color:var(--mute)}.dt2 b{display:block;font-size:clamp(19px,4vw,23px);color:var(--P)}
 .tg{display:inline-block;background:var(--gold);color:#fff;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:700;font-style:normal;margin-top:4px}
 .dsub{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin:12px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -278,7 +278,7 @@ async function download(filename,data){const dl=await dlReady;
 async function copy(text,label){try{await navigator.clipboard.writeText(text);toast(label+' copied')}catch(e){await ask('Copy this text',{html:`<p>Select all of it and copy.</p><textarea rows="8" readonly>${esc(text)}</textarea>`,ok:'Done',cancel:null})}}
 
 const scoresHTML=`<div class="scores"><span style="background:var(--P)"><b>100%</b>Present</span><span style="background:var(--L)"><b>85%</b>Late</span><span style="background:var(--E)"><b>100%</b>Excused</span><span style="background:var(--A)"><b>0%</b>Absent</span></div>`;
-const guideHTML=`<ol><li><b>Today is already chosen for you.</b> To mark another day, tap the ‹ › arrows or pick the date.</li><li><b>Tap one word next to each student:</b> Present, Absent, Late or Excused.</li><li><b>Press "Save attendance"</b> at the bottom when you finish. Tapped the wrong word? Just tap the right one and save again.</li></ol>
+const guideHTML=`<ol><li><b>Today is already chosen for you.</b> To mark another day, tap the ‹ › arrows or pick the date.</li><li><b>Tap one word next to each student:</b> Present, Absent, Late or Excused.</li><li><b>Press "Save attendance"</b> at the bottom when you finish. Tapped the wrong word? Tap the right one, or press "Cancel changes" to undo everything since your last save.</li></ol>
 <p style="margin-top:12px">How each mark counts towards a student's attendance:</p>${scoresHTML}
 <p>Add or change student names in the <b>Students</b> tab. Find one student's attendance and missed days in the <b>Search</b> tab. See totals and save the Excel report in the <b>Reports</b> tab.</p>`;
 
@@ -288,7 +288,7 @@ let snapKey='',snap={};
 function diffDay(){const now=recs()[date]||{},ch=[];new Set([...Object.keys(snap),...Object.keys(now)]).forEach(id=>{const a=snap[id]||'',b=now[id]||'';if(a!==b){const st=cls().students.find(x=>x.id===id);if(st)ch.push({name:st.name,a,b})}});return ch.sort((x,y)=>x.name.localeCompare(y.name))}
 function barTxt(){const c=cls(),o=count(recs()[date]||{},c.students),n=c.students.length,k=diffDay().length;
   return k?`${k} change${k===1?'':'s'} to save · ${n-o.N} of ${n} marked`:(Object.keys(snap).length?`✓ Saved · ${n-o.N} of ${n} marked`:`${n-o.N} of ${n} marked. Press Save when you finish.`)}
-function updBar(){const t=$('sbt'),b=document.querySelector('[data-act=saveday]');if(!t)return;t.textContent=barTxt();const k=diffDay().length;b.classList.toggle('gold',k>0);b.classList.toggle('primary',!k)}
+function updBar(){const t=$('sbt'),b=document.querySelector('[data-act=saveday]');if(!t)return;t.textContent=barTxt();const k=diffDay().length;b.classList.toggle('gold',k>0);b.classList.toggle('primary',!k);const cb=document.querySelector('[data-act=cancelday]');if(cb)cb.hidden=!k}
 function sumHTML(o,n){if(!n)return'';const seg=k=>o[k]?`<i class="b${k}" style="width:${o[k]/n*100}%"></i>`:'';const done=n-o.N;
   return `<div class="status ${o.N?'todo':'done'}">${o.N?`${done} of ${n} students marked. ${o.N} still to mark.`:'✓ All students marked. Saved.'}</div>
 <div class="meter">${seg('P')}${seg('L')}${seg('E')}${seg('A')}</div><div class="chips"><span><b>${o.P}</b> present</span><span><b>${o.L}</b> late</span><span><b>${o.E}</b> excused</span><span><b>${o.A}</b> absent</span></div>`}
@@ -315,7 +315,7 @@ ${list.length?`<div id="sum">${sumHTML(count(r,list),list.length)}</div>
 ${list.length>8?`<div class="sbox" style="margin:10px 0 4px">${ICON}<input type="search" id="rq" placeholder="Find a name in this list" aria-label="Find a name in this list"></div>`:''}
 <ul class="roll">${list.map((s,i)=>row(s,r[s.id],i)).join('')}</ul>
 <div class="quick"><button class="btn ghost sm dangerT" data-act="clearDay">Remove all marks for this day</button></div>
-<div class="savebar"><span id="sbt">${esc(barTxt())}</span><button class="btn ${diffDay().length?'gold':'primary'}" data-act="saveday">✓ Save attendance</button></div>`
+<div class="savebar"><span id="sbt">${esc(barTxt())}</span><div class="sbtns"><button class="btn ghost cancelb" data-act="cancelday"${diffDay().length?'':' hidden'}>✕ Cancel changes</button><button class="btn ${diffDay().length?'gold':'primary'}" data-act="saveday">✓ Save attendance</button></div></div>`
 :`<div class="empty"><p>There are no students in ${esc(c.name)} yet.<br>First, add your students' names.</p><button class="btn primary" data-act="go" data-v="students">Add students</button></div>`}</section>`}
 
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
@@ -432,6 +432,10 @@ document.addEventListener('click',async e=>{
     const r=R[date];if(!Object.keys(r).length)delete R[date];save();
     li.querySelectorAll('.st').forEach(x=>{const on=r[sid]===x.dataset.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
     const co=count(r,cls().students),nn=cls().students.length;$('sum').innerHTML=sumHTML(co,nn);updBar();return}
+  if(a==='cancelday'){const ch=diffDay();if(!ch.length)return;
+    const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: back to not marked</li>`:`<li><b>${esc(x.name)}</b>: back to ${ST[x.a]}</li>`;
+    if(!await ask('Cancel your changes?',{html:`<p>These ${ch.length} change${ch.length===1?'':'s'} will be undone, and the day goes back to how it was at the last save:</p><ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`,ok:'Yes, cancel changes',cancel:'No, keep my changes',danger:true}))return;
+    const R=recs();if(Object.keys(snap).length)R[date]=Object.assign({},snap);else delete R[date];save();render();toast('✓ Changes cancelled. The day is back to your last save.');return}
   if(a==='saveday'){save();const ch=diffDay(),first=!Object.keys(snap).length,now=recs()[date]||{},co=count(now,cls().students);
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: marked ${ST[x.b]}</li>`:!x.b?`<li><b>${esc(x.name)}</b>: mark removed (${ST[x.a]})</li>`:`<li><b>${esc(x.name)}</b>: ${ST[x.a]} → <b>${ST[x.b]}</b></li>`;
     const title=!ch.length?'Nothing new to save':first?'✓ Attendance saved':'✓ Changes saved';

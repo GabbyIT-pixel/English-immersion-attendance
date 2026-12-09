@@ -7,7 +7,7 @@ Facilitators use it on their phones to add their own students, take attendance e
 ## Features
 
 - **Cover page** with the foundation logo and a welcome message.
-- **Attendance**: today is chosen automatically. Tap Present, Absent, Late or Excused for each student, then press **Save attendance**. The save message lists exactly what was added or changed. Use the ‹ › arrows or the date box to mark or correct another day.
+- **Attendance**: today is chosen automatically. Tap Present, Absent, Late or Excused for each student, then press **Save attendance**. The save message lists exactly what was added or changed. Changed your mind? **Cancel changes** puts the day back to how it was at the last save. Use the ‹ › arrows or the date box to mark or correct another day.
 - **Search**: type any part of a student's name (spelling mistakes are tolerated) to open their page: attendance %, totals, a **Days missed** list and every day's mark.
 - **Students**: add students one by one or paste a whole list, change names, remove students, and manage several classes.
 - **Reports**: attendance per student for all time, this month, the last 7 days or chosen dates. Students below 75% are flagged.
