@@ -83,7 +83,7 @@ body.covered{overflow:hidden}
 <button class="help" data-act="help">? How to use</button>
 </div></header>
 <nav class="bar" id="bar" hidden><div class="wrap">
-<div class="cls"><span>My class:</span><select id="cls" aria-label="My class"></select></div>
+<div class="cls"><span>My class:</span><select id="cls" aria-label="My class"></select><button class="plus" data-act="goclasses" aria-label="Add or join a class" title="Add or join a class">+</button></div>
 <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="take">Attendance</button><button class="tab" role="tab" data-v="find">Search</button><button class="tab" role="tab" data-v="students">Students</button><button class="tab" role="tab" data-v="reports">Reports</button></div>
 </div></nav>
 
@@ -120,7 +120,8 @@ textarea{resize:vertical}
 .scores span{border-radius:8px;padding:8px 4px;text-align:center;font-size:15px;color:var(--on);font-weight:600}
 .scores b{display:block;font-size:20px}
 </style>
-<div id="warn" class="warn" hidden>This browser is not saving your work. Go to Reports and press "Save a safety copy" before closing.</div>
+<div id="warn" class="warn" hidden>This browser cannot keep your work on the phone. Stay connected to the internet and press Save after each change.</div>
+<div class="wrap"><div id="sync" class="sync" hidden></div></div>
 <main class="wrap" id="app"></main>
 
 <style>
@@ -206,33 +207,67 @@ tr.low .rb u{background:var(--A)}tr.low td:last-child{color:var(--A);font-weight
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 .foot{text-align:center;color:var(--mute);font-size:15px;padding:10px 16px 30px}
+.plus{flex:none;width:48px;height:48px;border-radius:8px;border:1px solid #ffffff50;background:#ffffff14;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:16px;font-weight:600}
+.sync.ok{background:light-dark(#E7EEF4,#1B3040);color:var(--P)}.sync.off{background:light-dark(#FBEBD7,#3A2C17);color:light-dark(#8A5A12,#E8B86A)}.sync.busy{background:var(--soft);color:var(--gold2)}
+.sync span{flex:1 1 200px}.sync .btn{min-height:40px;font-size:15px;padding:0 12px}
+.authc h1{font-size:clamp(26px,5vw,34px);color:var(--P);margin-bottom:8px}
+.bigchoice{display:grid;gap:10px;margin-top:16px}.bigchoice .btn{min-height:64px;font-size:19px;justify-content:flex-start;text-align:left;padding:10px 18px}.bigchoice .btn small{display:block;font-weight:400;font-size:15px;opacity:.85}
+.pin{letter-spacing:.5em;font-size:24px!important;max-width:200px;text-align:center}
+.linkb{background:none;border:0;color:var(--gold2);font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 0;font-size:16px}
+.err{color:var(--A);font-weight:700;margin:10px 0 0}
+.gseg{display:inline-flex;gap:6px;flex-wrap:wrap}.gseg label{display:inline-flex}.gseg input{position:absolute;opacity:0;width:1px;height:1px}
+.gseg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--line);font-weight:700;cursor:pointer;font-size:16px;background:var(--card)}
+.gseg input:checked+span{background:var(--P);border-color:var(--P);color:var(--on)}.gseg input:focus-visible+span{outline:3px solid var(--gold)}
+.gtag{font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px;background:var(--soft);color:var(--gold2);white-space:nowrap}
+.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--soft);border:2px dashed var(--gold);border-radius:12px;padding:14px 16px;margin:6px 0 10px}
+.codebox b{font-size:32px;letter-spacing:.12em;color:var(--P);font-family:ui-monospace,Menlo,Consolas,monospace}
+.members{list-style:none;margin:8px 0 14px;padding:0}.members li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-weight:600}.members li span{flex:1}
+.gsum{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}.gsum span{background:var(--soft);border-radius:8px;padding:6px 12px;font-size:15px}.gsum b{color:var(--P)}
+.xo{display:grid;gap:8px;margin:6px 0}.xo>label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700;color:var(--ink)}
+.xo>label:has(input:checked){border-color:var(--gold);background:var(--soft)}.xo input[type=radio]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#B08D57}
+.xo .sub2{display:block;font-weight:400;color:var(--mute);font-size:15px}.xo .xi{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.xo .xi input{width:auto;min-height:44px;font-size:16px}
+.daylist{display:block;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-top:8px;font-weight:400}.daylist label{display:flex;gap:10px;align-items:center;min-height:40px;border-bottom:1px solid var(--line)}.daylist input{width:20px;height:20px;accent-color:#B08D57}
+.xcount{font-weight:700;color:var(--P);margin-top:8px}
+#jcode::placeholder,#acode::placeholder{text-transform:none}
+.alertc{border-left:6px solid var(--A)}.alertc h2{color:var(--A)}
+.noclass{background:var(--soft);border:2px dashed var(--gold);border-radius:12px;padding:16px;text-align:center}.noclass b{display:block;font-size:20px;color:var(--P)}.noclass span{display:block;font-weight:700;color:var(--gold2);margin:4px 0}
+.notew{display:block;margin-top:2px}.notel{font-size:15px;padding:6px 0}
+.mclass{border-top:1px solid var(--line);padding:12px 0}.mtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.mtop b{font-size:19px}.mcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.1em;color:var(--P);background:var(--soft);border-radius:6px;padding:2px 8px;margin-left:auto}
+.mfac{display:flex;flex-wrap:wrap;gap:6px}.pillf{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:20px;padding:4px 4px 4px 12px;font-weight:600}.pillf button{border:0;background:var(--card);color:var(--A);border-radius:14px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:14px}
+.byline{font-size:14px;color:var(--mute);text-align:center;margin:-6px 0 10px}
 </style>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><h3 id="mt"></h3><div id="mb"></div><div class="acts"><button class="btn ghost" id="mc">Cancel</button><button class="btn primary" id="mo">OK</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<p class="foot">Raise Them Foundation · Empowering refugee youth through learning and growth.<br>Your records are saved on this phone or computer.</p>
+<p class="foot">Raise Them Foundation · Empowering refugee youth through learning and growth.<br>Records are saved online for each class, and kept on this phone when there is no internet.</p>
+
 
 <script>
 {
-const KEY='rtf-attendance-v1',GKEY='rtf-guide-done';
+const KEY='rtf-att-v2',OLDKEY='rtf-attendance-v1',GKEY='rtf-guide-done',LKEY='rtf-old-uploaded';
 let ls=null;try{ls=window.localStorage;ls.setItem('_t','1');ls.removeItem('_t')}catch(e){ls=null}
-const blank=()=>({facilitator:'',classes:[],records:{}});
+const blank=()=>({user:null,classes:[],records:{},saved:{},notes:{},noClass:{},info:{},queue:[],lastSync:''});
 let S=blank();
 try{const r=ls&&ls.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.classes))S=Object.assign(blank(),o)}}catch(e){}
 let guideDone=false;try{guideDone=!!(ls&&ls.getItem(GKEY))}catch(e){}
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
 const nice=s=>parse(s).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const short=s=>parse(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const ST={P:'Present',A:'Absent',L:'Late',E:'Excused'};
 const SCORE={P:100,L:85,E:100,A:0};
+const GN={F:'Female',M:'Male'};
 const today=()=>ymd(new Date());
-let view='take',cur=(S.classes[0]||{}).id||null,date=today(),from='',to='',preset='all',calM=date.slice(0,7);
-let fq='',fs='all',prof=null,pf='all',pp='all',pM=null;
-const normc=t=>[...t].map(ch=>(ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()[0])||ch).join('');
+const fmtCode=c=>c?c.slice(0,3)+' '+c.slice(3):'';
+const same=(a,b)=>{a=a||{};b=b||{};const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
+let view='take',cur=(S.classes[0]||{}).id||null,date=today(),from='',to='',preset='all';
+let fq='',fs='all',prof=null,pf='all',pp='all',authMode='start',net='',ov=null,ovLoading=false;
+const normc=t=>[...t].map(ch=>(ch.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()[0])||ch).join('');
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 const toks=q=>normc(q).split(/\s+/).filter(Boolean);
 function matchScore(name,q){const n=normc(name),ts=toks(q);if(!ts.length)return 1;const ws=n.split(/\s+/);let sc=0;
@@ -240,275 +275,479 @@ function matchScore(name,q){const n=normc(name),ts=toks(q);if(!ts.length)return 
 function hl(name,q){const ch=[...name],n=normc(name),on=new Array(ch.length).fill(false);
   toks(q).forEach(t=>{let i=n.indexOf(t);while(i>-1){for(let j=i;j<i+t.length;j++)on[j]=true;i=n.indexOf(t,i+1)}});
   let out='',open=false;ch.forEach((c,i)=>{if(on[i]&&!open){out+='<mark>';open=true}if(!on[i]&&open){out+='</mark>';open=false}out+=esc(c)});return out+(open?'</mark>':'')}
-function sHist(cid,sid,f,t){const R=S.records[cid]||{};return Object.keys(R).filter(d=>(!f||d>=f)&&(!t||d<=t)&&Object.keys(R[d]).length).sort().reverse().map(d=>({d,k:R[d][sid]||''}))}
+if(!ls)$('warn').hidden=false;
+
+// ---------- storage, classes ----------
+function persist(){try{ls&&ls.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const cls=()=>S.classes.find(c=>c.id===cur);
+const recs=(c=cur)=>{S.records[c]=S.records[c]||{};return S.records[c]};
+const NCd=(c=cur)=>S.noClass[c]||{};
+const NOTES=(c=cur)=>S.notes[c]||{};
+const sorted=c=>[...c.students].sort((a,b)=>a.name.localeCompare(b.name));
+const activeOn=(s,d)=>s.status!=='left'||!s.leftOn||d<s.leftOn;
+const roster=(c,d)=>sorted(c).filter(s=>activeOn(s,d));
+const classDays=(cid,f,t)=>{const R=recs(cid),X=NCd(cid);return Object.keys(R).filter(d=>!X[d]&&(!f||d>=f)&&(!t||d<=t)&&Object.keys(R[d]).length).sort()};
+function sHist(cid,sid,f,t){const c=S.classes.find(x=>x.id===cid),s=c&&c.students.find(x=>x.id===sid),R=recs(cid);
+  return classDays(cid,f,t).filter(d=>!s||activeOn(s,d)).reverse().map(d=>({d,k:R[d][sid]||'',n:(NOTES(cid)[d]||{})[sid]||''}))}
 function sumFor(cid,sid,f,t){const h=sHist(cid,sid,f,t),o={P:0,L:0,E:0,A:0,N:0};h.forEach(x=>o[x.k||'N']++);return{h,o}}
 const PILL=k=>k?`<span class="pill p${k}">${ST[k]}</span>`:'<span class="pill pN">Not marked</span>';
-if(!ls)$('warn').hidden=false;
-function updCover(){const c0=S.classes[0],h=$('cvHello');
- h.hidden=!S.facilitator;h.innerHTML=S.facilitator?`Welcome back, <b>${esc(S.facilitator)}</b>!`:'';
- $('cvGo').textContent=c0?'Enter':'Get started'}
+const pct=o=>{const n=o.P+o.L+o.A+o.E;return n?Math.round((o.P*SCORE.P+o.L*SCORE.L+o.E*SCORE.E+o.A*SCORE.A)/n):null};
+function count(r,list){const o={P:0,A:0,L:0,E:0,N:0};list.forEach(s=>{const k=r[s.id];k?o[k]++:o.N++});return o}
+function stats(c,f,t,dayList){const R=recs(c.id),days=dayList||classDays(c.id,f,t);
+  const per={};c.students.forEach(s=>per[s.id]={P:0,A:0,L:0,E:0,N:0});
+  days.forEach(d=>c.students.forEach(s=>{if(!activeOn(s,d))return;const k=R[d][s.id];per[s.id][k||'N']++}));return{days,per}}
+function alerts(c){const R=recs(c.id),days=classDays(c.id,'',today());
+  return roster(c,today()).filter(s=>{const h=days.filter(d=>activeOn(s,d)&&R[d][s.id]);const last=h.slice(-3);return last.length===3&&last.every(d=>R[d][s.id]==='A')})}
+const gtag=s=>s.gender?`<span class="gtag">${GN[s.gender]}</span>`:'';
+const lefttag=s=>s.status==='left'?`<span class="gtag" style="color:var(--A)">Left ${s.leftOn?short(s.leftOn):''}</span>`:'';
+
+// ---------- online ----------
+async function api(action,data={}){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);let r;
+  try{r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,action,token:S.user?S.user.token:undefined}),signal:ctl.signal})}
+  catch(e){const er=new Error('No internet connection. Please connect and try again.');er.offline=true;throw er}finally{clearTimeout(tm)}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const er=new Error(j.error||(r.status===404?'The online service is not available here. Open the app from its web address.':'Something went wrong. Please try again.'));er.status=r.status;throw er}return j}
+function opsLocal(c,ops){ops.forEach(op=>{const st=c.students;
+  if(op.t==='add'&&!st.some(s=>s.id===op.id))st.push({id:op.id,name:op.name,gender:op.gender||''});
+  else if(op.t==='upd'){const s=st.find(x=>x.id===op.id);if(!s)return;if(op.name)s.name=op.name;if('gender' in op)s.gender=op.gender;if('status' in op){if(op.status==='left'){s.status='left';s.leftOn=op.leftOn}else{delete s.status;delete s.leftOn}}}
+  else if(op.t==='del'){const i=st.findIndex(s=>s.id===op.id);if(i>-1)st.splice(i,1)}
+  else if(op.t==='rename')c.name=op.name})}
+function applyClass(sc){const code=sc.code;let c=S.classes.find(x=>x.id===code);if(!c){c={id:code};S.classes.push(c)}
+  const pend=S.queue.filter(q=>q.code===code);
+  Object.assign(c,{name:sc.name,students:JSON.parse(JSON.stringify(sc.students)),members:sc.members,created:sc.created,createdBy:sc.createdBy});
+  pend.forEach(q=>q.ops&&opsLocal(c,q.ops));
+  const pd=new Set(pend.filter(q=>q.day).map(q=>q.day)),R=recs(code),SV=S.saved[code]=S.saved[code]||{};
+  new Set([...Object.keys(sc.records),...Object.keys(SV),...Object.keys(R)]).forEach(d=>{if(pd.has(d))return;const dirty=!same(R[d],SV[d]),sv=sc.records[d];
+    if(sv)SV[d]={...sv};else delete SV[d];if(!dirty){if(sv)R[d]={...sv};else delete R[d]}});
+  const oN=NOTES(code),oX=NCd(code),N={...sc.notes},X={...sc.noClass};
+  pd.forEach(d=>{if(oN[d])N[d]=oN[d];else delete N[d];if(oX[d])X[d]=oX[d];else delete X[d]});
+  S.notes[code]=N;S.noClass[code]=X;S.info[code]=sc.info||{};
+  S.classes.sort((a,b)=>a.name.localeCompare(b.name));if(!cur)cur=code}
+function dropClass(code,msg){const c=S.classes.find(x=>x.id===code);S.classes=S.classes.filter(x=>x.id!==code);['records','saved','notes','noClass','info'].forEach(k=>delete S[k][code]);
+  if(cur===code){cur=(S.classes[0]||{}).id||null;prof=null}persist();if(msg&&c)toast(c.name+': '+msg)}
+let flushing=null;
+function flush(){if(flushing)return flushing;flushing=(async()=>{await null;if(!S.user)return;setSync(true);
+  try{while(S.queue.length){const code=S.queue[0].code;let n=0;const ops=[],days={};
+      while(n<S.queue.length&&S.queue[n].code===code){const q=S.queue[n++];if(q.ops)ops.push(...q.ops);if(q.day){const o=days[q.day]=days[q.day]||{};['m','n','x'].forEach(k=>{if(k in q)o[k]=q[k]})}}
+      try{const sc=await api('sync',{code,ops,days});S.queue.splice(0,n);applyClass(sc)}
+      catch(e){if(e.status===403||e.status===404){S.queue=S.queue.filter(q=>q.code!==code);dropClass(code,e.message)}else throw e}
+      persist()}
+    net='ok';S.lastSync=new Date().toISOString();persist()}
+  catch(e){net=e.offline?'off':e.status===401?'auth':'err';if(net==='err')net='err:'+e.message}
+  finally{flushing=null;setSync(false)}})();return flushing}
+let pulling=false;
+async function pull(force){if(!S.user||pulling)return;pulling=true;
+  try{await flush();if(S.queue.length)return;
+    const me=await api('me');S.user.name=me.name;S.user.role=me.role;const codes=new Set(me.classes.map(c=>c.code));
+    S.classes.filter(c=>!codes.has(c.id)).forEach(c=>dropClass(c.id,'you are no longer in this class.'));
+    for(const c of me.classes){const sc=await api('getClass',{code:c.code});applyClass(sc)}
+    if(!cur&&S.classes[0])cur=S.classes[0].id;
+    net='ok';S.lastSync=new Date().toISOString();persist();if(view==='classes'&&S.user.role==='manager')loadOverview()}
+  catch(e){net=e.offline?'off':e.status===401?'auth':'err:'+e.message}
+  finally{pulling=false;setSync(false);softRender()}}
+function softRender(){const a=document.activeElement;if(!$('modal').hidden)return;if(a&&$('app').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
+function setSync(busy){const el=$('sync');if(!S.user){el.hidden=true;return}el.hidden=false;const q=S.queue.length;
+  const t=S.lastSync?new Date(S.lastSync).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+  let cls2='ok',txt,btn='';
+  if(busy){cls2='busy';txt='Saving online…'}
+  else if(net==='off'){cls2='off';txt=q?`No internet. ${q} saved change${q===1?' is':'s are'} kept on this phone and will go online automatically.`:'No internet right now. You can keep working; changes go online when the internet is back.';btn='<button class="btn" data-act="retry">Try again</button>'}
+  else if(net==='auth'){cls2='off';txt='Please sign in again so your work can go online.';btn='<button class="btn" data-act="reauth">Sign in</button>'}
+  else if(net.startsWith('err')){cls2='off';txt=net.slice(4)+(q?` (${q} change${q===1?'':'s'} waiting)`:'');btn='<button class="btn" data-act="retry">Try again</button>'}
+  else if(net==='ok'){txt=q?`${q} change${q===1?'':'s'} waiting to go online…`:`✓ Everything is saved online${t?' · updated '+t:''}`;btn='<button class="btn" data-act="retry">Refresh</button>'}
+  else txt='Connecting…';
+  el.className='sync '+cls2;el.innerHTML=`<span>${esc(txt)}</span>${btn}`}
+addEventListener('online',()=>pull());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+setInterval(()=>{if(!document.hidden)pull()},90000);
+
+// ---------- cover, toast, dialogs ----------
+function updCover(){const h=$('cvHello');h.hidden=!S.user;h.innerHTML=S.user?`Welcome back, <b>${esc(S.user.name)}</b>!`:'';$('cvGo').textContent=S.user?'Enter':'Get started'}
 {updCover();
  $('cvGo').onclick=()=>{const cv=$('cover');cv.classList.add('out');document.body.classList.remove('covered');setTimeout(()=>cv.hidden=true,360)};
  setTimeout(()=>$('cvGo').focus(),50)}
-
-function save(){try{ls&&ls.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save. Please save a safety copy.')}}
-const cls=()=>S.classes.find(c=>c.id===cur);
-const recs=()=>{S.records[cur]=S.records[cur]||{};return S.records[cur]};
-const sorted=c=>[...c.students].sort((a,b)=>a.name.localeCompare(b.name));
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
-
-function ask(title,{html='',ok='Save',cancel='Cancel',danger=false,input=null,ph=''}={}){return new Promise(res=>{
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
+function ask(title,{html='',ok='Save',cancel='Cancel',danger=false,input=null,ph='',read=null,pin=false}={}){return new Promise(res=>{
   $('mt').textContent=title;
-  $('mb').innerHTML=html+(input!==null?`<input id="mi" value="${esc(input)}" placeholder="${esc(ph)}" autocomplete="off">`:'');
+  $('mb').innerHTML=html+(input!==null?`<input id="mi" value="${esc(input)}" placeholder="${esc(ph)}" autocomplete="off"${pin?' class="pin" type="password" inputmode="numeric" maxlength="4"':''}>`:'');
   const o=$('mo'),c=$('mc'),m=$('modal'),mi=$('mi');o.textContent=ok;o.className='btn '+(danger?'danger':'primary');c.hidden=!cancel;c.textContent=cancel||'';
-  m.hidden=false;(mi||o).focus();if(mi)mi.select();
-  const kd=e=>{if(e.key==='Escape')done(null);else if(e.key==='Enter'&&mi&&document.activeElement===mi){e.preventDefault();o.click()}};
+  m.hidden=false;(mi||$('mb').querySelector('input')||o).focus();if(mi&&!pin)mi.select();
+  const kd=e=>{if(e.key==='Escape')done(undefined);else if(e.key==='Enter'&&mi&&document.activeElement===mi){e.preventDefault();o.click()}};
   const done=v=>{m.hidden=true;o.onclick=c.onclick=null;document.removeEventListener('keydown',kd);res(v)};
   document.addEventListener('keydown',kd);
-  o.onclick=()=>done(mi?mi.value.trim():true);c.onclick=()=>done(null);
+  o.onclick=()=>done(read?read():mi?mi.value.trim():true);c.onclick=()=>done(null);
 })}
-
 let dlReady=Promise.resolve(null);
 try{if(window.claude&&typeof window.claude.use==='function'){dlReady=window.claude.use('downloads').catch(()=>null)}
 else{dlReady=Promise.resolve({save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;a.click();return{status:'saved'}}})}}catch(e){}
 async function download(filename,data){const dl=await dlReady;
-  if(!dl){await ask('Cannot save files here',{html:'<p>This view of the app cannot save files. Please open the app link in a web browser such as Chrome, then try again.</p>',ok:'OK',cancel:null});return}
+  if(!dl){await ask('Cannot save files here',{html:'<p>Please open the app link in a web browser such as Chrome, then try again.</p>',ok:'OK',cancel:null});return}
   try{const r=await dl.save({filename,data});if(r&&r.status==='saved')toast('✓ File saved. Look in your Downloads folder.')}
-  catch(e){if(e&&e.code==='declined')toast('The file was not saved');else if(e&&e.code==='host_unavailable')toast('Saving files does not work in this app. Open the link in a web browser.');else toast('The file could not be saved. Please try again.')}}
-async function copy(text,label){try{await navigator.clipboard.writeText(text);toast(label+' copied')}catch(e){await ask('Copy this text',{html:`<p>Select all of it and copy.</p><textarea rows="8" readonly>${esc(text)}</textarea>`,ok:'Done',cancel:null})}}
+  catch(e){toast(e&&e.code==='declined'?'The file was not saved':'The file could not be saved. Please try again.')}}
+async function copy(text,label){try{await navigator.clipboard.writeText(text);toast('✓ '+label+' copied')}catch(e){await ask('Copy this',{html:`<p>Select it and copy:</p><p style="font-size:26px;font-weight:700;color:var(--P)">${esc(text)}</p>`,ok:'Done',cancel:null})}}
 
 const scoresHTML=`<div class="scores"><span style="background:var(--P)"><b>100%</b>Present</span><span style="background:var(--L)"><b>85%</b>Late</span><span style="background:var(--E)"><b>100%</b>Excused</span><span style="background:var(--A)"><b>0%</b>Absent</span></div>`;
-const guideHTML=`<ol><li><b>Today is already chosen for you.</b> To mark another day, tap the ‹ › arrows or pick the date.</li><li><b>Tap one word next to each student:</b> Present, Absent, Late or Excused.</li><li><b>Press "Save attendance"</b> at the bottom when you finish. Tapped the wrong word? Tap the right one, or press "Cancel changes" to undo everything since your last save.</li></ol>
+const guideHTML=`<ol><li><b>Today is already chosen for you.</b> To mark another day, tap the ‹ › arrows or pick the date.</li><li><b>Tap one word next to each student:</b> Present, Absent, Late or Excused. For Absent or Excused you can add a short reason.</li><li><b>Press "Save attendance"</b> at the bottom when you finish. It goes online so it is never lost. No internet? It waits safely on your phone and goes online later by itself.</li></ol>
 <p style="margin-top:12px">How each mark counts towards a student's attendance:</p>${scoresHTML}
-<p>Add or change student names in the <b>Students</b> tab. Find one student's attendance and missed days in the <b>Search</b> tab. See totals and save the Excel report in the <b>Reports</b> tab.</p>`;
+<p>No class today (holiday)? Tap <b>"No class today"</b> so the day does not count.</p>
+<p>Add students in the <b>Students</b> tab. Find one student's attendance and missed days in <b>Search</b>. See totals and export to Excel in <b>Reports</b>. Create or join classes with the <b>+</b> button next to your class name.</p>`;
 
-const pct=o=>{const n=o.P+o.L+o.A+o.E;return n?Math.round((o.P*SCORE.P+o.L*SCORE.L+o.E*SCORE.E+o.A*SCORE.A)/n):null};
-function count(r,list){const o={P:0,A:0,L:0,E:0,N:0};list.forEach(s=>{const k=r[s.id];k?o[k]++:o.N++});return o}
-let snapKey='',snap={};
-function diffDay(){const now=recs()[date]||{},ch=[];new Set([...Object.keys(snap),...Object.keys(now)]).forEach(id=>{const a=snap[id]||'',b=now[id]||'';if(a!==b){const st=cls().students.find(x=>x.id===id);if(st)ch.push({name:st.name,a,b})}});return ch.sort((x,y)=>x.name.localeCompare(y.name))}
-function barTxt(){const c=cls(),o=count(recs()[date]||{},c.students),n=c.students.length,k=diffDay().length;
-  return k?`${k} change${k===1?'':'s'} to save · ${n-o.N} of ${n} marked`:(Object.keys(snap).length?`✓ Saved · ${n-o.N} of ${n} marked`:`${n-o.N} of ${n} marked. Press Save when you finish.`)}
+// ---------- attendance day ----------
+const savedDay=()=>(S.saved[cur]||{})[date]||{};
+function diffDay(){const was=savedDay(),now=recs()[date]||{},ch=[];new Set([...Object.keys(was),...Object.keys(now)]).forEach(id=>{const a=was[id]||'',b=now[id]||'';if(a!==b){const st=cls().students.find(x=>x.id===id);if(st)ch.push({name:st.name,a,b})}});return ch.sort((x,y)=>x.name.localeCompare(y.name))}
+function barTxt(){const c=cls(),list=roster(c,date),o=count(recs()[date]||{},list),n=list.length,k=diffDay().length;
+  return k?`${k} change${k===1?'':'s'} not saved yet · ${n-o.N} of ${n} marked`:(Object.keys(savedDay()).length?`✓ Saved · ${n-o.N} of ${n} marked`:`${n-o.N} of ${n} marked. Press Save when you finish.`)}
 function updBar(){const t=$('sbt'),b=document.querySelector('[data-act=saveday]');if(!t)return;t.textContent=barTxt();const k=diffDay().length;b.classList.toggle('gold',k>0);b.classList.toggle('primary',!k);const cb=document.querySelector('[data-act=cancelday]');if(cb)cb.hidden=!k}
-function sumHTML(o,n){if(!n)return'';const seg=k=>o[k]?`<i class="b${k}" style="width:${o[k]/n*100}%"></i>`:'';const done=n-o.N;
-  return `<div class="status ${o.N?'todo':'done'}">${o.N?`${done} of ${n} students marked. ${o.N} still to mark.`:'✓ All students marked. Saved.'}</div>
+function sumHTML(o,n){if(!n)return'';const seg=k=>o[k]?`<i class="b${k}" style="width:${o[k]/n*100}%"></i>`:'';
+  return `<div class="status ${o.N?'todo':'done'}">${o.N?`${n-o.N} of ${n} students marked. ${o.N} still to mark.`:'✓ All students marked.'}</div>
 <div class="meter">${seg('P')}${seg('L')}${seg('E')}${seg('A')}</div><div class="chips"><span><b>${o.P}</b> present</span><span><b>${o.L}</b> late</span><span><b>${o.E}</b> excused</span><span><b>${o.A}</b> absent</span></div>`}
-function stats(c,f,t){const R=recs();const days=Object.keys(R).filter(d=>(!f||d>=f)&&(!t||d<=t)&&Object.keys(R[d]).length).sort();
-  const per={};c.students.forEach(s=>per[s.id]={P:0,A:0,L:0,E:0});
-  days.forEach(d=>{for(const[sid,k] of Object.entries(R[d]))if(per[sid]&&k in per[sid])per[sid][k]++});return{days,per}}
-
-function welcome(){return `<section class="card hero"><h1>Welcome! Let's set up your class</h1>
-<p>This takes one minute. After that, you take attendance each day with one tap per student.</p>
-<form id="setup"><label class="f" for="fname">1. Your name</label><input id="fname" autocomplete="name" placeholder="Example: Teacher Grace" value="${esc(S.facilitator)}">
-<label class="f" for="cname">2. Name of your class or group</label><input id="cname" required placeholder="Example: Morning Group A">
-<button class="btn primary wide" style="margin-top:20px">Start</button></form>
-<p class="hint" style="margin-top:16px">Already used this on another phone? <label class="btn sm">Bring back a safety copy<input type="file" accept=".json,application/json" data-restore hidden></label></p></section>`}
-
-const row=(s,v,i)=>`<li data-sid="${esc(s.id)}" data-n="${esc(normc(s.name))}"><span class="nm"><span class="num">${i+1}.</span>${esc(s.name)}</span><div class="seg" role="group" aria-label="${esc(s.name)}">${['P','A','L','E'].map(k=>`<button class="st st${k}${v===k?' on':''}" data-act="mark" data-k="${k}" aria-pressed="${v===k}">${ST[k]}</button>`).join('')}</div></li>`;
-function take(){const c=cls(),r=recs()[date]||{},list=sorted(c),key=cur+'|'+date;if(key!==snapKey){snapKey=key;snap=Object.assign({},r)}
+function saveDay(){const now={...(recs()[date]||{})};const ch=diffDay();
+  if(Object.keys(now).length)(S.saved[cur]=S.saved[cur]||{})[date]={...now};else if(S.saved[cur])delete S.saved[cur][date];
+  if(ch.length)S.queue.push({code:cur,day:date,m:now});persist();return ch}
+function revertDay(){const was=savedDay();if(Object.keys(was).length)recs()[date]={...was};else delete recs()[date];persist()}
+async function guard(){if(view!=='take'||!S.user||!cls())return true;const ch=diffDay();if(!ch.length)return true;
+  const r=await ask('Save your changes first?',{html:`<p>You changed ${ch.length} mark${ch.length===1?'':'s'} on ${esc(nice(date))} and did not press Save.</p>`,ok:'Save now',cancel:'Undo my changes'});
+  if(r===undefined)return false;if(r){saveDay();flush();toast('✓ Attendance saved')}else{revertDay();toast('Your changes were undone.')}return true}
+const noteLink=(s,v)=>{if(v!=='A'&&v!=='E')return'';const n=(NOTES()[date]||{})[s.id];return `<button class="linkb notel" data-act="note">${n?'Reason: '+esc(n)+' ✎':'+ Add a reason'}</button>`};
+const row=(s,v,i)=>`<li data-sid="${esc(s.id)}" data-n="${esc(normc(s.name))}"><span class="nm"><span class="num">${i+1}.</span>${esc(s.name)}${gtag(s)}</span><div class="seg" role="group" aria-label="${esc(s.name)}">${['P','A','L','E'].map(k=>`<button class="st st${k}${v===k?' on':''}" data-act="mark" data-k="${k}" aria-pressed="${v===k}">${ST[k]}</button>`).join('')}</div><span class="notew">${noteLink(s,v)}</span></li>`;
+function take(){const c=cls(),r=recs()[date]||{},list=roster(c,date),X=NCd()[date],inf=(S.info[cur]||{})[date],al=alerts(c);
+  const by=inf&&inf.by?`<p class="byline">Last saved online by ${esc(inf.by)} · ${new Date(inf.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:'';
   return `${guideDone?'':`<section class="card guide"><h2>How to take attendance</h2>${guideHTML}<button class="btn primary" data-act="gotit">OK, I understand</button></section>`}
+${al.length&&date===today()?`<section class="card alertc"><h2>Please follow up</h2><p class="hint">Absent the last 3 class days in a row:</p><div class="row2">${al.map(s=>`<button class="btn sm" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">${esc(s.name)}</button>`).join('')}</div></section>`:''}
 <section class="card" id="day"><div class="dnav"><button class="ib" data-act="prev" aria-label="Previous day">‹</button>
-<div class="dt2"><span>Attendance for</span><b>${esc(nice(date))}</b>${date===today()?'<i class="tg">Today</i>':''}</div>
+<div class="dt2"><span>${esc(c.name)} · attendance for</span><b>${esc(nice(date))}</b>${date===today()?'<i class="tg">Today</i>':''}</div>
 <button class="ib" data-act="next" aria-label="Next day"${date>=today()?' disabled':''}>›</button></div>
 <div class="dsub">${date!==today()?'<button class="btn sm gold" data-act="mtoday">Back to today</button>':''}<label class="dlab">Other date:<input type="date" id="date" value="${date}" max="${today()}"></label></div>
-${list.length?`<div id="sum">${sumHTML(count(r,list),list.length)}</div>
+${by}
+${X?`<div class="noclass"><b>No class on this day</b><span>${esc(X)}</span><p class="hint">This day does not count in anyone's attendance.</p><button class="btn" data-act="undoNoClass">There was class after all</button></div>`
+:list.length?`<div id="sum">${sumHTML(count(r,list),list.length)}</div>
 <div class="quick"><button class="btn gold" data-act="allP">Mark everyone else Present</button></div>
 ${list.length>8?`<div class="sbox" style="margin:10px 0 4px">${ICON}<input type="search" id="rq" placeholder="Find a name in this list" aria-label="Find a name in this list"></div>`:''}
 <ul class="roll">${list.map((s,i)=>row(s,r[s.id],i)).join('')}</ul>
-<div class="quick"><button class="btn ghost sm dangerT" data-act="clearDay">Remove all marks for this day</button></div>
+<div class="quick"><button class="btn ghost sm" data-act="noClass">No class today (holiday)</button><button class="btn ghost sm dangerT" data-act="clearDay">Remove all marks for this day</button></div>
 <div class="savebar"><span id="sbt">${esc(barTxt())}</span><div class="sbtns"><button class="btn ghost cancelb" data-act="cancelday"${diffDay().length?'':' hidden'}>✕ Cancel changes</button><button class="btn ${diffDay().length?'gold':'primary'}" data-act="saveday">✓ Save attendance</button></div></div>`
 :`<div class="empty"><p>There are no students in ${esc(c.name)} yet.<br>First, add your students' names.</p><button class="btn primary" data-act="go" data-v="students">Add students</button></div>`}</section>`}
 
+// ---------- search & student page ----------
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 function results(){const list=[];(fs==='all'?S.classes:S.classes.filter(c=>c.id===cur)).forEach(c=>c.students.forEach(s=>{const sc=matchScore(s.name,fq);if(sc)list.push({c,s,sc})}));
   list.sort((a,b)=>b.sc-a.sc||a.s.name.localeCompare(b.s.name));
   if(!list.length)return fq.trim()?`<p class="empty">No student found for "${esc(fq)}".<br>Check the spelling, or type fewer letters.</p>`:'<p class="empty">No students yet. Add them in the Students tab.</p>';
   const head=fq.trim()?`<b>${list.length}</b> student${list.length===1?'':'s'} found. Tap a name to see every day.`:`All ${list.length} students. Start typing to find one, or tap a name.`;
   return `<p class="rcount">${head}</p><ul class="rlist">${list.slice(0,300).map(({c,s})=>{const{h,o}=sumFor(c.id,s.id,'',''),p=pct(o),last=h.slice(0,7).reverse();
-    return `<li><button class="ritem" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}"><span class="rn">${hl(s.name,fq)}</span><span class="go">See all days ›</span><span class="rc">${S.classes.length>1?esc(c.name)+' · ':''}${p===null?'No attendance yet':p+'% attendance · '+h.length+' day'+(h.length===1?'':'s')}</span>${last.length?`<span class="dots" aria-hidden="true">${last.map(x=>`<i class="dt d${x.k||'N'}"></i>`).join('')}</span>`:''}</button></li>`}).join('')}</ul>`}
+    return `<li><button class="ritem" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}"><span class="rn">${hl(s.name,fq)}${gtag(s)}${lefttag(s)}</span><span class="go">See all days ›</span><span class="rc">${S.classes.length>1?esc(c.name)+' · ':''}${p===null?'No attendance yet':p+'% attendance · '+h.length+' class day'+(h.length===1?'':'s')}</span>${last.length?`<span class="dots" aria-hidden="true">${last.map(x=>`<i class="dt d${x.k||'N'}"></i>`).join('')}</span>`:''}</button></li>`}).join('')}</ul>`}
 function profile(){const c=S.classes.find(x=>x.id===prof.c),s=c&&c.students.find(x=>x.id===prof.s);if(!s){prof=null;return''}
   const t0=today();let f='',t='';if(pp==='month'){f=t0.slice(0,8)+'01';t=t0}else if(pp==='week'){f=shift(t0,-6);t=t0}
-  if(!pM){const h0=sHist(c.id,s.id,'','');pM=(h0[0]?h0[0].d:t0).slice(0,7)}
   const{h,o}=sumFor(c.id,s.id,f,t),p=pct(o),rows=h.filter(x=>pf==='all'||(x.k||'N')===pf);
   const chip=(k,l,n)=>`<button class="btn sm chip" data-act="pf" data-k="${k}" aria-pressed="${pf===k}">${l}: ${n}</button>`;
   const per=(k,l)=>`<button class="btn sm" data-act="pp" data-k="${k}" aria-pressed="${pp===k}">${l}</button>`;
   const cnt=(k,l)=>`<span><i class="dt d${k}"></i>${l}<b>${o[k]}</b></span>`;
-  return `<section class="card prof" id="prof"><div class="phead"><div><h2>${esc(s.name)}</h2><p class="hint" style="margin:4px 0 0">${esc(c.name)}</p></div><button class="btn sm" data-act="closeprof">✕ Close</button></div>
+  return `<section class="card prof" id="prof"><div class="phead"><div><h2>${esc(s.name)}</h2><p class="hint" style="margin:4px 0 0">${esc(c.name)}${s.gender?' · '+GN[s.gender]:''}${s.status==='left'?' · <b style="color:var(--A)">Left the programme on '+esc(nice(s.leftOn))+'</b>':''}</p></div><button class="btn sm" data-act="closeprof">✕ Close</button></div>
 <div class="range">${per('all','All days')}${per('month','This month')}${per('week','Last 7 days')}</div>
 <div class="pbig"><div class="ring" style="--p:${p||0};--rc:${p!==null&&p<75?'var(--A)':'var(--P)'}"><div><b>${p===null?'–':p+'%'}</b><span>attendance</span></div></div>
 <div class="pcounts">${cnt('P','Present')}${cnt('L','Late')}${cnt('E','Excused')}${cnt('A','Absent')}${o.N?cnt('N','Not marked'):''}<span>Class days<b>${h.length}</b></span></div></div>
 ${p!==null&&p<75?'<div class="status todo" style="color:var(--A)">Attendance is below 75%. Talk to this student.</div>':''}
-<div class="missed"><h3>Days missed (absent): ${o.A}</h3>${o.A?`<ul>${h.filter(x=>x.k==='A').map(x=>`<li>${esc(nice(x.d))}</li>`).join('')}</ul>`:'<p>No missed days. Well done!</p>'}</div>
+<div class="missed"><h3>Days missed (absent): ${o.A}</h3>${o.A?`<ul>${h.filter(x=>x.k==='A').map(x=>`<li>${esc(nice(x.d))}${x.n?' · <i>'+esc(x.n)+'</i>':''}</li>`).join('')}</ul>`:'<p>No missed days. Well done!</p>'}</div>
 <h3 class="sub">Every day, newest first</h3><div class="row2">${chip('all','All',h.length)}${chip('P','Present',o.P)}${chip('L','Late',o.L)}${chip('E','Excused',o.E)}${chip('A','Absent',o.A)}${o.N?chip('N','Not marked',o.N):''}</div>
-${rows.length?`<ul class="hist">${rows.map(x=>`<li><span class="hd">${esc(nice(x.d))}</span>${PILL(x.k)}<button class="btn sm ghost" data-act="openday" data-d="${x.d}">Change ›</button></li>`).join('')}</ul>`:'<p class="empty">No days match this choice.</p>'}</section>`}
+${rows.length?`<ul class="hist">${rows.map(x=>`<li><span class="hd">${esc(nice(x.d))}${x.n?`<small style="display:block;color:var(--mute);font-weight:400">Reason: ${esc(x.n)}</small>`:''}</span>${PILL(x.k)}<button class="btn sm ghost" data-act="openday" data-d="${x.d}">Change ›</button></li>`).join('')}</ul>`:'<p class="empty">No days match this choice.</p>'}</section>`}
 function find(){return `<section class="card"><h2>Search for a student</h2>
 <div class="sbox">${ICON}<input type="search" id="fq" value="${esc(fq)}" placeholder="Type a student's name" autocomplete="off" aria-label="Type a student's name"><button class="clr" data-act="fclear" aria-label="Clear search">✕</button></div>
 <p class="hint">Type any part of the first or last name. Small spelling mistakes are OK.</p>
 ${S.classes.length>1?`<div class="scope"><button class="btn sm" data-act="fs" data-k="all" aria-pressed="${fs==='all'}">All my classes</button><button class="btn sm" data-act="fs" data-k="one" aria-pressed="${fs==='one'}">Only ${esc(cls().name)}</button></div>`:''}
 ${prof?'':`<div id="fres">${results()}</div>`}</section>${prof?profile():''}`}
-function openProf(cid,sid){prof={c:cid,s:sid};pf='all';pp='all';pM=null;const c=S.classes.find(x=>x.id===cid),s=c&&c.students.find(x=>x.id===sid);fq=s?s.name:'';view='find';render();setTimeout(()=>{const p=$('prof');p&&p.scrollIntoView({behavior:'smooth',block:'start'})},30)}
-function students(){const c=cls(),list=sorted(c),{per}=stats(c,'','');
-  return `<section class="card"><h2>Add a student</h2>
-<form id="addOne" class="inline"><label for="newName" class="sr">Student name</label><input id="newName" placeholder="Write the student's full name" autocomplete="off"><button class="btn primary">Add student</button></form>
-<details class="bulk"><summary>Have a list? Add many names at once</summary><p class="hint">Write or paste one name on each line.</p><textarea id="bulk" rows="7" aria-label="Names, one on each line"></textarea><div style="margin:8px 0"><button class="btn primary" data-act="bulk">Add all these names</button></div></details></section>
-<section class="card"><h2>${esc(c.name)}: ${list.length} student${list.length===1?'':'s'}</h2>${list.length>6?'<input type="search" id="q" placeholder="Find a student" aria-label="Find a student" style="margin-bottom:8px">':''}
-${list.length?`<ul class="slist">${list.map(s=>{const p=pct(per[s.id]);return `<li data-sid="${esc(s.id)}" data-n="${esc(s.name.toLowerCase())}"><span class="nm">${esc(s.name)}</span><span class="rt">${p===null?'No attendance yet':p+'% attendance'}</span><span class="acts2"><button class="btn gold" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">See all days</button><button class="btn" data-act="ren">Change name</button><button class="btn ghost dangerT" data-act="del">Remove</button></span></li>`}).join('')}</ul>`:'<p class="empty">No students yet. Add the first one above.</p>'}</section>
-<section class="card"><h2>More options</h2><div class="row2"><button class="btn" data-act="newClass">+ Add another class</button><button class="btn" data-act="renClass">Change class name</button><button class="btn" data-act="fac">My name: ${esc(S.facilitator||'not set')}</button><button class="btn ghost dangerT" data-act="delClass">Delete this class</button></div></section>`}
+function openProf(cid,sid){prof={c:cid,s:sid};pf='all';pp='all';const c=S.classes.find(x=>x.id===cid),s=c&&c.students.find(x=>x.id===sid);fq=s?s.name:'';view='find';render();setTimeout(()=>{const p=$('prof');p&&p.scrollIntoView({behavior:'smooth',block:'start'})},30)}
 
-function reports(){const c=cls(),{days,per}=stats(c,from,to),list=sorted(c);
+// ---------- students ----------
+const gRadios=(nm,val,withNone)=>`<span class="gseg">${[['F','Female'],['M','Male'],...(withNone?[['','Not set']]:[])].map(([v,l])=>`<label><input type="radio" name="${nm}" value="${v}"${val===v?' checked':''}><span>${l}</span></label>`).join('')}</span>`;
+function students(){const c=cls(),all=sorted(c),act=all.filter(s=>s.status!=='left'),left=all.filter(s=>s.status==='left'),{per}=stats(c,'','');
+  const nf=act.filter(s=>s.gender==='F').length,nm=act.filter(s=>s.gender==='M').length;
+  const li=s=>{const p=pct(per[s.id]);return `<li data-sid="${esc(s.id)}" data-n="${esc(normc(s.name))}"><span class="nm">${esc(s.name)}${gtag(s)}${lefttag(s)}</span><span class="rt">${p===null?'No attendance yet':p+'% attendance'}</span><span class="acts2"><button class="btn gold" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">See all days</button><button class="btn" data-act="edit">Edit</button><button class="btn ghost dangerT" data-act="del">Remove</button></span></li>`};
+  return `<section class="card"><h2>Add a student to ${esc(c.name)}</h2>
+<form id="addOne"><label for="newName" class="sr">Student name</label><input id="newName" placeholder="Write the student's full name" autocomplete="off">
+<div style="margin:10px 0">${gRadios('ng','',false)}</div><button class="btn primary">Add student</button></form>
+<details class="bulk"><summary>Have a list? Add many names at once</summary><p class="hint">Write or paste one name on each line.</p><textarea id="bulk" rows="7" aria-label="Names, one on each line"></textarea>
+<p class="hint" style="margin-bottom:6px">These students are:</p>${gRadios('bg','',true)}<div style="margin:10px 0"><button class="btn primary" data-act="bulk">Add all these names</button></div></details></section>
+<section class="card"><h2>${act.length} student${act.length===1?'':'s'} in class</h2>${act.length?`<div class="gsum"><span><b>${nf}</b> female</span><span><b>${nm}</b> male</span>${act.length-nf-nm?`<span><b>${act.length-nf-nm}</b> gender not set</span>`:''}</div>`:''}
+${act.length>6?'<input type="search" id="q" placeholder="Find a student" aria-label="Find a student" style="margin-bottom:8px">':''}
+${act.length?`<ul class="slist">${act.map(li).join('')}</ul>`:'<p class="empty">No students yet. Add the first one above.</p>'}</section>
+${left.length?`<section class="card"><h2>Left the programme (${left.length})</h2><p class="hint">Their attendance history is kept in reports. Tap Edit to bring a student back.</p><ul class="slist">${left.map(li).join('')}</ul></section>`:''}
+${classSettings(c)}`}
+function classSettings(c){const me=S.user.name;
+  return `<section class="card"><h2>Class code</h2><div class="codebox"><b>${fmtCode(c.id)}</b><button class="btn" data-act="copycode" data-c="${esc(c.id)}">Copy code</button></div>
+<p class="hint">Give this code to a facilitator who takes over or helps with ${esc(c.name)}. With it they can see all students and every day's attendance.</p>
+<h3 class="sub" style="margin-top:14px">Facilitators in this class</h3><ul class="members">${(c.members||[]).map(m=>`<li><span>${esc(m)}${m===me?' (you)':''}</span>${m!==me?`<button class="btn sm ghost dangerT" data-act="rmMember" data-m="${esc(m)}">Remove</button>`:''}</li>`).join('')||'<li><span>Only managers can see this class.</span></li>'}</ul>
+<div class="row2"><button class="btn" data-act="renClass">Change class name</button>${(c.members||[]).includes(me)?'<button class="btn ghost dangerT" data-act="leave">Leave this class</button>':''}</div></section>`}
+
+// ---------- reports & Excel ----------
+function reports(){const c=cls(),{days,per}=stats(c,from,to),list=sorted(c).filter(s=>s.status!=='left'||days.some(d=>activeOn(s,d)));
   const tot={P:0,A:0,L:0,E:0};list.forEach(s=>{for(const k in tot)tot[k]+=per[s.id][k]});const avg=pct(tot);
   const low=list.filter(s=>{const p=pct(per[s.id]);return p!==null&&p<75});
+  const g=k=>{const t={P:0,A:0,L:0,E:0};const ss=list.filter(s=>s.gender===k);ss.forEach(s=>{for(const q in t)t[q]+=per[s.id][q]});return{n:ss.length,p:pct(t)}},gf=g('F'),gm=g('M');
   const pb=(k,l)=>`<button class="btn sm" data-act="preset" data-p="${k}" aria-pressed="${preset===k}">${l}</button>`;
   return `<section class="card"><h2>Report for ${esc(c.name)}</h2>
+<div class="row2" style="margin-bottom:14px"><button class="btn primary" data-act="xlsx">Export to Excel</button></div>
 <div class="range">${pb('all','All time')}${pb('month','This month')}${pb('week','Last 7 days')}</div>
 <details class="custom"${preset==='custom'?' open':''}><summary>Choose your own dates</summary><div class="dates"><label>From<input type="date" id="from" value="${from}"></label><label>To<input type="date" id="to" value="${to}"></label></div></details>
 <div class="kpis"><div class="kpi"><b>${days.length}</b><span>class days</span></div><div class="kpi"><b>${avg===null?'–':avg+'%'}</b><span>class attendance</span></div><div class="kpi${low.length?' low':''}"><b>${low.length}</b><span>students below 75%</span></div></div>
+${gf.n||gm.n?`<div class="gsum"><span>Female: <b>${gf.n}</b> student${gf.n===1?'':'s'} · <b>${gf.p===null?'–':gf.p+'%'}</b></span><span>Male: <b>${gm.n}</b> student${gm.n===1?'':'s'} · <b>${gm.p===null?'–':gm.p+'%'}</b></span></div>`:''}
 ${list.length&&days.length?`<table class="stack"><thead><tr><th>Student</th><th>Present</th><th>Late</th><th>Excused</th><th>Absent</th><th>Attendance</th></tr></thead><tbody>
-${list.map(s=>{const o=per[s.id],p=pct(o),lw=p!==null&&p<75;return `<tr class="${lw?'low':''}"><td><button class="lnk" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">${esc(s.name)}</button>${lw?'<span class="flag">Talk to this student</span>':''}</td><td data-l="Present">${o.P}</td><td data-l="Late">${o.L}</td><td data-l="Excused">${o.E}</td><td data-l="Absent">${o.A}</td><td data-l="Attendance">${p===null?'–':`<span class="rb"><i><u style="width:${p}%"></u></i>${p}%</span>`}</td></tr>`}).join('')}</tbody></table>`
-:'<p class="empty">No attendance taken in these dates yet.</p>'}
-${list.length&&days.length?'<p class="hint">Tap a name to see that student\'s attendance for every day.</p>':''}<p class="hint" style="margin-top:14px">How marks are counted:</p>${scoresHTML}
-<div class="row2" style="margin-top:12px"><button class="btn primary dlb" data-act="xlsx">Save report as Excel file</button></div><p class="hint">The Excel file has two pages: a summary for each student (with the days they missed) and the daily register for every day. Needs internet to make the file.</p></section>
-<section class="card"><h2>Safety copy</h2><p class="hint">Your records are kept only on this phone. Save a safety copy every week. If you get a new phone, open this page there and bring the safety copy back.</p>
-<div class="row2"><button class="btn primary dlb" data-act="backup">Save a safety copy</button><label class="btn">Bring back a safety copy<input type="file" accept=".json,application/json" data-restore hidden></label><button class="btn ghost" data-act="copybk">Copy safety copy as text</button></div></section>
-<section class="card"><h2>Start fresh on this phone</h2><p class="hint">Deletes every class, student and attendance record on this phone, so the app is empty like new. Use it when the phone is given to a new facilitator, or to remove test records.</p>
-<button class="btn dangerT" data-act="wipe">Delete everything on this phone</button></section>`}
-
-function render(){
-  $('bar').hidden=!S.classes.length;
-  $('cls').innerHTML=S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.name)} (${c.students.length})</option>`).join('');
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===view)));
-  $('app').innerHTML=!S.classes.length?welcome():view==='take'?take():view==='students'?students():view==='find'?find():reports();
-}
-
-function addClass(name){const c={id:uid(),name,students:[]};S.classes.push(c);cur=c.id;save();return c}
+${list.map(s=>{const o=per[s.id],p=pct(o),lw=p!==null&&p<75;return `<tr class="${lw?'low':''}"><td><button class="lnk" data-act="open" data-c="${esc(c.id)}" data-s="${esc(s.id)}">${esc(s.name)}</button>${gtag(s)}${lefttag(s)}${lw?'<span class="flag">Talk to this student</span>':''}</td><td data-l="Present">${o.P}</td><td data-l="Late">${o.L}</td><td data-l="Excused">${o.E}</td><td data-l="Absent">${o.A}</td><td data-l="Attendance">${p===null?'–':`<span class="rb"><i><u style="width:${p}%"></u></i>${p}%</span>`}</td></tr>`}).join('')}</tbody></table>
+<p class="hint">Tap a name to see that student's attendance for every day.</p>`:'<p class="empty">No attendance taken in these dates yet.</p>'}
+<p class="hint" style="margin-top:14px">How marks are counted:</p>${scoresHTML}</section>`}
 let xlP=null;
 function loadXL(){if(window.ExcelJS)return Promise.resolve();if(!xlP)xlP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=()=>window.ExcelJS?res():rej();sc.onerror=()=>{xlP=null;rej()};document.head.appendChild(sc)});return xlP}
-function buildXlsx(){const c=cls(),{days,per}=stats(c,from,to),R=recs(),list=sorted(c);
+function xDays(){const c=cls(),all=classDays(c.id,'',''),m=(document.querySelector('#modal input[name=xm]:checked')||{}).value;
+  if(m==='one'){const d=($('x1')||{}).value;return all.filter(x=>x===d)}
+  if(m==='range'){const a=($('x2')||{}).value,b=($('x3')||{}).value;return all.filter(x=>(!a||x>=a)&&(!b||x<=b))}
+  if(m==='pick')return [...document.querySelectorAll('#modal .daylist input:checked')].map(x=>x.value).sort();
+  return all}
+function xLabel(days){const m=(document.querySelector('#modal input[name=xm]:checked')||{}).value;
+  if(m==='one'&&days[0])return nice(days[0]);if(m==='all')return 'All class days';
+  return days.length?`${nice(days[0])} to ${nice(days[days.length-1])}${m==='pick'?` (${days.length} chosen day${days.length===1?'':'s'})`:''}`:''}
+function updX(){const el=$('xcount');if(!el)return;const n=xDays().length;el.textContent=n?`The Excel file will have ${n} class day${n===1?'':'s'}.`:'No class days in this choice yet.';el.style.color=n?'':'var(--A)'}
+async function exportDialog(){const c=cls(),all=classDays(c.id,'','');if(!all.length){toast('There is no attendance to export yet.');return}
+  const last=all[all.length-1],first=all[0];
+  const html=`<p>Which days do you want in the Excel file?</p><div class="xo">
+<label><input type="radio" name="xm" value="all" checked><span>All days<span class="sub2">Every class day: ${all.length} day${all.length===1?'':'s'}</span></span></label>
+<label><input type="radio" name="xm" value="one"><span>One day<span class="xi"><input type="date" id="x1" value="${last}" max="${today()}" aria-label="The day"></span></span></label>
+<label><input type="radio" name="xm" value="range"><span>From one date to another<span class="xi"><input type="date" id="x2" value="${first}" aria-label="From"><input type="date" id="x3" value="${last}" aria-label="To"></span></span></label>
+<label><input type="radio" name="xm" value="pick"><span>Choose the days<span class="sub2">Tick the days you want</span><span class="daylist">${[...all].reverse().map(d=>`<label><input type="checkbox" value="${d}">${esc(nice(d))}</label>`).join('')}</span></span></label></div><p class="xcount" id="xcount"></p>`;
+  setTimeout(updX,0);
+  const r=await ask('Export to Excel',{html,ok:'Make Excel file',read:()=>({days:xDays(),label:xLabel(xDays())})});
+  if(!r){toast('Nothing was exported.');return}
+  if(!r.days.length){toast('No class days in your choice. Nothing was exported.');return}
+  toast('Preparing the Excel file…');
+  try{await loadXL();const wb=buildXlsx(r.days,r.label);const buf=await wb.xlsx.writeBuffer();const fn=c.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,' ')||'class';
+    await download(`Attendance ${fn} ${r.days.length===1?r.days[0]:r.days[0]+' to '+r.days[r.days.length-1]}.xlsx`,new Blob([buf]))}
+  catch(err){toast('Could not make the Excel file. Please check the internet and try again.')}}
+function buildXlsx(days,label){const c=cls(),{per}=stats(c,'','',days),R=recs(),N=NOTES(),list=sorted(c).filter(s=>days.some(d=>activeOn(s,d)));
   const wb=new ExcelJS.Workbook();wb.creator='Raise Them Foundation';
   const F=a=>({type:'pattern',pattern:'solid',fgColor:{argb:a}}),th={style:'thin',color:{argb:'FFD0D7DD'}},BOR={top:th,left:th,bottom:th,right:th};
-  const NAVY='FF1C3548',GOLD='FFB08D57';
-  const SC={P:{f:'FFDCE6EF',c:'FF1C3548'},L:{f:'FFF1E4CC',c:'FF8A6C3E'},E:{f:'FFE5E8EB',c:'FF4F5B63'},A:{f:'FFF6D6D2',c:'FFB4443A'}};
+  const NAVY='FF1C3548',GOLD='FFB08D57',RED='FFB4443A';
+  const SC={P:{f:'FFDCE6EF',c:'FF1C3548'},L:{f:'FFF1E4CC',c:'FF8A6C3E'},E:{f:'FFE5E8EB',c:'FF4F5B63'},A:{f:'FFF6D6D2',c:RED}};
   const sd=d=>parse(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-  const period=days.length?`${nice(from||days[0])} to ${nice(to||days[days.length-1])}`:(from||to?`${from?nice(from):'start'} to ${to?nice(to):'today'}`:'All time');
+  const sname=s=>s.name+(s.status==='left'?` (left ${short(s.leftOn)})`:'');
   const head=(ws,lastCol,title)=>{
     ws.mergeCells(1,1,1,lastCol);const t=ws.getCell(1,1);t.value='Raise Them Foundation · English Immersion Program, Mahama Camp';t.font={bold:true,size:15,color:{argb:'FFFFFFFF'}};t.fill=F(NAVY);t.alignment={vertical:'middle',indent:1};ws.getRow(1).height=30;
     ws.mergeCells(2,1,2,lastCol);const t2=ws.getCell(2,1);t2.value=title;t2.font={bold:true,size:14,color:{argb:'FF8A6C3E'}};ws.getRow(2).height=22;
-    [['Class',c.name],['Facilitator',S.facilitator||'–'],['Period',period],['Saved on',nice(today())]].forEach(([k,v],i)=>{ws.mergeCells(3+i,1,3+i,lastCol);const x=ws.getCell(3+i,1);x.value={richText:[{text:k+':  ',font:{bold:true}},{text:v}]}})};
-  // Sheet 1: Summary
+    [['Class',c.name+'  (class code '+fmtCode(c.id)+')'],['Facilitators',(c.members||[]).join(', ')||'–'],['Days in this file',label+'  ·  '+days.length+' class day'+(days.length===1?'':'s')],['Exported',nice(today())+' by '+S.user.name]].forEach(([k,v],i)=>{ws.mergeCells(3+i,1,3+i,lastCol);ws.getCell(3+i,1).value={richText:[{text:k+':  ',font:{bold:true}},{text:v}]}})};
   const ws=wb.addWorksheet('Summary',{views:[{state:'frozen',ySplit:9}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
-  ws.columns=[{width:6},{width:30},{width:11},{width:11},{width:9},{width:11},{width:10},{width:12},{width:14},{width:48},{width:30}];
-  head(ws,11,'Attendance summary for each student');
-  ws.mergeCells('A7:K7');const k=ws.getCell('A7');k.value='How marks count:   Present = 100%    Late = 85%    Excused = 100%    Absent = 0%';k.font={italic:true,color:{argb:'FF5C6A73'}};
-  const H=['No.','Student name','Class days','Present','Late','Excused','Absent','Not marked','Attendance','Days missed (absent)','Note'];
-  const hr=ws.getRow(9);H.forEach((h,i)=>{const x=hr.getCell(i+1);x.value=h;x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill=F(NAVY);x.alignment={vertical:'middle',horizontal:i>1&&i<9?'center':'left',wrapText:true};x.border=BOR});hr.height=30;
-  const tot={P:0,L:0,E:0,A:0};let r=10;
-  list.forEach((s,i)=>{const o=per[s.id];for(const q in tot)tot[q]+=o[q];const marked=o.P+o.L+o.E+o.A,p=pct(o),low=p!==null&&p<75;
-    const miss=days.filter(d=>R[d][s.id]==='A').map(sd).join(',  ');
-    const row=ws.getRow(r++);[i+1,s.name,days.length,o.P,o.L,o.E,o.A,days.length-marked,p===null?'–':p/100,miss||(marked?'None':'–'),low?'Below 75% – talk to this student':''].forEach((v,j)=>{const x=row.getCell(j+1);x.value=v;x.border=BOR;
-      x.alignment={vertical:'top',horizontal:j>1&&j<9?'center':'left',wrapText:j===9||j===10};if(i%2)x.fill=F('FFF7F9FA')});
-    row.getCell(2).font={bold:true};row.getCell(9).numFmt='0%';row.getCell(9).font={bold:true,color:{argb:low?'FFB4443A':NAVY}};
-    if(low){row.getCell(9).fill=F('FFF6D6D2');row.getCell(11).font={bold:true,color:{argb:'FFB4443A'}}}
-    if(o.A)row.getCell(10).font={color:{argb:'FFB4443A'}}});
-  const avg=pct(tot),fr=ws.getRow(r);['','Class average','','','','','','',avg===null?'–':avg/100,'',''].forEach((v,j)=>{const x=fr.getCell(j+1);x.value=v;x.font={bold:true,color:{argb:NAVY}};x.fill=F('FFF7F3EC');x.border={top:{style:'medium',color:{argb:GOLD}},bottom:th};x.alignment={horizontal:j>1&&j<9?'center':'left'}});fr.getCell(9).numFmt='0%';
-  if(!list.length||!days.length){ws.getCell(r+2,2).value='No attendance recorded in this period.'}
-  // Sheet 2: Daily register
-  const n=Math.max(days.length+2,8),wd=wb.addWorksheet('Daily register',{views:[{state:'frozen',xSplit:2,ySplit:9}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
-  wd.getColumn(1).width=6;wd.getColumn(2).width=30;for(let j=3;j<=n;j++)wd.getColumn(j).width=11;
-  head(wd,n,'Daily register: every class day');
+  ws.columns=[{width:6},{width:30},{width:10},{width:11},{width:11},{width:9},{width:11},{width:10},{width:12},{width:14},{width:50},{width:30}];
+  head(ws,12,'Attendance summary for each student');
+  ws.mergeCells('A7:L7');const k=ws.getCell('A7');k.value='How marks count:   Present = 100%    Late = 85%    Excused = 100%    Absent = 0%    (holidays / no-class days are not counted)';k.font={italic:true,color:{argb:'FF5C6A73'}};
+  const H=['No.','Student name','Gender','Class days','Present','Late','Excused','Absent','Not marked','Attendance','Days missed (absent) and reasons','Note'];
+  const hr=ws.getRow(9);H.forEach((h,i)=>{const x=hr.getCell(i+1);x.value=h;x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill=F(NAVY);x.alignment={vertical:'middle',horizontal:i>1&&i<10?'center':'left',wrapText:true};x.border=BOR});hr.height=30;
+  const tot={P:0,L:0,E:0,A:0},gt={F:{P:0,L:0,E:0,A:0,n:0},M:{P:0,L:0,E:0,A:0,n:0}};let r=10;
+  list.forEach((s,i)=>{const o=per[s.id];for(const q in tot){tot[q]+=o[q];if(gt[s.gender])gt[s.gender][q]+=o[q]}if(gt[s.gender])gt[s.gender].n++;
+    const cd=days.filter(d=>activeOn(s,d)).length,p=pct(o),low=p!==null&&p<75;
+    const miss=days.filter(d=>R[d][s.id]==='A').map(d=>sd(d)+((N[d]||{})[s.id]?' ('+N[d][s.id]+')':'')).join(',  ');
+    const row=ws.getRow(r++);[i+1,sname(s),GN[s.gender]||'–',cd,o.P,o.L,o.E,o.A,o.N,p===null?'–':p/100,miss||(cd-o.N?'None':'–'),low?'Below 75% – talk to this student':''].forEach((v,j)=>{const x=row.getCell(j+1);x.value=v;x.border=BOR;
+      x.alignment={vertical:'top',horizontal:j>1&&j<10?'center':'left',wrapText:j===10||j===11};if(i%2)x.fill=F('FFF7F9FA')});
+    row.getCell(2).font={bold:true};row.getCell(10).numFmt='0%';row.getCell(10).font={bold:true,color:{argb:low?RED:NAVY}};
+    if(low){row.getCell(10).fill=F('FFF6D6D2');row.getCell(12).font={bold:true,color:{argb:RED}}}
+    if(o.A)row.getCell(11).font={color:{argb:RED}}});
+  const total=(lab,o,n)=>{const p=pct(o),fr=ws.getRow(r++);['',lab,n===null?'':n+(n===1?' student':' students'),'','','','','','',p===null?'–':p/100,'',''].forEach((v,j)=>{const x=fr.getCell(j+1);x.value=v;x.font={bold:true,color:{argb:NAVY}};x.fill=F('FFF7F3EC');x.border={top:{style:'thin',color:{argb:GOLD}},bottom:th};x.alignment={horizontal:j>1&&j<10?'center':'left'}});fr.getCell(10).numFmt='0%'};
+  total('Whole class',tot,list.length);if(gt.F.n)total('Female students',gt.F,gt.F.n);if(gt.M.n)total('Male students',gt.M,gt.M.n);
+  if(!list.length)ws.getCell(r+1,2).value='No students in these days.';
+  const n=Math.max(days.length+3,9),wd=wb.addWorksheet('Daily register',{views:[{state:'frozen',xSplit:3,ySplit:9}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  wd.getColumn(1).width=6;wd.getColumn(2).width=30;wd.getColumn(3).width=10;for(let j=4;j<=n;j++)wd.getColumn(j).width=11;
+  head(wd,n,'Daily register');
   const lg=wd.getRow(7);lg.getCell(2).value='What the colours mean:';lg.getCell(2).font={italic:true,color:{argb:'FF5C6A73'}};
-  [['P','Present'],['L','Late'],['E','Excused'],['A','Absent']].forEach(([q,l],i)=>{const x=lg.getCell(3+i);x.value=l;x.fill=F(SC[q].f);x.font={bold:true,color:{argb:SC[q].c}};x.alignment={horizontal:'center'};x.border=BOR});
-  if(n>=7){const x=lg.getCell(7);x.value='– = not marked';x.font={color:{argb:'FF8A959C'}}}
-  const dh=wd.getRow(9);['No.','Student name',...days.map(d=>parse(d).toLocaleDateString('en-GB',{weekday:'short'})+'\n'+parse(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))].forEach((v,j)=>{const x=dh.getCell(j+1);x.value=v;x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill=F(NAVY);x.alignment={horizontal:j>1?'center':'left',vertical:'middle',wrapText:true};x.border=BOR});dh.height=34;
-  list.forEach((s,i)=>{const row=wd.getRow(10+i);row.getCell(1).value=i+1;row.getCell(2).value=s.name;row.getCell(2).font={bold:true};[1,2].forEach(j=>row.getCell(j).border=BOR);
-    days.forEach((d,j)=>{const v=R[d][s.id],x=row.getCell(3+j);x.border=BOR;x.alignment={horizontal:'center'};if(v){x.value=ST[v];x.fill=F(SC[v].f);x.font={bold:v==='A',color:{argb:SC[v].c}}}else{x.value='–';x.font={color:{argb:'FF8A959C'}}}})});
-  if(!days.length)wd.getCell(10,2).value='No attendance recorded in this period.';
+  [['P','Present'],['L','Late'],['E','Excused'],['A','Absent']].forEach(([q,l],i)=>{const x=lg.getCell(4+i);x.value=l;x.fill=F(SC[q].f);x.font={bold:true,color:{argb:SC[q].c}};x.alignment={horizontal:'center'};x.border=BOR});
+  const x8=lg.getCell(8);x8.value='– = not marked · red corner = reason';x8.font={color:{argb:'FF8A959C'}};
+  const dh=wd.getRow(9);['No.','Student name','Gender',...days.map(d=>parse(d).toLocaleDateString('en-GB',{weekday:'short'})+'\n'+parse(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))].forEach((v,j)=>{const x=dh.getCell(j+1);x.value=v;x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill=F(NAVY);x.alignment={horizontal:j>2?'center':'left',vertical:'middle',wrapText:true};x.border=BOR});dh.height=34;
+  list.forEach((s,i)=>{const row=wd.getRow(10+i);row.getCell(1).value=i+1;row.getCell(2).value=sname(s);row.getCell(2).font={bold:true};row.getCell(3).value=GN[s.gender]||'–';[1,2,3].forEach(j=>row.getCell(j).border=BOR);
+    days.forEach((d,j)=>{const v=R[d][s.id],x=row.getCell(4+j),nt=(N[d]||{})[s.id];x.border=BOR;x.alignment={horizontal:'center'};
+      if(!activeOn(s,d)){x.value='';return}
+      if(v){x.value=ST[v];x.fill=F(SC[v].f);x.font={bold:v==='A',color:{argb:SC[v].c}};if(nt)x.note=nt}else{x.value='–';x.font={color:{argb:'FF8A959C'}}}})});
   return wb}
-const backupText=()=>JSON.stringify(Object.assign({app:'rtf-attendance',exportedAt:new Date().toISOString()},S),null,1);
 
+// ---------- sign in & classes ----------
+const pinIn=(id,lab,auto)=>`<label class="f" for="${id}">${lab}</label><input id="${id}" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="${auto}">`;
+function authView(){const back='<button type="button" class="linkb" data-act="auth" data-m="start">‹ Back</button>';
+  if(authMode==='new')return `<section class="card authc"><h1>Create your account</h1><p class="hint">You will use your name and a 4-digit PIN to sign in on any phone.</p>
+<form id="fNew"><label class="f" for="an">Your full name</label><input id="an" autocomplete="name" placeholder="Example: Grace Uwase">${pinIn('ap1','Choose a 4-digit PIN','new-password')}${pinIn('ap2','Write the same PIN again','new-password')}
+<p class="hint">Remember your PIN. It is like the PIN of a phone.</p><p class="err" id="aerr" hidden></p><button class="btn primary wide" style="margin-top:12px">Create my account</button></form>${back}</section>`;
+  if(authMode==='signin')return `<section class="card authc"><h1>Sign in</h1>
+<form id="fIn"><label class="f" for="an">Your full name</label><input id="an" autocomplete="username" placeholder="The name you used before">${pinIn('ap1','Your 4-digit PIN','current-password')}
+<p class="err" id="aerr" hidden></p><button class="btn primary wide" style="margin-top:16px">Sign in</button></form>
+<button type="button" class="linkb" data-act="auth" data-m="forgot">Forgot my PIN?</button><br>${back}</section>`;
+  if(authMode==='forgot')return `<section class="card authc"><h1>Choose a new PIN</h1><p class="hint">Write your name and the code of a class you are in. Don't know a class code? Ask your programme manager to reset your PIN.</p>
+<form id="fForgot"><label class="f" for="an">Your full name</label><input id="an" autocomplete="username"><label class="f" for="acode">Class code</label><input id="acode" placeholder="Example: K7M Q2P" autocomplete="off" style="text-transform:uppercase">
+${pinIn('ap1','New 4-digit PIN','new-password')}${pinIn('ap2','Write the new PIN again','new-password')}<p class="err" id="aerr" hidden></p><button class="btn primary wide" style="margin-top:16px">Save new PIN and sign in</button></form>${back}</section>`;
+  return `<section class="card authc"><h1>Welcome!</h1><p class="hint">Sign in to take attendance. Your records are saved online with your class, so they are safe even if you change phone or a new facilitator takes over.</p>
+<div class="bigchoice"><button class="btn primary" data-act="auth" data-m="signin"><span>I already have an account<small>Sign in with your name and PIN</small></span></button>
+<button class="btn" data-act="auth" data-m="new"><span>I am new here<small>Create your account in one minute</small></span></button></div></section>`}
+function oldData(){try{if(ls.getItem(LKEY))return null;const o=JSON.parse(ls.getItem(OLDKEY)||'null');return o&&o.classes&&o.classes.length?o:null}catch(e){return null}}
+function classesView(){const mine=S.classes,mgr=S.user.role==='manager',old=oldData();
+  return `${old?`<section class="card guide"><h2>Records from before</h2><p class="hint">This phone has ${old.classes.length} class${old.classes.length===1?'':'es'} from the earlier version of the app. Upload them so they are saved online.</p><button class="btn primary" data-act="uploadOld">Upload them now</button></section>`:''}
+${mgr?managerView():''}
+${mine.length&&!mgr?`<section class="card"><h2>Your classes</h2><ul class="members">${mine.map(c=>`<li><span>${esc(c.name)}<small style="display:block;color:var(--mute);font-weight:400">${c.students.filter(s=>s.status!=='left').length} students · code ${fmtCode(c.id)}</small></span><button class="btn sm ${c.id===cur?'':'primary'}" data-act="openclass" data-c="${esc(c.id)}">${c.id===cur?'Open now':'Open'}</button></li>`).join('')}</ul></section>`:mgr?'':`<section class="card authc"><h1>Hello, ${esc(S.user.name)}!</h1><p class="hint">Join your class with its code, or create a new class.</p></section>`}
+<section class="card"><h2>Join a class</h2><p class="hint">Taking over or helping with a class? Ask the other facilitator or your programme manager for the class code. You will see all its students and attendance.</p>
+<form id="fJoin" class="inline"><input id="jcode" placeholder="Class code, e.g. K7M Q2P" autocomplete="off" style="text-transform:uppercase"><button class="btn primary">Join class</button></form></section>
+<section class="card"><h2>Create a new class</h2><p class="hint">Starting a new group? It is saved online straight away and gets its own class code.</p>
+<form id="fCreate" class="inline"><input id="cname" placeholder="Example: Afternoon Group B" autocomplete="off"><button class="btn primary">Create class</button></form></section>
+<section class="card"><h2>My account</h2><p>Signed in as <b>${esc(S.user.name)}</b>${mgr?' · Programme manager':''}</p><div class="row2"><button class="btn" data-act="changePin">Change my PIN</button><button class="btn ghost dangerT" data-act="signout">Sign out</button></div></section>`}
+function managerView(){if(!ov){if(!ovLoading)loadOverview();return '<section class="card"><h2>Programme manager</h2><p class="hint">Loading the overview…</p></section>'}
+  const cs=ov.classes,stu=cs.reduce((a,c)=>a+c.students,0),f=cs.reduce((a,c)=>a+c.female,0),m=cs.reduce((a,c)=>a+c.male,0),fac=ov.users.filter(u=>u.role!=='manager').length;
+  const wsum=cs.reduce((a,c)=>a+(c.avg===null?0:c.avg*c.days),0),wd=cs.reduce((a,c)=>a+(c.avg===null?0:c.days),0);
+  const isNew=c=>c.created&&(Date.now()-new Date(c.created))<14*864e5;
+  return `<section class="card"><h2>Programme overview</h2>
+<div class="kpis"><div class="kpi"><b>${cs.length}</b><span>classes</span></div><div class="kpi"><b>${stu}</b><span>students (${f} female, ${m} male)</span></div><div class="kpi"><b>${wd?Math.round(wsum/wd)+'%':'–'}</b><span>average attendance</span></div></div>
+<div class="guide" style="border-radius:10px;padding:12px 14px;border:1px solid var(--gold)"><b>When a facilitator leaves:</b><ol style="margin:6px 0 0"><li>Find their class below and tap <b>Remove</b> next to their name.</li><li>Give the <b>class code</b> to the new facilitator.</li><li>They create an account and tap <b>Join a class</b>. They see everything at once.</li></ol></div></section>
+<section class="card"><h2>All classes (${cs.length})</h2>${cs.length?cs.map(c=>`<div class="mclass"><div class="mtop"><b>${esc(c.name)}</b>${isNew(c)?'<span class="gtag">New</span>':''}<span class="mcode">${fmtCode(c.code)}</span><button class="btn sm" data-act="copycode" data-c="${esc(c.code)}">Copy code</button></div>
+<p class="hint" style="margin:4px 0">${c.students} students (${c.female} F, ${c.male} M)${c.left?` · ${c.left} left`:''} · ${c.avg===null?'no attendance yet':c.avg+'% attendance'}${c.lastDay?' · last taken '+esc(short(c.lastDay)):''}</p>
+<div class="mfac">${c.members.length?c.members.map(n=>`<span class="pillf">${esc(n)}<button data-act="mRemove" data-c="${esc(c.code)}" data-m="${esc(n)}" aria-label="Remove ${esc(n)} from ${esc(c.name)}">Remove</button></span>`).join(''):'<span style="color:var(--A);font-weight:700">No facilitator. Give the class code to a facilitator.</span>'}</div>
+<div class="row2" style="margin-top:8px"><button class="btn sm" data-act="openclass" data-c="${esc(c.code)}">Open class</button><button class="btn sm ghost dangerT" data-act="mDelete" data-c="${esc(c.code)}" data-n="${esc(c.name)}">Delete class</button></div></div>`).join(''):'<p class="empty">No classes yet. Facilitators create them from their phones.</p>'}</section>
+<section class="card"><h2>Accounts (${ov.users.length})</h2><p class="hint">${fac} facilitator${fac===1?'':'s'}. Reset a PIN when someone forgets it.</p><ul class="members">${ov.users.map(u=>`<li><span>${esc(u.name)}${u.role==='manager'?' <span class="gtag">Manager</span>':''}<small style="display:block;color:var(--mute);font-weight:400">${u.classes.length?esc(u.classes.join(', ')):'Not in a class'}</small></span><button class="btn sm" data-act="mPin" data-m="${esc(u.name)}">Reset PIN</button>${u.name!==S.user.name?`<button class="btn sm ghost" data-act="mRole" data-m="${esc(u.name)}" data-r="${u.role==='manager'?'facilitator':'manager'}">${u.role==='manager'?'Remove manager':'Make manager'}</button>`:''}</li>`).join('')}</ul></section>`}
+async function loadOverview(){if(!S.user||S.user.role!=='manager')return;ovLoading=true;try{ov=await api('overview')}catch(e){if(!ov)ov={classes:[],users:[],err:e.message};toast(e.message)}finally{ovLoading=false;if(view==='classes')softRender()}}
+async function afterAuth(r){const prev=S.user&&S.user.name;if(prev&&prev.toLowerCase()!==r.name.toLowerCase())S=blank();
+  S.user={name:r.name,token:r.token,role:r.role};S.classes=S.classes||[];net='ok';
+  for(const c of r.classes){try{applyClass(await api('getClass',{code:c.code}))}catch(e){}}
+  cur=(S.classes[0]||{}).id||null;view=S.classes.length&&!oldData()?'take':'classes';ov=null;persist();updCover();render();setSync(false);window.scrollTo(0,0);flush()}
+
+// ---------- render ----------
+function render(){const ready=S.user&&S.classes.length;
+  $('bar').hidden=!S.user;
+  $('cls').hidden=!ready;$('cls').innerHTML=S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.name)} (${c.students.filter(s=>s.status!=='left').length})</option>`).join('');
+  document.querySelector('.cls span').textContent=ready?'My class:':'';
+  document.querySelector('.tabs').hidden=!ready;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===view)));
+  setSync(!!flushing);
+  $('app').innerHTML=!S.user?authView():(!ready||view==='classes')?classesView():view==='take'?take():view==='students'?students():view==='find'?find():reports();
+}
+
+// ---------- events ----------
 document.addEventListener('click',async e=>{
-  if(e.target.id==='hdLogo'){updCover();const cv=$('cover');cv.hidden=false;document.body.classList.add('covered');requestAnimationFrame(()=>cv.classList.remove('out'));return}
-  const t=e.target.closest('.tab');if(t){view=t.dataset.v;render();window.scrollTo(0,0);return}
+  if(e.target.id==='hdLogo'){if(!await guard())return;updCover();const cv=$('cover');cv.hidden=false;document.body.classList.add('covered');requestAnimationFrame(()=>cv.classList.remove('out'));return}
+  const t=e.target.closest('.tab');if(t){if(!await guard())return;view=t.dataset.v;render();window.scrollTo(0,0);return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,li=b.closest('li'),sid=li&&li.dataset.sid;
   if(a==='mark'){const k=b.dataset.k,R=recs();R[date]=R[date]||{};if(R[date][sid]===k)delete R[date][sid];else R[date][sid]=k;
-    const r=R[date];if(!Object.keys(r).length)delete R[date];save();
+    const r=R[date];if(!Object.keys(r).length)delete R[date];persist();
     li.querySelectorAll('.st').forEach(x=>{const on=r[sid]===x.dataset.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
-    const co=count(r,cls().students),nn=cls().students.length;$('sum').innerHTML=sumHTML(co,nn);updBar();return}
+    const s=cls().students.find(x=>x.id===sid);li.querySelector('.notew').innerHTML=noteLink(s,r[sid]);
+    const list=roster(cls(),date);$('sum').innerHTML=sumHTML(count(r,list),list.length);updBar();return}
+  if(a==='note'){const s=cls().students.find(x=>x.id===sid),N=S.notes[cur]=S.notes[cur]||{},old=(N[date]||{})[sid]||'';
+    const v=await ask('Reason for '+s.name,{html:'<p>A short reason, for example "sick" or "family visit". Leave empty to remove it.</p>',input:old,ph:'Example: sick',ok:'Save reason'});
+    if(v==null){toast('Reason not changed.');return}
+    const day={...(N[date]||{})};if(v)day[sid]=v.slice(0,120);else delete day[sid];if(Object.keys(day).length)N[date]=day;else delete N[date];
+    S.queue.push({code:cur,day:date,n:day});persist();li.querySelector('.notew').innerHTML=noteLink(s,(recs()[date]||{})[sid]);toast(v?'✓ Reason saved':'Reason removed');flush();return}
   if(a==='cancelday'){const ch=diffDay();if(!ch.length)return;
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: back to not marked</li>`:`<li><b>${esc(x.name)}</b>: back to ${ST[x.a]}</li>`;
     if(!await ask('Cancel your changes?',{html:`<p>${ch.length===1?'This change':'These '+ch.length+' changes'} will be undone, and the day goes back to how it was at the last save:</p><ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`,ok:'Yes, cancel changes',cancel:'No, keep my changes',danger:true})){toast('Your changes are kept. Press Save when you finish.');return}
-    const R=recs();if(Object.keys(snap).length)R[date]=Object.assign({},snap);else delete R[date];save();render();toast('✓ Changes cancelled. The day is back to your last save.');return}
-  if(a==='saveday'){save();const ch=diffDay(),first=!Object.keys(snap).length,now=recs()[date]||{},co=count(now,cls().students);
+    revertDay();render();toast('✓ Changes cancelled. The day is back to your last save.');return}
+  if(a==='saveday'){const first=!Object.keys(savedDay()).length,ch=saveDay(),now=recs()[date]||{},list=roster(cls(),date),co=count(now,list);updBar();
+    if(ch.length)await flush();const waiting=S.queue.some(q=>q.code===cur&&q.day===date);
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: marked ${ST[x.b]}</li>`:!x.b?`<li><b>${esc(x.name)}</b>: mark removed (${ST[x.a]})</li>`:`<li><b>${esc(x.name)}</b>: ${ST[x.a]} → <b>${ST[x.b]}</b></li>`;
     const title=!ch.length?'Nothing new to save':first?'✓ Attendance saved':'✓ Changes saved';
-    const intro=!ch.length?'<p>You have not changed anything since the last save. This day is already saved.</p>':first?`<p>${ch.length} student${ch.length===1?'':'s'} marked for the first time:</p>`:`<p>You changed ${ch.length} mark${ch.length===1?'':'s'}:</p>`;
-    const list=ch.length?`<ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`:'';
-    snap=Object.assign({},now);updBar();
-    await ask(title,{html:`<p style="font-weight:700;color:var(--P)">${esc(nice(date))}</p>${intro}${list}<p class="tot">Now: ${co.P} present · ${co.L} late · ${co.E} excused · ${co.A} absent</p>${co.N?`<p style="color:var(--A);font-weight:700">${co.N} student${co.N===1?' is':'s are'} not marked yet.</p>`:''}`,ok:'OK',cancel:null});return}
-  if(a==='open'){openProf(b.dataset.c,b.dataset.s);return}
+    const intro=!ch.length?'<p>You have not changed anything since the last save. This day is already saved.</p>':first?`<p>${ch.length} student${ch.length===1?'':'s'} marked:</p>`:`<p>You changed ${ch.length} mark${ch.length===1?'':'s'}:</p>`;
+    const where=!ch.length?'':waiting?'<p style="color:var(--gold2);font-weight:700">Saved on this phone. It will go online by itself when the internet is back.</p>':'<p style="color:var(--P);font-weight:700">✓ Saved online. Other facilitators of this class can see it.</p>';
+    render();
+    await ask(title,{html:`<p style="font-weight:700;color:var(--P)">${esc(nice(date))}</p>${intro}${ch.length?`<ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`:''}${where}<p class="tot">Now: ${co.P} present · ${co.L} late · ${co.E} excused · ${co.A} absent</p>${co.N?`<p style="color:var(--A);font-weight:700">${co.N} student${co.N===1?' is':'s are'} not marked yet.</p>`:''}`,ok:'OK',cancel:null});return}
+  if(a==='noClass'){const has=Object.keys(recs()[date]||{}).length;
+    const v=await ask('No class on this day?',{html:`<p>${esc(nice(date))} will not count in anyone's attendance.${has?' <b>The marks already made for this day will be removed.</b>':''}</p><p>Why was there no class?</p>`,input:'Holiday',ph:'Example: Holiday',ok:'Yes, no class',danger:!!has});
+    if(v==null){toast('Nothing was changed.');return}
+    const X=S.noClass[cur]=S.noClass[cur]||{};X[date]=v||'No class';delete recs()[date];if(S.saved[cur])delete S.saved[cur][date];
+    S.queue.push({code:cur,day:date,m:{},x:X[date]});persist();render();toast('✓ Marked as no class');flush();return}
+  if(a==='undoNoClass'){delete (S.noClass[cur]||{})[date];S.queue.push({code:cur,day:date,x:''});persist();render();toast('✓ You can take attendance for this day now');flush();return}
+  if(a==='open'){if(!await guard())return;openProf(b.dataset.c,b.dataset.s);return}
   if(a==='closeprof'){prof=null;render();return}
   if(a==='fclear'){fq='';prof=null;render();$('fq').focus();return}
   if(a==='fs'){fs=b.dataset.k;prof=null;render();return}
   if(a==='pf'){pf=b.dataset.k;render();return}
   if(a==='pp'){pp=b.dataset.k;render();return}
-  if(a==='openday'){if(prof)cur=prof.c;date=b.dataset.d;calM=date.slice(0,7);view='take';render();setTimeout(()=>{const d=$('day');d&&d.scrollIntoView({block:'start'})},30);return}
-  if(a==='wipe'){const nC=S.classes.length,nS=S.classes.reduce((t,c)=>t+c.students.length,0);
-    if(!await ask('Delete everything?',{html:`<p>This deletes <b>${nC} class${nC===1?'':'es'}</b>, <b>${nS} students</b> and all their attendance from this phone.</p><p>It cannot be undone. Save a safety copy first if you may need these records.</p>`,ok:'Continue',cancel:'No, keep everything',danger:true})){toast('Nothing was deleted.');return}
-    if(!await ask('Are you completely sure?',{html:'<p>After this, the app will be empty and ready for a new facilitator.</p>',ok:'Yes, delete everything',cancel:'No, stop',danger:true})){toast('Nothing was deleted.');return}
-    try{ls&&ls.removeItem(KEY);ls&&ls.removeItem(GKEY)}catch(err){}
-    S=blank();cur=null;view='take';guideDone=false;prof=null;fq='';snapKey='';date=today();render();window.scrollTo(0,0);toast('✓ Everything deleted. The app is ready to start fresh.');return}
+  if(a==='openday'){if(prof)cur=prof.c;date=b.dataset.d;view='take';render();setTimeout(()=>{const d=$('day');d&&d.scrollIntoView({block:'start'})},30);return}
   if(a==='help'){await ask('How to use this app',{html:guideHTML,ok:'OK',cancel:null});return}
   if(a==='gotit'){guideDone=true;try{ls&&ls.setItem(GKEY,'1')}catch(err){}render();toast('You can open the guide any time with "? How to use"');return}
-  if(a==='prev'||a==='next'){const nd=shift(date,a==='prev'?-1:1);if(nd>today())return;date=nd;calM=date.slice(0,7);render();return}
-  if(a==='mtoday'){date=today();calM=date.slice(0,7);render();return}
+  if(a==='prev'||a==='next'){const nd=shift(date,a==='prev'?-1:1);if(nd>today()||!await guard())return;date=nd;render();return}
+  if(a==='mtoday'){if(!await guard())return;date=today();render();return}
   if(a==='go'){view=b.dataset.v;render();return}
-  if(a==='allP'){const R=recs();R[date]=R[date]||{};let n=0;cls().students.forEach(s=>{if(!R[date][s.id]){R[date][s.id]='P';n++}});save();render();toast(n?n+(n===1?' student':' students')+' marked Present':'Everyone is already marked');return}
-  if(a==='clearDay'){if(await ask('Remove all marks?',{html:`<p>All marks for ${esc(nice(date))} will be removed. You can mark them again after.</p>`,ok:'Yes, remove',cancel:'No, keep them',danger:true})){delete recs()[date];save();render();toast('All marks for this day were removed.')}else toast('Nothing was removed.');return}
-  if(a==='bulk'){const c=cls(),have=new Set(c.students.map(s=>s.name.toLowerCase()));let add=0,skip=0;
-    $('bulk').value.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(n=>{if(have.has(n.toLowerCase()))skip++;else{have.add(n.toLowerCase());c.students.push({id:uid(),name:n});add++}});
-    save();render();toast(`${add} name${add===1?'':'s'} added`+(skip?` · ${skip} were already on the list`:''));return}
-  if(a==='ren'){const s=cls().students.find(x=>x.id===sid);const n=await ask('Change name',{input:s.name,ok:'Save'});if(n===null)toast('Name not changed.');else if(!n)toast('The name cannot be empty. Nothing was changed.');else if(n===s.name)toast('Name not changed.');else{s.name=n;save();render();toast('✓ Name saved')}return}
+  if(a==='allP'){const R=recs();R[date]=R[date]||{};let n=0;roster(cls(),date).forEach(s=>{if(!R[date][s.id]){R[date][s.id]='P';n++}});if(!Object.keys(R[date]).length)delete R[date];persist();render();toast(n?n+(n===1?' student':' students')+' marked Present. Press Save when you finish.':'Everyone is already marked');return}
+  if(a==='clearDay'){if(await ask('Remove all marks?',{html:`<p>All marks for ${esc(nice(date))} will be removed. Press Save afterwards to confirm.</p>`,ok:'Yes, remove',cancel:'No, keep them',danger:true})){delete recs()[date];persist();render();toast('Marks removed. Press Save to confirm, or Cancel changes to undo.')}else toast('Nothing was removed.');return}
+  if(a==='bulk'){const c=cls(),g=(document.querySelector('input[name=bg]:checked')||{}).value||'',have=new Set(c.students.map(s=>normc(s.name)));let add=0,skip=0;const ops=[];
+    $('bulk').value.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(n=>{if(have.has(normc(n)))skip++;else{have.add(normc(n));ops.push({t:'add',id:uid(),name:n.slice(0,80),gender:g});add++}});
+    if(!add){toast(skip?'All these names are already on the list.':'Please write at least one name.');return}
+    opsLocal(c,ops);S.queue.push({code:cur,ops});persist();render();toast(`✓ ${add} name${add===1?'':'s'} added`+(skip?` · ${skip} were already on the list`:''));flush();return}
+  if(a==='edit'){const c=cls(),s=c.students.find(x=>x.id===sid);
+    const html=`<label class="f" for="en">Name</label><input id="en" value="${esc(s.name)}" autocomplete="off"><p class="f" style="font-weight:700;margin:14px 0 6px">Gender</p>${gRadios('eg',s.gender||'',true)}
+<p class="f" style="font-weight:700;margin:16px 0 6px">Is this student still in the class?</p><span class="gseg"><label><input type="radio" name="es" value="in"${s.status!=='left'?' checked':''}><span>Still in class</span></label><label><input type="radio" name="es" value="left"${s.status==='left'?' checked':''}><span>Left the programme</span></label></span>
+<label class="f" for="el" style="margin-top:12px">If they left, on which day?</label><input type="date" id="el" value="${esc(s.leftOn||today())}" max="${today()}" style="width:auto">`;
+    const r=await ask('Edit student',{html,ok:'Save',read:()=>({name:$('en').value.replace(/\s+/g,' ').trim(),gender:(document.querySelector('input[name=eg]:checked')||{}).value||'',status:(document.querySelector('input[name=es]:checked')||{}).value,leftOn:$('el').value||today()})});
+    if(!r){toast('Nothing was changed.');return}if(!r.name){toast('The name cannot be empty. Nothing was changed.');return}
+    const op={t:'upd',id:s.id,name:r.name,gender:r.gender,status:r.status==='left'?'left':'',leftOn:r.leftOn};
+    if(r.name===s.name&&r.gender===(s.gender||'')&&(r.status==='left')===(s.status==='left')&&(r.status!=='left'||r.leftOn===s.leftOn)){toast('Nothing was changed.');return}
+    opsLocal(c,[op]);S.queue.push({code:cur,ops:[op]});persist();render();toast(r.status==='left'&&s.status==='left'&&s.leftOn===r.leftOn?'✓ Saved':r.status==='left'?`✓ ${r.name} is marked as left. Their history is kept.`:'✓ Saved');flush();return}
   if(a==='del'){const c=cls(),s=c.students.find(x=>x.id===sid);
-    if(await ask('Remove '+s.name+'?',{html:'<p>This student and all their attendance will be removed from this class.</p>',ok:'Yes, remove',cancel:'No, keep',danger:true})){c.students=c.students.filter(x=>x.id!==sid);Object.values(recs()).forEach(r=>delete r[sid]);save();render();toast(s.name+' removed')}else toast(s.name+' was not removed.');return}
-  if(a==='newClass'){const n=await ask('Name of the new class',{input:'',ph:'Example: Afternoon Group B',ok:'Create class'});if(n){addClass(n);view='students';render();toast('Class created. Now add students.')}else toast('No class was created.');return}
-  if(a==='renClass'){const c=cls(),n=await ask('Change class name',{input:c.name});if(n&&n!==c.name){c.name=n;save();render();toast('✓ Class name saved')}else toast(n===''?'The class name cannot be empty. Nothing was changed.':'Class name not changed.');return}
-  if(a==='fac'){const n=await ask('Your name',{input:S.facilitator,ph:'Example: Teacher Grace'});if(n!==null&&n!==S.facilitator){S.facilitator=n;save();render();toast(n?'✓ Your name is saved':'Your name was removed')}else toast('Your name was not changed.');return}
-  if(a==='delClass'){const c=cls();if(await ask('Delete '+c.name+'?',{html:`<p>This deletes the class, its ${c.students.length} students and all their attendance. It cannot be undone. Save a safety copy first if you are not sure.</p>`,ok:'Yes, delete',cancel:'No, keep it',danger:true})){
-    S.classes=S.classes.filter(x=>x.id!==c.id);delete S.records[c.id];cur=(S.classes[0]||{}).id||null;view='take';save();render();toast(c.name+' was deleted.')}else toast('Nothing was deleted.');return}
+    if(await ask('Remove '+s.name+'?',{html:'<p>Use this only if the name was added by mistake. It removes the student and their attendance.</p><p>If the student <b>left the programme</b>, tap Edit instead, so their history is kept.</p>',ok:'Yes, remove',cancel:'No, keep',danger:true})){
+      const op={t:'del',id:sid};opsLocal(c,[op]);S.queue.push({code:cur,ops:[op]});persist();render();toast(s.name+' removed');flush()}else toast(s.name+' was not removed.');return}
+  if(a==='renClass'){const c=cls(),n=await ask('Change class name',{input:c.name});if(n&&n!==c.name){const op={t:'rename',name:n.slice(0,80)};opsLocal(c,[op]);S.queue.push({code:cur,ops:[op]});persist();render();toast('✓ Class name saved');flush()}else toast(n===''?'The class name cannot be empty. Nothing was changed.':'Class name not changed.');return}
+  if(a==='copycode'){copy(fmtCode(b.dataset.c),'Class code');return}
+  if(a==='rmMember'||a==='mRemove'){const code=a==='mRemove'?b.dataset.c:cur,m=b.dataset.m,cn=(S.classes.find(x=>x.id===code)||(ov&&ov.classes.find(x=>x.code===code))||{}).name||'this class';
+    if(!await ask('Remove '+m+'?',{html:`<p>${esc(m)} will no longer see ${esc(cn)}. All the class records stay safe.</p>`,ok:'Yes, remove',cancel:'No',danger:true})){toast('Nothing was changed.');return}
+    try{const sc=await api('removeMember',{code,member:m});if(S.classes.some(x=>x.id===code))applyClass(sc);persist();toast('✓ '+m+' was removed from '+cn);if(ov)await loadOverview();render()}catch(err){toast(err.message)}return}
+  if(a==='leave'){const c=cls();if(!await ask('Leave '+c.name+'?',{html:'<p>You will no longer see this class on your phone. The class and its records stay safe online for the other facilitators and the manager.</p>',ok:'Yes, leave',cancel:'No, stay',danger:true})){toast('You are still in this class.');return}
+    if(S.queue.some(q=>q.code===cur)){toast('Some changes are not online yet. Connect to the internet, then try again.');flush();return}
+    try{await api('leaveClass',{code:cur});const n=c.name;if(S.user.role==='manager')toast('✓ You left '+n+'. As manager you can still open it.');else{dropClass(cur);toast('✓ You left '+n)}view=S.classes.length?'take':'classes';persist();render()}catch(err){toast(err.message)}return}
+  if(a==='goclasses'){if(!await guard())return;view='classes';if(S.user&&S.user.role==='manager')loadOverview();render();window.scrollTo(0,0);return}
+  if(a==='openclass'){const code=b.dataset.c;if(!S.classes.some(x=>x.id===code)){try{applyClass(await api('getClass',{code}))}catch(err){toast(err.message);return}}cur=code;view='take';prof=null;persist();render();window.scrollTo(0,0);return}
+  if(a==='auth'){authMode=b.dataset.m;render();setTimeout(()=>{const x=$('an');x&&x.focus()},30);return}
+  if(a==='retry'){pull(true);return}
+  if(a==='reauth'){S.user.token='';authMode='signin';const nm=S.user.name;S.user=null;persist();render();setTimeout(()=>{const x=$('an');if(x){x.value=nm;$('ap1').focus()}},30);return}
+  if(a==='signout'){const q=S.queue.length;
+    if(!await ask('Sign out?',{html:q?`<p style="color:var(--A);font-weight:700">${q} change${q===1?' is':'s are'} not online yet. If you sign out now, ${q===1?'it':'they'} will be lost. Connect to the internet first.</p>`:'<p>Your records stay safe online. Sign in again with your name and PIN.</p>',ok:q?'Sign out anyway':'Sign out',cancel:'Stay signed in',danger:!!q})){toast('You are still signed in.');return}
+    S=blank();cur=null;view='take';ov=null;authMode='start';persist();updCover();render();window.scrollTo(0,0);toast('You are signed out.');return}
+  if(a==='changePin'){const html=`${pinIn('cp0','Your current PIN','current-password')}${pinIn('cp1','New 4-digit PIN','new-password')}${pinIn('cp2','Write the new PIN again','new-password')}`;
+    const r=await ask('Change my PIN',{html,ok:'Save new PIN',read:()=>({o:$('cp0').value,n:$('cp1').value,n2:$('cp2').value})});
+    if(!r){toast('Your PIN was not changed.');return}if(!/^\d{4}$/.test(r.n)){toast('The new PIN must be exactly 4 numbers. Nothing was changed.');return}if(r.n!==r.n2){toast('The two new PINs are not the same. Nothing was changed.');return}
+    try{await api('changePin',{oldPin:r.o,newPin:r.n});toast('✓ Your new PIN is saved')}catch(err){toast(err.message)}return}
+  if(a==='mPin'){const m=b.dataset.m,v=await ask('New PIN for '+m,{html:'<p>Choose 4 numbers and tell them to '+esc(m)+'. They can change it later.</p>',input:'',pin:true,ok:'Save PIN'});
+    if(v==null){toast('Nothing was changed.');return}if(!/^\d{4}$/.test(v)){toast('The PIN must be exactly 4 numbers. Nothing was changed.');return}
+    try{await api('managerResetPin',{name:m,newPin:v});toast('✓ New PIN saved for '+m)}catch(err){toast(err.message)}return}
+  if(a==='mRole'){const m=b.dataset.m,r=b.dataset.r;if(!await ask(r==='manager'?'Make '+m+' a manager?':'Remove manager role?',{html:r==='manager'?`<p>${esc(m)} will see all classes and all accounts, and can reset PINs.</p>`:`<p>${esc(m)} will only see their own classes.</p>`,ok:'Yes',cancel:'No'})){toast('Nothing was changed.');return}
+    try{await api('setRole',{name:m,role:r});await loadOverview();toast('✓ Saved')}catch(err){toast(err.message)}return}
+  if(a==='mDelete'){const code=b.dataset.c,n=b.dataset.n;if(!await ask('Delete '+n+'?',{html:'<p>Only do this for a class created by mistake. It deletes the class, its students and <b>all its attendance</b>. It cannot be undone.</p>',ok:'Continue',cancel:'No, keep it',danger:true})){toast('Nothing was deleted.');return}
+    const typed=await ask('Are you completely sure?',{html:`<p>Write the class name <b>${esc(n)}</b> to confirm.</p>`,input:'',ok:'Delete class',danger:true});
+    if(typed==null){toast('Nothing was deleted.');return}if(typed.toLowerCase()!==n.toLowerCase()){toast('The name did not match. Nothing was deleted.');return}
+    try{await api('deleteClass',{code});dropClass(code);await loadOverview();toast('✓ '+n+' was deleted.');render()}catch(err){toast(err.message)}return}
+  if(a==='uploadOld'){const o=oldData();if(!o)return;let done=0;
+    for(const c of o.classes){try{const sc=await api('createClass',{name:c.name,students:c.students.map(s=>({id:s.id,name:s.name})),records:(o.records||{})[c.id]||{}});applyClass(sc);done++}catch(err){toast(err.message);break}}
+    if(done===o.classes.length){try{ls.setItem(LKEY,'1')}catch(err){}}cur=(S.classes[0]||{}).id;persist();view='classes';render();if(done)toast(`✓ ${done} class${done===1?'':'es'} uploaded and saved online`);return}
   if(a==='preset'){preset=b.dataset.p;const t0=today();if(preset==='all'){from=to=''}else if(preset==='week'){from=shift(t0,-6);to=t0}else{from=t0.slice(0,8)+'01';to=t0}render();return}
-  const fn=(cls()||{name:''}).name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'class';
-  if(a==='xlsx'){if(b.disabled)return;b.disabled=true;const lab=b.textContent;b.textContent='Preparing the Excel file…';
-    try{await loadXL();const wb=buildXlsx();const buf=await wb.xlsx.writeBuffer();await download(`Attendance ${fn} ${today()}.xlsx`,new Blob([buf]))}
-    catch(err){toast('Could not make the Excel file. Please check the internet and try again.')}
-    b.disabled=false;b.textContent=lab;return}
-  if(a==='backup'){download(`rtf-attendance-safety-copy-${today()}.json`,backupText());return}
-  if(a==='copybk'){copy(backupText(),'Safety copy');return}
+  if(a==='xlsx'){exportDialog();return}
 });
 
-document.addEventListener('submit',e=>{e.preventDefault();
-  if(e.target.id==='setup'){const n=$('cname').value.trim();if(!n)return;S.facilitator=$('fname').value.trim();addClass(n);view='students';render();toast('Class created. Now add your students.');setTimeout(()=>{const x=$('newName');x&&x.focus()},50)}
-  if(e.target.id==='addOne'){const i=$('newName'),n=i.value.replace(/\s+/g,' ').trim();if(!n){toast('Please write a name first');return}const c=cls();
-    if(c.students.some(s=>s.name.toLowerCase()===n.toLowerCase())){toast(n+' is already on the list');return}
-    c.students.push({id:uid(),name:n});save();render();toast('✓ '+n+' added');const x=$('newName');x&&x.focus()}
+async function authSubmit(id){const err=m=>{const x=$('aerr');x.hidden=false;x.textContent=m},nm=($('an').value||'').replace(/\s+/g,' ').trim(),p1=$('ap1').value,p2=$('ap2')?$('ap2').value:p1;
+  if(nm.length<2)return err('Please write your full name.');if(!/^\d{4}$/.test(p1))return err('The PIN must be exactly 4 numbers.');if(p1!==p2)return err('The two PINs are not the same. Please write them again.');
+  const btn=document.querySelector('#app form button');btn.disabled=true;const lab=btn.textContent;btn.textContent='Please wait…';
+  try{const r=id==='fNew'?await api('signup',{name:nm,pin:p1}):id==='fIn'?await api('login',{name:nm,pin:p1}):await api('resetPin',{name:nm,code:$('acode').value,newPin:p1});
+    await afterAuth(r);toast(id==='fNew'?(r.role==='manager'?'✓ Account created. You are the programme manager.':'✓ Account created. Welcome!'):'✓ Welcome, '+r.name+'!')}
+  catch(e){err(e.message);btn.disabled=false;btn.textContent=lab}}
+document.addEventListener('focusin',e=>{const l=e.target.closest&&e.target.closest('#modal .xo>label');if(l){const r=l.querySelector('input[type=radio]');if(r&&!r.checked){r.checked=true;updX()}}});
+document.addEventListener('submit',async e=>{e.preventDefault();const id=e.target.id;
+  if(id==='fNew'||id==='fIn'||id==='fForgot'){authSubmit(id);return}
+  if(id==='fJoin'){const code=$('jcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){toast('A class code has 6 letters and numbers. Please check it.');return}
+    try{const sc=await api('joinClass',{code});applyClass(sc);cur=sc.code;view='take';persist();render();toast('✓ You joined '+sc.name+'. You can see all its students and attendance.')}catch(err){toast(err.message)}return}
+  if(id==='fCreate'){const n=$('cname').value.replace(/\s+/g,' ').trim();if(!n){toast('Please write the class name.');return}
+    try{const sc=await api('createClass',{name:n});applyClass(sc);cur=sc.code;view='students';persist();render();if(ov)loadOverview();toast('✓ Class created. Its code is '+fmtCode(sc.code)+'. Now add students.')}catch(err){toast(err.message)}return}
+  if(id==='addOne'){const n=$('newName').value.replace(/\s+/g,' ').trim(),g=(document.querySelector('input[name=ng]:checked')||{}).value||'';if(!n){toast('Please write a name first');return}const c=cls();
+    if(c.students.some(s=>normc(s.name)===normc(n))){toast(n+' is already on the list');return}
+    const op={t:'add',id:uid(),name:n.slice(0,80),gender:g};opsLocal(c,[op]);S.queue.push({code:cur,ops:[op]});persist();render();toast('✓ '+n+' added');flush();const x=$('newName');x&&x.focus()}
 });
-
 document.addEventListener('change',async e=>{const t=e.target;
-  if(t.id==='cls'){cur=t.value;render();return}
-  if(t.id==='date'&&t.value){date=t.value>today()?today():t.value;calM=date.slice(0,7);render();return}
+  if(t.closest&&t.closest('#modal .xo')){const l=t.closest('.xo>label');if(l&&t.type!=='radio')l.querySelector('input[type=radio]').checked=true;updX();return}
+  if(t.id==='cls'){if(!await guard()){t.value=cur;return}cur=t.value;prof=null;render();return}
+  if(t.id==='date'&&t.value){if(!await guard()){t.value=date;return}date=t.value>today()?today():t.value;render();return}
   if(t.id==='from'||t.id==='to'){from=$('from').value;to=$('to').value;preset='custom';render();return}
-  if(t.hasAttribute('data-restore')&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());
-      if(!o||!Array.isArray(o.classes)||typeof o.records!=='object')throw 0;
-      const n=o.classes.reduce((a,c)=>a+(c.students||[]).length,0);
-      if(await ask('Bring back this safety copy?',{html:`<p>It has ${o.classes.length} class${o.classes.length===1?'':'es'} and ${n} students${o.exportedAt?', saved on '+esc(new Date(o.exportedAt).toLocaleString('en-GB')):''}. It will replace what is on this phone now.</p>`,ok:'Yes, bring it back',cancel:'No'})){
-        S={facilitator:o.facilitator||'',classes:o.classes,records:o.records||{}};cur=(S.classes[0]||{}).id||null;view='take';save();render();toast('✓ Safety copy brought back')}else toast('Nothing was changed. Your records are kept.')
-    }catch(err){toast('That file is not a safety copy from this app')}t.value=''}
 });
-
 document.addEventListener('input',e=>{
+  if(e.target.closest&&e.target.closest('#modal .xo')){updX();return}
   if(e.target.id==='fq'){fq=e.target.value;if(prof){prof=null;render();const i=$('fq');i.focus();i.setSelectionRange(fq.length,fq.length);return}
     const r=$('fres');if(r)r.innerHTML=results();return}
   if(e.target.id==='rq'){const ts=toks(e.target.value);document.querySelectorAll('.roll li').forEach(li=>li.hidden=!ts.every(t=>li.dataset.n.includes(t)));return}
-  if(e.target.id==='q'){const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.slist li').forEach(li=>li.hidden=!!v&&!li.dataset.n.includes(v))}});
+  if(e.target.id==='q'){const ts=toks(e.target.value);document.querySelectorAll('.slist li').forEach(li=>li.hidden=!ts.every(t=>li.dataset.n.includes(t)))}
+  if(e.target.classList&&e.target.classList.contains('pin'))e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
+});
 
-render();
+render();if(S.user)pull();
 }
 </script>
 </body>
