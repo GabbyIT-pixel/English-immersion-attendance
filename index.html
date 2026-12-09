@@ -434,7 +434,7 @@ document.addEventListener('click',async e=>{
     const co=count(r,cls().students),nn=cls().students.length;$('sum').innerHTML=sumHTML(co,nn);updBar();return}
   if(a==='cancelday'){const ch=diffDay();if(!ch.length)return;
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: back to not marked</li>`:`<li><b>${esc(x.name)}</b>: back to ${ST[x.a]}</li>`;
-    if(!await ask('Cancel your changes?',{html:`<p>These ${ch.length} change${ch.length===1?'':'s'} will be undone, and the day goes back to how it was at the last save:</p><ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`,ok:'Yes, cancel changes',cancel:'No, keep my changes',danger:true}))return;
+    if(!await ask('Cancel your changes?',{html:`<p>${ch.length===1?'This change':'These '+ch.length+' changes'} will be undone, and the day goes back to how it was at the last save:</p><ul class="chg">${ch.slice(0,12).map(line).join('')}${ch.length>12?`<li>and ${ch.length-12} more</li>`:''}</ul>`,ok:'Yes, cancel changes',cancel:'No, keep my changes',danger:true}))return;
     const R=recs();if(Object.keys(snap).length)R[date]=Object.assign({},snap);else delete R[date];save();render();toast('✓ Changes cancelled. The day is back to your last save.');return}
   if(a==='saveday'){save();const ch=diffDay(),first=!Object.keys(snap).length,now=recs()[date]||{},co=count(now,cls().students);
     const line=x=>!x.a?`<li><b>${esc(x.name)}</b>: marked ${ST[x.b]}</li>`:!x.b?`<li><b>${esc(x.name)}</b>: mark removed (${ST[x.a]})</li>`:`<li><b>${esc(x.name)}</b>: ${ST[x.a]} → <b>${ST[x.b]}</b></li>`;

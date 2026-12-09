@@ -38,6 +38,18 @@ There is no server and no login. Each facilitator's records are saved only in th
 | `index.html` | The whole app in one file: page, styles, script and the logo built in. Open it in any modern browser. |
 | `assets/logo.webp` | The Raise Them Foundation logo, also kept as a separate image. |
 
-## Running it
+## Deploying on Vercel
 
-Open `index.html` in a web browser, or host it on any static web host (for example GitHub Pages: *Settings → Pages → Deploy from branch → main*). The page needs internet to load its font and to build the Excel report. Everything else runs in the browser.
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. Click **Add New… → Project**, then **Import** `English-immersion-attendance`.
+3. Set **Framework Preset** to **Other**. Leave the build and output settings empty. There is nothing to build.
+4. Click **Deploy**. Vercel gives the app a `…vercel.app` address.
+5. Later, add the organisation's domain in **Project → Settings → Domains** (for example `attendance.raisethemfoundation.org`) and add the DNS record Vercel shows you.
+
+Every push to `main` updates the live app automatically.
+
+> Choose the final address before facilitators start. Records are saved per web address, so moving from the `vercel.app` address to the organisation's domain later means each facilitator must save a safety copy and bring it back on the new address.
+
+## Running it locally
+
+Open `index.html` in a web browser. The page needs internet to load its font and to build the Excel report. Everything else runs in the browser.
